@@ -1,0 +1,62 @@
+name: "Bundlebound — agent output vs sources"
+description: "Offline checks that agent-generated Markdown matches its sources: quotes, numbers, dates, links, tables, citations."
+branding:
+  icon: "check-circle"
+  color: "green"
+inputs:
+  bundle:
+    description: "Source-bundle manifest JSON declaring documents, sources and allowlist (preferred)"
+    required: false
+    default: ""
+  doc:
+    description: "Markdown document to check (single-document mode; use bundle for multiple)"
+    required: false
+    default: ""
+  sources:
+    description: "Local source files (single-document mode): newline-separated, one path per line, or space-separated on one line"
+    required: false
+    default: ""
+  allowlist:
+    description: "Optional JSON allowlist file [{value, category, reason, scope?, expires?, review_date?}]; suppressed findings are reported as allowlisted, never silent"
+    required: false
+    default: ""
+  links:
+    description: "Optional JSON fixture mapping URL to {status, final_url} (offline link checking)"
+    required: false
+    default: ""
+  schema:
+    description: "Optional simple JSON schema for embedded json blocks"
+    required: false
+    default: ""
+  fail-on:
+    description: "error | warning | never"
+    required: false
+    default: "error"
+runs:
+  using: "composite"
+  steps:
+    - name: Run Bundlebound
+      shell: bash
+      env:
+        INPUT_BUNDLE: ${{ inputs.bundle }}
+        INPUT_DOC: ${{ inputs.doc }}
+        INPUT_SOURCES: ${{ inputs.sources }}
+        INPUT_ALLOWLIST: ${{ inputs.allowlist }}
+        INPUT_LINKS: ${{ inputs.links }}
+        INPUT_SCHEMA: ${{ inputs.schema }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        if [ -n "$INPUT_BUNDLE" ]; then
+          args=(--bundle "$INPUT_BUNDLE" --fail-on "$INPUT_FAIL_ON")
+        else
+          args=(--doc "$INPUT_DOC" --fail-on "$INPUT_FAIL_ON")
+          if [ -n "$INPUT_SOURCES" ]; then args+=(--sources-input "$INPUT_SOURCES"); fi
+          if [ -n "$INPUT_ALLOWLIST" ]; then args+=(--allowlist "$INPUT_ALLOWLIST"); fi
+          if [ -n "$INPUT_LINKS" ]; then args+=(--links "$INPUT_LINKS"); fi
+          if [ -n "$INPUT_SCHEMA" ]; then args+=(--schema "$INPUT_SCHEMA"); fi
+        fi
+        set +e
+        python3 "${{ github.action_path }}/bundlebound.py" "${args[@]}" | tee bundlebound-report.md
+        status=${PIPESTATUS[0]}
+        cat bundlebound-report.md >> "$GITHUB_STEP_SUMMARY"
+        exit "$status"

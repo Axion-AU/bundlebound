@@ -1,0 +1,12 @@
+{
+  "https://example.invalid/moved": {
+    "final_url": "https://example.invalid/new",
+    "status": 200
+  },
+  "https://example.invalid/old": {
+    "status": 404
+  },
+  "https://example.invalid/pilot": {
+    "status": 200
+  }
+}

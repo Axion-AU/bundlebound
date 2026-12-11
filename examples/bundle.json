@@ -1,0 +1,25 @@
+{
+  "allowlist_file": "allowlist.json",
+  "description": "Synthetic example: a sourced report plus an own-pricing page.",
+  "documents": [
+    "good.md",
+    "pricing.md"
+  ],
+  "links": "links.json",
+  "name": "example-bundle",
+  "notes": "Paths are relative to this file. URL sources are citations only and are never fetched. Allowlisted findings are reported, never silently dropped.",
+  "owner": "Example Team",
+  "schema": "schema.json",
+  "sources": [
+    {
+      "path": "source.md",
+      "role": "primary source notes"
+    },
+    {
+      "accessed": "2026-12-12",
+      "title": "Cited example page (not fetched)",
+      "url": "https://example.invalid/pilot"
+    }
+  ],
+  "version": 1
+}
