@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "count": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "done",
+        "pending"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "count",
+    "status"
+  ],
+  "type": "object"
+}

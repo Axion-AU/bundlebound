@@ -1,0 +1,24 @@
+[
+  {
+    "category": "own_pricing",
+    "reason": "Our proposed per-report price, not a sourced claim",
+    "review_date": "2027-01-31",
+    "scope": {
+      "documents": [
+        "pricing.md"
+      ]
+    },
+    "value": "$490"
+  },
+  {
+    "category": "own_pricing",
+    "reason": "Our proposed monitoring price, not a sourced claim",
+    "review_date": "2027-01-31",
+    "scope": {
+      "documents": [
+        "pricing.md"
+      ]
+    },
+    "value": "$79"
+  }
+]
