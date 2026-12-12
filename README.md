@@ -23,6 +23,18 @@ python3 -m bundlebound --doc report.md --source sources/notes.md --format json
 
 `bundlebound.py` and `verifier.py` remain as compatibility entry points.
 
+## GitHub Action
+
+```yaml
+- uses: Axion-AU/bundlebound@v0.2.0
+  with:
+    bundle: bundle.json
+```
+
+Or single-document mode with `doc:` and `sources:` inputs. The report is
+written to the job summary; the step fails on policy violations
+(`fail-on: error` by default, `min-coverage:` optional).
+
 ## What it checks
 
 - **Claim-level verification**: numbers with currency, unit, sign, magnitude
