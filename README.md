@@ -202,6 +202,10 @@ python3 bundlebound.py --bundle examples/bundle.json
 
 All fixtures are synthetic. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Commercial support
+
+Bundlebound is free and MIT-licensed. Axion Ventures also offers [Tender Check](https://axionventures.com.au/tender-check) (A$490 ex GST) for checking material claims in a tender or grant response against your sources, and an [Axion Assure](https://axionventures.com.au/assure) launch-readiness pass (A$990 ex GST) combining document and codebase checks.
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
