@@ -21,5 +21,7 @@ jobs:
       - name: Verify v2 worked examples
         run: |
           python3 bundlebound.py --bundle examples/bundle.json
-          python3 bundlebound.py --bundle examples/dogfood/bundle-before.json; test $? -eq 2
+          status=0
+          python3 bundlebound.py --bundle examples/dogfood/bundle-before.json || status=$?
+          test "$status" -eq 2
           python3 bundlebound.py --bundle examples/dogfood/bundle-after.json
