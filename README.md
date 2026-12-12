@@ -204,7 +204,14 @@ All fixtures are synthetic. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Commercial support
 
-Bundlebound is free and MIT-licensed. Axion Ventures also offers [Tender Check](https://axionventures.com.au/tender-check) (A$490 ex GST) for checking material claims in a tender or grant response against your sources, and an [Axion Assure](https://axionventures.com.au/assure) launch-readiness pass (A$990 ex GST) combining document and codebase checks.
+Bundlebound is free and MIT-licensed. If you use it in production and need help getting value from it, Axion Ventures offers:
+
+- **Priority support — A$49/month ex GST:** questions answered by email, configuration and allowlist reviews, and upgrade guidance for your pinned version.
+- **Implementation help — A$990 ex GST:** we wire Bundlebound into your CI, bundle your documents and sources, and tune the allowlist with your team.
+
+For tender or grant documents, see [Tender Check](https://axionventures.com.au/tender-check) (A$490 ex GST). For combined code and document assurance, see [Axion Assure](https://axionventures.com.au/assure) (from A$990 ex GST).
+
+Contact: ethan@axionventures.com.au
 
 ## Licence
 
