@@ -3,15 +3,15 @@
 Bundlebound verifies AI-generated documents against the evidence they were
 written from. It is application-agnostic infrastructure: the same engine
 powers a CLI, a GitHub Action and programmatic consumers such as Signal.
-Version 0.2.0 replaces v0.1's bag-of-numbers matcher with a claim-level
-evidence engine.
+
+**Start with [v0.1.0](https://github.com/Axion-AU/bundlebound/releases/tag/v0.1.0), the published release.** The claim-level engine described below is the unreleased v0.2 development preview. If you're setting up a workflow today, use the instructions and examples at the v0.1.0 tag.
 
 **Bundlebound is not a truth oracle.** It establishes *mechanical consistency
 with supplied evidence*, reports explicit outcomes and coverage, and labels
 everything it cannot resolve. A clean report means "these claims were checked
 against this evidence and no mismatch was found", nothing more.
 
-## Install and run
+## Run the v0.2 development preview locally
 
 ```bash
 python3 -m pip install -e .            # core: standard library only
@@ -23,17 +23,15 @@ python3 -m bundlebound --doc report.md --source sources/notes.md --format json
 
 `bundlebound.py` and `verifier.py` remain as compatibility entry points.
 
-## GitHub Action
+## GitHub Action: published v0.1.0
 
 ```yaml
-- uses: Axion-AU/bundlebound@v0.2.0
+- uses: Axion-AU/bundlebound@v0.1.0
   with:
-    bundle: bundle.json
+    bundle: reports/bundle.json
 ```
 
-Or single-document mode with `doc:` and `sources:` inputs. The report is
-written to the job summary; the step fails on policy violations
-(`fail-on: error` by default, `min-coverage:` optional).
+Use a v0.1 bundle manifest. See the [released manifest example and action inputs](https://github.com/Axion-AU/bundlebound/blob/v0.1.0/README.md#quickstart-start-with-a-source-bundle). The v0.2 bundle format and policy inputs below are for the development preview.
 
 ## What it checks
 
