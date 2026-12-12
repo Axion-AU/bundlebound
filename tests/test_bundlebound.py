@@ -65,9 +65,9 @@ class VerifierTests(unittest.TestCase):
     def test_cli_exit_codes_and_json_format(self):
         base = [sys.executable, str(ROOT / "bundlebound.py"), "--source", str(FIX / "source.md"),
                 "--links", str(FIX / "links.json"), "--schema", str(FIX / "schema.json")]
-        r = subprocess.run(base + ["--doc", str(FIX / "good.md")], capture_output=True, text=True)
+        r = subprocess.run(base + ["--doc", str(FIX / "verifiable.md")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("No findings", r.stdout)
+        self.assertIn("Policy: PASS", r.stdout)
         r = subprocess.run(base + ["--doc", str(FIX / "bad.md"), "--format", "json"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
@@ -362,7 +362,7 @@ class SourcesInputTests(unittest.TestCase):
                       str(FIX / "source.md") + " " + str(FIX / "notes.md")):
             r = subprocess.run(
                 [sys.executable, str(ROOT / "bundlebound.py"),
-                 "--doc", str(FIX / "good.md"), "--sources-input", value,
+                 "--doc", str(FIX / "verifiable.md"), "--sources-input", value,
                  "--links", str(FIX / "links.json"),
                  "--schema", str(FIX / "schema.json")],
                 capture_output=True, text=True)
@@ -371,7 +371,7 @@ class SourcesInputTests(unittest.TestCase):
     def test_verifier_shim_still_runs(self):
         r = subprocess.run(
             [sys.executable, str(ROOT / "verifier.py"),
-             "--doc", str(FIX / "good.md"), "--source", str(FIX / "source.md"),
+             "--doc", str(FIX / "verifiable.md"), "--source", str(FIX / "source.md"),
              "--links", str(FIX / "links.json"),
              "--schema", str(FIX / "schema.json")],
             capture_output=True, text=True)

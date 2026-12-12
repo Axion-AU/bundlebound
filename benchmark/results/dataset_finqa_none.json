@@ -1,0 +1,34 @@
+{
+  "original_v0_1_0": {
+    "error": "ValueError: invalid literal for int() with base 10: '1e-05'"
+  },
+  "improved_deterministic": {
+    "tp": 0,
+    "fp": 158,
+    "tn": 11,
+    "fn": 0,
+    "unmapped": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.9349,
+    "false_negative_rate": 0.0,
+    "accuracy": 0.0651,
+    "mean_mechanical_coverage": 0.1953,
+    "runtime_seconds": 0.3524,
+    "per_category": {
+      "derived_program": {
+        "tp": 0,
+        "fp": 158,
+        "tn": 11,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "dataset": "finqa",
+  "split": "dev",
+  "cases": 169
+}

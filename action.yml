@@ -1,40 +1,56 @@
-name: "Bundlebound — agent output vs sources"
-description: "Offline checks that agent-generated Markdown matches its sources: quotes, numbers, dates, links, tables, citations."
+name: "Bundlebound — evidence integrity verification"
+description: "Claim-level verification of generated documents against supplied evidence: numbers, currency, units, dates, quotes, tables, citations and coverage."
 branding:
   icon: "check-circle"
   color: "green"
 inputs:
   bundle:
-    description: "Source-bundle manifest JSON declaring documents, sources and allowlist (preferred)"
+    description: "Bundle manifest (v2 preferred) declaring documents, evidence, config and policy"
     required: false
     default: ""
   doc:
-    description: "Markdown document to check (single-document mode; use bundle for multiple)"
+    description: "Document to verify (single-document mode; use bundle for multiple)"
     required: false
     default: ""
   sources:
-    description: "Local source files (single-document mode): newline-separated, one path per line, or space-separated on one line"
+    description: "Local evidence sources: newline-separated (one path per line) or space-separated"
     required: false
     default: ""
   allowlist:
-    description: "Optional JSON allowlist file [{value, category, reason, scope?, expires?, review_date?}]; suppressed findings are reported as allowlisted, never silent"
+    description: "Legacy v0.1 allowance file, converted to explicit auditable exemptions"
     required: false
     default: ""
   links:
-    description: "Optional JSON fixture mapping URL to {status, final_url} (offline link checking)"
+    description: "JSON fixture mapping URL to {status, final_url} (offline link checking)"
     required: false
     default: ""
   schema:
-    description: "Optional simple JSON schema for embedded json blocks"
+    description: "Legacy JSON-schema subset for embedded json blocks"
+    required: false
+    default: ""
+  policy:
+    description: "JSON object overriding CI policy (min_coverage, fail_on_outcomes, max_contradictions, ...)"
     required: false
     default: ""
   fail-on:
-    description: "error | warning | never"
+    description: "error | warning | never (maps to finding-severity gates)"
     required: false
     default: "error"
+  min-coverage:
+    description: "Minimum mechanical coverage required (0-1)"
+    required: false
+    default: ""
+  semantic:
+    description: "none | lexical-local (optional advisory provider; external requires explicit opt-in in code)"
+    required: false
+    default: "none"
 runs:
   using: "composite"
   steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
     - name: Run Bundlebound
       shell: bash
       env:
@@ -44,16 +60,27 @@ runs:
         INPUT_ALLOWLIST: ${{ inputs.allowlist }}
         INPUT_LINKS: ${{ inputs.links }}
         INPUT_SCHEMA: ${{ inputs.schema }}
+        INPUT_POLICY: ${{ inputs.policy }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MIN_COVERAGE: ${{ inputs.min-coverage }}
+        INPUT_SEMANTIC: ${{ inputs.semantic }}
       run: |
+        args=()
         if [ -n "$INPUT_BUNDLE" ]; then
-          args=(--bundle "$INPUT_BUNDLE" --fail-on "$INPUT_FAIL_ON")
+          args+=(--bundle "$INPUT_BUNDLE")
         else
-          args=(--doc "$INPUT_DOC" --fail-on "$INPUT_FAIL_ON")
+          args+=(--doc "$INPUT_DOC")
           if [ -n "$INPUT_SOURCES" ]; then args+=(--sources-input "$INPUT_SOURCES"); fi
           if [ -n "$INPUT_ALLOWLIST" ]; then args+=(--allowlist "$INPUT_ALLOWLIST"); fi
           if [ -n "$INPUT_LINKS" ]; then args+=(--links "$INPUT_LINKS"); fi
           if [ -n "$INPUT_SCHEMA" ]; then args+=(--schema "$INPUT_SCHEMA"); fi
+        fi
+        args+=(--fail-on "$INPUT_FAIL_ON")
+        if [ -n "$INPUT_MIN_COVERAGE" ]; then args+=(--min-coverage "$INPUT_MIN_COVERAGE"); fi
+        if [ -n "$INPUT_SEMANTIC" ] && [ "$INPUT_SEMANTIC" != "none" ]; then args+=(--semantic "$INPUT_SEMANTIC"); fi
+        if [ -n "$INPUT_POLICY" ]; then
+          printf '%s' "$INPUT_POLICY" > bundlebound-policy.json
+          args+=(--policy bundlebound-policy.json)
         fi
         set +e
         python3 "${{ github.action_path }}/bundlebound.py" "${args[@]}" | tee bundlebound-report.md

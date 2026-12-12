@@ -2,8 +2,14 @@
   "allowlist_file": "allowlist.json",
   "description": "Synthetic example: a sourced report plus an own-pricing page.",
   "documents": [
-    "good.md",
-    "pricing.md"
+    {
+      "path": "verifiable.md",
+      "id": "verifiable.md"
+    },
+    {
+      "path": "pricing.md",
+      "id": "pricing.md"
+    }
   ],
   "links": "links.json",
   "name": "example-bundle",
@@ -13,13 +19,24 @@
   "sources": [
     {
       "path": "source.md",
-      "role": "primary source notes"
+      "id": "source.md",
+      "role": "primary source notes",
+      "authority": "primary"
     },
     {
-      "accessed": "2026-12-12",
-      "title": "Cited example page (not fetched)",
-      "url": "https://example.invalid/pilot"
+      "url": "https://example.invalid/pilot",
+      "title": "Cited example page (not fetched)"
     }
   ],
-  "version": 1
+  "version": 2,
+  "policy": {
+    "require_sources": true,
+    "min_coverage": 0.75,
+    "fail_on_outcomes": [
+      "contradicted"
+    ],
+    "fail_on_severities": [
+      "error"
+    ]
+  }
 }

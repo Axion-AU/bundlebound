@@ -1,0 +1,136 @@
+{
+  "dataset": "semantic_eval",
+  "cases": 8,
+  "deterministic_only": {
+    "tp": 5,
+    "fp": 3,
+    "tn": 0,
+    "fn": 0,
+    "unmapped": 0,
+    "precision": 0.625,
+    "recall": 1.0,
+    "f1": 0.7692,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "accuracy": 0.625,
+    "mean_mechanical_coverage": 0.25,
+    "runtime_seconds": 0.0056,
+    "per_category": {
+      "contradicted": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "insufficient": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supported": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "lexical_provider_advisory_default": {
+    "tp": 5,
+    "fp": 3,
+    "tn": 0,
+    "fn": 0,
+    "unmapped": 0,
+    "precision": 0.625,
+    "recall": 1.0,
+    "f1": 0.7692,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "accuracy": 0.625,
+    "mean_mechanical_coverage": 0.25,
+    "runtime_seconds": 0.0045,
+    "per_category": {
+      "contradicted": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "insufficient": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supported": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "lexical_provider_adopted": {
+    "tp": 5,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0,
+    "unmapped": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "accuracy": 1.0,
+    "mean_mechanical_coverage": 0.25,
+    "runtime_seconds": 0.0047,
+    "per_category": {
+      "contradicted": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "insufficient": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supported": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  }
+}

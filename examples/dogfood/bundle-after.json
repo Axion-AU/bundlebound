@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "name": "pilot-assessment-corrected",
+  "description": "Remediated deliverable.",
+  "documents": [
+    {
+      "path": "after.md",
+      "id": "after.md"
+    }
+  ],
+  "sources": [
+    {
+      "path": "sources/pilot-notes.md",
+      "id": "pilot-notes.md",
+      "title": "Pilot evidence notes",
+      "retrieved_at": "2026-12-12T00:00:00Z",
+      "authority": "primary"
+    }
+  ],
+  "policy": {
+    "require_sources": true,
+    "min_coverage": 0.8,
+    "fail_on_outcomes": [
+      "contradicted"
+    ],
+    "fail_on_severities": [
+      "error"
+    ],
+    "max_contradictions": 0
+  },
+  "semantic": {
+    "provider": "none",
+    "adopt": false
+  }
+}

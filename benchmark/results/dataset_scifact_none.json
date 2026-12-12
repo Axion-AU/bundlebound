@@ -1,0 +1,93 @@
+{
+  "original_v0_1_0": {
+    "tp": 6,
+    "fp": 2,
+    "tn": 121,
+    "fn": 167,
+    "unmapped": 4,
+    "precision": 0.75,
+    "recall": 0.0347,
+    "f1": 0.0663,
+    "false_positive_rate": 0.0163,
+    "false_negative_rate": 0.9653,
+    "accuracy": 0.4291,
+    "mean_mechanical_coverage": null,
+    "runtime_seconds": 0.092,
+    "per_category": {
+      "contradict": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 0,
+        "fn": 63,
+        "precision": 1.0,
+        "recall": 0.0156,
+        "f1": 0.0308
+      },
+      "noinfo": {
+        "tp": 5,
+        "fp": 0,
+        "tn": 0,
+        "fn": 104,
+        "precision": 1.0,
+        "recall": 0.0459,
+        "f1": 0.0877
+      },
+      "support": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 121,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "improved_deterministic": {
+    "tp": 162,
+    "fp": 107,
+    "tn": 16,
+    "fn": 11,
+    "unmapped": 4,
+    "precision": 0.6022,
+    "recall": 0.9364,
+    "f1": 0.733,
+    "false_positive_rate": 0.8699,
+    "false_negative_rate": 0.0636,
+    "accuracy": 0.6014,
+    "mean_mechanical_coverage": 0.1267,
+    "runtime_seconds": 0.1693,
+    "per_category": {
+      "contradict": {
+        "tp": 57,
+        "fp": 0,
+        "tn": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.8906,
+        "f1": 0.9421
+      },
+      "noinfo": {
+        "tp": 105,
+        "fp": 0,
+        "tn": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.9633,
+        "f1": 0.9813
+      },
+      "support": {
+        "tp": 0,
+        "fp": 107,
+        "tn": 16,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "dataset": "scifact",
+  "split": "dev",
+  "cases": 300
+}

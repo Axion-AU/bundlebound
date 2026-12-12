@@ -3,3 +3,7 @@ __pycache__/
 out/
 bundlebound-report.md
 verifier-report.md
+
+# downloaded benchmark datasets and local caches
+benchmark/data_cache/
+.pytest_cache/

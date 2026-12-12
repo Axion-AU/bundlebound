@@ -1,20 +1,25 @@
 # Security policy
 
-## Reporting a vulnerability
+## Reporting
 
-Please report security vulnerabilities privately through GitHub's private
-vulnerability reporting for this repository (the "Report a vulnerability"
-button under the repository's Security tab), rather than opening a public
-issue. Please include steps to reproduce and the version or commit affected.
+Report vulnerabilities privately via GitHub's private vulnerability reporting
+button under the repository Security tab. Do not include secrets, credentials
+or personal data. Include the version or commit affected.
 
-We will acknowledge reports as promptly as we can and will coordinate
-disclosure with you. Please do not include secrets, credentials, or personal
-data in a report.
+## Scope and mitigations
 
-## Scope
-
-Bundlebound runs offline with the Python standard library only and makes no
-network requests. Reports about the checker itself — for example, inputs that
-cause it to crash, hang, or silently pass a document it should flag — are in
-scope. A clean Bundlebound report is not a security or correctness guarantee
-for the checked document; see the limitations in the README.
+- Untrusted documents and sources are bounded: 12 MiB per file by default,
+  with line/block/cell limits. Malformed input is a configuration/execution
+  error (exit 1), never a silent pass.
+- Relative links are confined to the document directory; escaping paths are
+  reported and never resolved.
+- The derived-expression evaluator permits arithmetic only — no attribute
+  access, imports or arbitrary calls.
+- Semantic providers are disabled by default. External transmission requires
+  explicit `allow_external_transmission=True` and a key; evidence is delimited
+  as untrusted data, model instructions inside evidence are ignored by
+  contract, payloads are capped and timed out, and judgements without a
+  verbatim quote are rejected.
+- URL sources are recorded as citations and never fetched by the core engine.
+- A clean report is not a security or correctness guarantee for the checked
+  document. See `docs/ENGINEERING_REPORT.md` for limitations.

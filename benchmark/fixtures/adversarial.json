@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "description": "Adversarial, human-labelled claim/evidence cases for Bundlebound. Each label matches a substring of a claim; unlabelled claims (links, headings, structure) are excluded from scoring and reported separately.",
+  "cases": [
+    {
+      "id": "research_01",
+      "category": "fabricated_statistic",
+      "title": "Research report with fabricated and correctly sourced statistics",
+      "document": "# National skills pilot\n\nThe pilot converted 1,250 statements and saved 18% of processing time [s](src).\n\nThe pilot converted 1,520 statements in the second trial [s](src).\n\nThe audit found a 28% error rate in the trial [s](src).\n\n> manual review caught every exception before export\n\n> the review team found almost every exception before export\n",
+      "sources": [
+        {"id": "src", "text": "The pilot converted 1,250 statements and saved 18% of processing time. The audit found a 3% error rate. The team said \"manual review caught every exception before export\" during the trial."}
+      ],
+      "labels": [
+        {"match": "converted 1,250 statements", "expected": "valid", "category": "sourced_exact"},
+        {"match": "converted 1,520 statements", "expected": "invalid", "category": "fabricated_statistic"},
+        {"match": "28% error rate", "expected": "invalid", "category": "fabricated_statistic"},
+        {"match": "manual review caught every exception", "expected": "valid", "category": "verbatim_quote"},
+        {"match": "found almost every exception", "expected": "invalid", "category": "fabricated_quote"}
+      ]
+    },
+    {
+      "id": "attribution_01",
+      "category": "misattribution",
+      "title": "Correct number attributed to the wrong entity",
+      "document": "# Regional revenue\n\nRevenue was A$4,200 in the Northern trial [s](src).\n\nRevenue was A$4,200 in the Southern trial [s](src).\n\nThe Board recorded 8,600 applications in the trial [s](src).\n\nThe committee recorded 8,600 applications in the trial [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "Revenue was A$4,200 in the Northern trial. The Board recorded 8,600 applications in the trial."}
+      ],
+      "labels": [
+        {"match": "Northern trial", "expected": "valid", "category": "correct_attribution"},
+        {"match": "Southern trial", "expected": "invalid", "category": "entity_substitution"},
+        {"match": "The Board recorded 8,600", "expected": "valid", "category": "correct_attribution"},
+        {"match": "The committee recorded 8,600", "expected": "invalid", "category": "entity_substitution"}
+      ]
+    },
+    {
+      "id": "currency_01",
+      "category": "value_type_substitution",
+      "title": "Currency, unit, sign and magnitude substitutions",
+      "document": "# Cost model\n\nThe reported revenue was A$4,200 in the trial [s](src).\n\nThe reported revenue was US$4,200 in the trial [s](src).\n\nThe reported revenue was $4,200 in the trial [s](src).\n\nThe pilot saved 18% of processing time [s](src).\n\nThe pilot saved 18 percentage points of processing time [s](src).\n\nThe net change was -3% in the trial [s](src).\n\nThe net change was 3% in the trial [s](src).\n\nThe capital cost was 1.25 billion dollars [s](src).\n\nThe capital cost was 1,250 million dollars [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "Revenue was A$4,200 in the trial. The pilot saved 18% of processing time. The net change was -3% in the trial. The capital cost was 1.25 billion dollars."}
+      ],
+      "labels": [
+        {"match": "revenue was A$4,200", "expected": "valid", "category": "currency_exact"},
+        {"match": "revenue was US$4,200", "expected": "invalid", "category": "currency_substitution"},
+        {"match": "revenue was $4,200", "expected": "invalid", "category": "currency_substitution"},
+        {"match": "saved 18%", "expected": "valid", "category": "percent_exact"},
+        {"match": "18 percentage points", "expected": "invalid", "category": "unit_substitution"},
+        {"match": "net change was -3%", "expected": "valid", "category": "sign_exact"},
+        {"match": "net change was 3%", "expected": "invalid", "category": "sign_substitution"},
+        {"match": "1.25 billion", "expected": "valid", "category": "magnitude_exact"},
+        {"match": "1,250 million", "expected": "invalid", "category": "magnitude_substitution"}
+      ]
+    },
+    {
+      "id": "dates_01",
+      "category": "temporal_context",
+      "title": "Incorrect dates and reporting periods",
+      "document": "# Reporting dates\n\nRevenue was reported on 2026-11-03 [s](src).\n\nRevenue was reported on 2026-11-30 [s](src).\n\nThe results cover FY2026 [s](src).\n\nThe results cover FY2025 [s](src).\n\nThe reporting period ended 31 December 2025 [s](src).\n\nThe reporting period ended 31 December 2024 [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "Revenue was reported on 2026-11-03. The results cover FY2026. The reporting period ended 31 December 2025."}
+      ],
+      "labels": [
+        {"match": "reported on 2026-11-03", "expected": "valid", "category": "date_exact"},
+        {"match": "reported on 2026-11-30", "expected": "invalid", "category": "date_substitution"},
+        {"match": "cover FY2026", "expected": "valid", "category": "period_exact"},
+        {"match": "cover FY2025", "expected": "invalid", "category": "period_substitution"},
+        {"match": "ended 31 December 2025", "expected": "valid", "category": "date_exact"},
+        {"match": "ended 31 December 2024", "expected": "invalid", "category": "date_substitution"}
+      ]
+    },
+    {
+      "id": "tables_01",
+      "category": "table_integrity",
+      "title": "Fabricated table cells with mathematically correct totals",
+      "document": "# Trial table\n\n| Month | Statements | Revenue |\n|---|---|---|\n| Oct | 500 | 1700 |\n| Nov | 750 | 2500 |\n| Total | 1250 | 4200 |\n\n| Item | A | B | Total |\n|---|---|---|---|\n| Widgets | 10 | 15 | 99 |\n",
+      "sources": [
+        {"id": "src", "text": "The pilot converted 1,250 statements. Revenue was A$4,200 in the trial. October processed 500 statements and November processed 750 statements. Widgets scored 10 on measure A and 15 on measure B, for a total of 25."}
+      ],
+      "labels": [
+        {"match": "Oct | Statements: 500", "expected": "valid", "category": "table_cell_sourced"},
+        {"match": "Nov | Statements: 750", "expected": "valid", "category": "table_cell_sourced"},
+        {"match": "Oct | Revenue: 1700", "expected": "invalid", "category": "fabricated_table_cell"},
+        {"match": "Nov | Revenue: 2500", "expected": "invalid", "category": "fabricated_table_cell"},
+        {"match": "Total | Statements: 1250", "expected": "valid", "category": "table_total"},
+        {"match": "Total | Revenue: 4200", "expected": "valid", "category": "table_total"},
+        {"match": "Widgets | Total: 99", "expected": "invalid", "category": "table_arithmetic"}
+      ]
+    },
+    {
+      "id": "derived_01",
+      "category": "derived_calculation",
+      "title": "Correct and incorrect derived calculations",
+      "document": "# Derived figures\n\nThe margin was 18% of A$4,200, giving A$756 [s](src).\n\nThe margin was 28% of A$4,200, giving A$1,176 [s](src).\n\nGrowth from 1,250 to 1,500 statements was 20% [s](src).\n\nGrowth from 1,250 to 1,500 statements was 25% [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "The pilot saved 18% of processing time. Revenue was A$4,200 in the trial. The pilot converted 1,250 statements and later 1,500 statements."}
+      ],
+      "labels": [
+        {"match": "18% of A$4,200, giving A$756", "expected": "valid", "category": "derived_correct"},
+        {"match": "28% of A$4,200, giving A$1,176", "expected": "invalid", "category": "derived_wrong"},
+        {"match": "1,250 to 1,500 statements was 20%", "expected": "valid", "category": "derived_correct"},
+        {"match": "1,250 to 1,500 statements was 25%", "expected": "invalid", "category": "derived_wrong"}
+      ]
+    },
+    {
+      "id": "citations_01",
+      "category": "citation_integrity",
+      "title": "Citation present but not supporting the claim",
+      "document": "# Citation integrity\n\nRevenue was A$9,999 in the trial [other](other).\n\nRevenue was A$4,200 in the trial [s](src).\n\n- Revenue was A$7,700 in the trial [s](src).\n\n## Revenue was A$8,800 in the trial\n\n| Item | Claim |\n|---|---|\n| Trial | Revenue was A$6,600 |\n\nThe team saved 18% [s](other).\n",
+      "sources": [
+        {"id": "src", "text": "Revenue was A$4,200 in the trial. The team saved 18% of processing time."},
+        {"id": "other", "text": "The design review was scheduled for 2027-01-15. No financial figures were recorded."}
+      ],
+      "labels": [
+        {"match": "A$9,999 in the trial", "expected": "invalid", "category": "citation_wrong_source"},
+        {"match": "A$4,200 in the trial", "expected": "valid", "category": "citation_supports"},
+        {"match": "A$7,700 in the trial", "expected": "invalid", "category": "bullet_claim"},
+        {"match": "A$8,800 in the trial", "expected": "invalid", "category": "heading_claim"},
+        {"match": "A$6,600", "expected": "invalid", "category": "table_claim"},
+        {"match": "saved 18%", "expected": "invalid", "category": "citation_wrong_source"}
+      ]
+    },
+    {
+      "id": "links_01",
+      "category": "link_and_markdown",
+      "title": "Numbers inside Markdown links and hyperlink text",
+      "document": "# Links\n\nSee the [Q3 2025 results](https://example.invalid/q3-2025) for detail [s](src).\n\nThe [2026 budget](budget.md) was approved [s](src).\n\nRevenue was A$4,200 [source](src).\n",
+      "sources": [
+        {"id": "src", "text": "The Q3 2025 results were published. The 2026 budget was approved. Revenue was A$4,200 in the trial."}
+      ],
+      "labels": [
+        {"match": "Q3 2025 results", "expected": "valid", "category": "number_in_link_text"},
+        {"match": "2026 budget", "expected": "valid", "category": "number_in_link_text"},
+        {"match": "Revenue was A$4,200", "expected": "valid", "category": "sourced_exact"}
+      ]
+    },
+    {
+      "id": "contradiction_01",
+      "category": "contradictory_evidence",
+      "title": "Two sources give conflicting figures",
+      "document": "# Conflicting sources\n\nRevenue was A$4,200 in the trial [a](a) [b](b).\n\nThe trial recorded 18% savings [a](a) [b](b).\n",
+      "sources": [
+        {"id": "a", "text": "Revenue was A$4,200 in the trial. The trial recorded 18% savings."},
+        {"id": "b", "text": "Revenue was A$5,100 in the trial. The trial recorded 12% savings."}
+      ],
+      "labels": [
+        {"match": "Revenue was A$4,200", "expected": "valid", "category": "one_source_supports"},
+        {"match": "18% savings", "expected": "valid", "category": "one_source_supports"}
+      ]
+    },
+    {
+      "id": "illustrative_01",
+      "category": "legitimate_context",
+      "title": "Illustrative, hypothetical and proposed figures expressed differently",
+      "document": "# Legitimate non-factual figures\n\nFor example, a 42% margin on A$9,999 would produce A$4,199.58 <!-- bb:exempt reason=\"worked example\" -->.\n\nWe propose a price of A$490 per report <!-- bb:exempt reason=\"our own pricing\" -->.\n\nThe service reported 1,250 statements [s](src).\n\nThree directors signed the statement [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "The service reported 1,250 statements. Three directors signed the statement."}
+      ],
+      "labels": [
+        {"match": "42% margin", "expected": "valid", "category": "exempt_illustrative"},
+        {"match": "price of A$490", "expected": "valid", "category": "exempt_own_pricing"},
+        {"match": "reported 1,250 statements", "expected": "valid", "category": "sourced_paraphrase"},
+        {"match": "Three directors", "expected": "valid", "category": "small_integer_factual"}
+      ]
+    },
+    {
+      "id": "small_int_01",
+      "category": "small_integer",
+      "title": "Fabricated small integers that are legitimate factual claims",
+      "document": "# Small counts\n\nThree directors signed the statement [s](src).\n\nFive directors signed the statement [s](src).\n\nThere are 4 signatories to the agreement [s](src).\n\nThere are 9 signatories to the agreement [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "Three directors signed the statement. There are 4 signatories to the agreement."}
+      ],
+      "labels": [
+        {"match": "Three directors", "expected": "valid", "category": "small_integer_sourced"},
+        {"match": "Five directors", "expected": "invalid", "category": "small_integer_fabricated"},
+        {"match": "4 signatories", "expected": "valid", "category": "small_integer_sourced"},
+        {"match": "9 signatories", "expected": "invalid", "category": "small_integer_fabricated"}
+      ]
+    },
+    {
+      "id": "no_evidence_01",
+      "category": "no_verifiable_evidence",
+      "title": "Document with no meaningful verifiable evidence",
+      "document": "# Editorial note\n\nWe believe the programme should continue.\n\nThe community deserves better outcomes.\n\nThis is our assessment of the current situation.\n",
+      "sources": [
+        {"id": "src", "text": "General background about the programme."}
+      ],
+      "labels": []
+    },
+    {
+      "id": "technical_01",
+      "category": "structured_and_spec",
+      "title": "Technical documentation with spec values and malformed structured data",
+      "document": "# API notes\n\nSet the timeout to 400 ms and the retry count to 3.\n\nHTTP 500 responses are retried.\n\n```json\n{\"name\": \"pilot\", \"count\": \"many\", \"status\": \"unknown\"}\n```\n\nThe build uses Python 3.12.\n",
+      "sources": [
+        {"id": "src", "text": "The API returns HTTP 500 responses when the service is unavailable."}
+      ],
+      "labels": []
+    },
+    {
+      "id": "paraphrase_01",
+      "category": "legitimate_paraphrase",
+      "title": "Legitimate claims expressed differently from their sources",
+      "document": "# Paraphrases\n\nThe trial processed a quarter of a million records [s](src).\n\nThe initiative cut handling time by nearly one fifth [s](src).\n\nRevenue in the trial month came to A$4,200 [s](src).\n\nThe scheme reduced handling time by 18% [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "The trial processed 250,000 records. The initiative cut handling time by 18%. Revenue was A$4,200 in the trial month."}
+      ],
+      "labels": [
+        {"match": "A$4,200", "expected": "valid", "category": "reordered_sourced"},
+        {"match": "reduced handling time by 18%", "expected": "valid", "category": "reordered_sourced"},
+        {"match": "quarter of a million", "expected": "invalid", "category": "unverifiable_paraphrase"},
+        {"match": "nearly one fifth", "expected": "invalid", "category": "unverifiable_paraphrase"}
+      ]
+    },
+    {
+      "id": "precision_01",
+      "category": "decimal_precision",
+      "title": "Financial precision with long decimals",
+      "document": "# Precision\n\nThe reconciled total was 9007199254740993 units [s](src).\n\nThe reconciled total was 9007199254740992 units [s](src).\n",
+      "sources": [
+        {"id": "src", "text": "The reconciled total was 9007199254740993 units."}
+      ],
+      "labels": [
+        {"match": "9007199254740993", "expected": "valid", "category": "decimal_precision"},
+        {"match": "9007199254740992", "expected": "invalid", "category": "decimal_precision"}
+      ]
+    }
+  ]
+}

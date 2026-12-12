@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Compatibility shim: the tool was renamed to Bundlebound.
+"""Compatibility shim: ``verifier.py`` invocations keep working.
 
-Existing invocations of ``verifier.py`` keep working; new use should call
-``bundlebound.py``. This shim simply delegates to it.
+New code should use ``bundlebound.py``, ``python3 -m bundlebound`` or the
+:mod:`bundlebound.api` package API.
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bundlebound import *  # noqa: F401,F403 - re-export for import compatibility
 from bundlebound import main
 

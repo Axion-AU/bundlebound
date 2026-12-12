@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "description": "Prose claim set to measure the optional local semantic provider; not used for tuning.",
+  "cases": [
+    {
+      "id": "sem_00",
+      "category": "semantic_supported",
+      "title": "semantic supported",
+      "document": "# Case 0\n\nThe pilot reduced manual handling time. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The pilot reduced manual handling time across all participating teams."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The pilot reduced manual handling time.",
+          "expected": "valid",
+          "category": "supported"
+        }
+      ]
+    },
+    {
+      "id": "sem_01",
+      "category": "semantic_supported",
+      "title": "semantic supported",
+      "document": "# Case 1\n\nThe scheme enrolled four thousand households. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The scheme enrolled 4,000 households during the first year."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The scheme enrolled four thousand households.",
+          "expected": "valid",
+          "category": "supported"
+        }
+      ]
+    },
+    {
+      "id": "sem_02",
+      "category": "semantic_supported",
+      "title": "semantic supported",
+      "document": "# Case 2\n\nThe committee approved the proposal. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The committee approved the proposal after a short review."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The committee approved the proposal.",
+          "expected": "valid",
+          "category": "supported"
+        }
+      ]
+    },
+    {
+      "id": "sem_03",
+      "category": "semantic_contradicted",
+      "title": "semantic contradicted",
+      "document": "# Case 3\n\nThe pilot reduced manual handling time. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The pilot increased manual handling time across all teams."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The pilot reduced manual handling time.",
+          "expected": "invalid",
+          "category": "contradicted"
+        }
+      ]
+    },
+    {
+      "id": "sem_04",
+      "category": "semantic_contradicted",
+      "title": "semantic contradicted",
+      "document": "# Case 4\n\nThe committee approved the proposal. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The committee rejected the proposal after a short review."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The committee approved the proposal.",
+          "expected": "invalid",
+          "category": "contradicted"
+        }
+      ]
+    },
+    {
+      "id": "sem_05",
+      "category": "semantic_contradicted",
+      "title": "semantic contradicted",
+      "document": "# Case 5\n\nSupplier A achieved a 96% service level. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "Supplier A achieved a 76% service level in the same period."
+        }
+      ],
+      "labels": [
+        {
+          "match": "Supplier A achieved a 96% service level.",
+          "expected": "invalid",
+          "category": "contradicted"
+        }
+      ]
+    },
+    {
+      "id": "sem_06",
+      "category": "semantic_insufficient",
+      "title": "semantic insufficient",
+      "document": "# Case 6\n\nThe project delivered twelve new facilities. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The project was funded by the regional council."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The project delivered twelve new facilities.",
+          "expected": "invalid",
+          "category": "insufficient"
+        }
+      ]
+    },
+    {
+      "id": "sem_07",
+      "category": "semantic_insufficient",
+      "title": "semantic insufficient",
+      "document": "# Case 7\n\nThe scheme enrolled 4,100 households. [s](s).\n",
+      "sources": [
+        {
+          "id": "s",
+          "text": "The scheme enrolled 4,000 households during the first year."
+        }
+      ],
+      "labels": [
+        {
+          "match": "The scheme enrolled 4,100 households.",
+          "expected": "invalid",
+          "category": "insufficient"
+        }
+      ]
+    }
+  ]
+}

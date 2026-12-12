@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "description": "Held-out evaluation set. Authored independently of the development fixtures and not used to tune detection logic. All data is synthetic.",
+  "cases": [
+    {
+      "id": "held_01",
+      "category": "fabricated_statistic",
+      "title": "Procurement evaluation with invented performance figures",
+      "document": "# Supplier evaluation\n\nThe tender assessed 240 submissions [evidence](ev).\n\nThe tender assessed 310 submissions [evidence](ev).\n\nVendor A achieved a 96% service level [evidence](ev).\n\nVendor A achieved a 99% service level [evidence](ev).\n\nThe evaluation panel said \"the submission met every mandatory criterion\" [evidence](ev).\n\nThe evaluation panel said \"the submission met most mandatory criteria\" [evidence](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "The tender assessed 240 submissions. Vendor A achieved a 96% service level. The panel said \"the submission met every mandatory criterion\"."}
+      ],
+      "labels": [
+        {"match": "assessed 240 submissions", "expected": "valid", "category": "sourced"},
+        {"match": "assessed 310 submissions", "expected": "invalid", "category": "fabricated"},
+        {"match": "96% service level", "expected": "valid", "category": "sourced"},
+        {"match": "99% service level", "expected": "invalid", "category": "fabricated"},
+        {"match": "met every mandatory criterion", "expected": "valid", "category": "quote"},
+        {"match": "met most mandatory criteria", "expected": "invalid", "category": "quote"}
+      ]
+    },
+    {
+      "id": "held_02",
+      "category": "attribution",
+      "title": "Values moved between departments and years",
+      "document": "# Departmental funding\n\nFunding for Health was A$12.4 million in FY2025 [ev](ev).\n\nFunding for Housing was A$12.4 million in FY2025 [ev](ev).\n\nFunding for Health was A$12.4 million in FY2024 [ev](ev).\n\nThe Treasury reported 75 audit findings [ev](ev).\n\nThe Audit Office reported 75 audit findings [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "Funding for Health was A$12.4 million in FY2025. The Treasury reported 75 audit findings."}
+      ],
+      "labels": [
+        {"match": "Health was A$12.4 million in FY2025", "expected": "valid", "category": "attribution"},
+        {"match": "Housing was A$12.4 million", "expected": "invalid", "category": "entity_swap"},
+        {"match": "Health was A$12.4 million in FY2024", "expected": "invalid", "category": "period_swap"},
+        {"match": "Treasury reported 75", "expected": "valid", "category": "attribution"},
+        {"match": "Audit Office reported 75", "expected": "invalid", "category": "entity_swap"}
+      ]
+    },
+    {
+      "id": "held_03",
+      "category": "unit_sign_precision",
+      "title": "Signed financial figures and unit changes",
+      "document": "# Balance sheet\n\nThe fund recorded a -2.5% return [ev](ev).\n\nThe fund recorded a 2.5% return [ev](ev).\n\nOperating costs were A$860 thousand [ev](ev).\n\nOperating costs were A$860 million [ev](ev).\n\nThe asset was 14 kilograms [ev](ev).\n\nThe asset was 14 kilometres [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "The fund recorded a -2.5% return. Operating costs were A$860 thousand. The asset was 14 kilograms."}
+      ],
+      "labels": [
+        {"match": "-2.5% return", "expected": "valid", "category": "sign"},
+        {"match": "a 2.5% return", "expected": "invalid", "category": "sign"},
+        {"match": "A$860 thousand", "expected": "valid", "category": "magnitude"},
+        {"match": "A$860 million", "expected": "invalid", "category": "magnitude"},
+        {"match": "14 kilograms", "expected": "valid", "category": "unit"},
+        {"match": "14 kilometres", "expected": "invalid", "category": "unit"}
+      ]
+    },
+    {
+      "id": "held_04",
+      "category": "table_and_math",
+      "title": "Spreadsheet-like table with a wrong intermediate entry",
+      "document": "# Cash flow\n\n| Quarter | Inflow | Outflow | Net |\n|---|---|---|---|\n| Q1 | 90 | 30 | 60 |\n| Q2 | 110 | 40 | 70 |\n| Total | 200 | 70 | 130 |\n",
+      "sources": [
+        {"id": "ev", "text": "Q1 inflow was 90 and outflow was 30. Q2 inflow was 110 and outflow was 40. Total inflow was 200 and total outflow was 70."}
+      ],
+      "labels": [
+        {"match": "Q1 | Inflow: 90", "expected": "valid", "category": "cell"},
+        {"match": "Q2 | Inflow: 110", "expected": "valid", "category": "cell"},
+        {"match": "Total | Inflow: 200", "expected": "valid", "category": "total"},
+        {"match": "Total | Outflow: 70", "expected": "valid", "category": "total"},
+        {"match": "Q2 | Net: 70", "expected": "valid", "category": "derived_total"}
+      ]
+    },
+    {
+      "id": "held_05",
+      "category": "citation",
+      "title": "Citations attached to the wrong evidence passage",
+      "document": "# Policy brief\n\nThe scheme enrolled 4,800 households [a](a).\n\nThe scheme enrolled 4,800 households [b](b).\n\nThe scheme enrolled 5,800 households [a](a).\n\n- The scheme enrolled 7,100 households [b](b).\n",
+      "sources": [
+        {"id": "a", "text": "The scheme enrolled 4,800 households in the first year."},
+        {"id": "b", "text": "The scheme enrolled 4,800 households in the first year. Wait — a later correction recorded 7,100 households."}
+      ],
+      "labels": [
+        {"match": "enrolled 4,800 households [a]", "expected": "valid", "category": "citation_support"},
+        {"match": "enrolled 4,800 households [b]", "expected": "valid", "category": "citation_support"},
+        {"match": "enrolled 5,800 households", "expected": "invalid", "category": "fabricated"},
+        {"match": "enrolled 7,100 households", "expected": "valid", "category": "bullet_sourced"}
+      ]
+    },
+    {
+      "id": "held_06",
+      "category": "legitimate_context",
+      "title": "Proposed scenario and reordered legitimate claims",
+      "document": "# Options\n\nIn a hypothetical scenario, uptake could reach 70% <!-- bb:exempt reason=\"modelled scenario\" -->.\n\nOur proposed fee is $120 per seat <!-- bb:exempt reason=\"our price\" -->.\n\nAcross the program, 240 submissions were assessed [ev](ev).\n\nThe panel assessed 240 submissions [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "The tender assessed 240 submissions."}
+      ],
+      "labels": [
+        {"match": "hypothetical scenario", "expected": "valid", "category": "exempt"},
+        {"match": "proposed fee", "expected": "valid", "category": "exempt"},
+        {"match": "240 submissions were assessed", "expected": "valid", "category": "paraphrase"},
+        {"match": "panel assessed 240 submissions", "expected": "valid", "category": "paraphrase"}
+      ]
+    },
+    {
+      "id": "held_07",
+      "category": "no_verifiable_evidence",
+      "title": "Opinion-only document",
+      "document": "# Commentary\n\nThis approach seems sensible.\n\nWe should invest more in training.\n\nThe current arrangement is unsatisfactory.\n",
+      "sources": [{"id": "ev", "text": "Background notes about training arrangements."}],
+      "labels": []
+    },
+    {
+      "id": "held_08",
+      "category": "dates",
+      "title": "Reporting date and period variants",
+      "document": "# Timeline\n\nThe audit was published on 4 March 2026 [ev](ev).\n\nThe audit was published on 4 April 2026 [ev](ev).\n\nThe figures relate to the year ended 31 December 2024 [ev](ev).\n\nThe figures relate to the year ended 31 December 2023 [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "The audit was published on 4 March 2026. The figures relate to the year ended 31 December 2024."}
+      ],
+      "labels": [
+        {"match": "published on 4 March 2026", "expected": "valid", "category": "date"},
+        {"match": "published on 4 April 2026", "expected": "invalid", "category": "date"},
+        {"match": "ended 31 December 2024", "expected": "valid", "category": "period"},
+        {"match": "ended 31 December 2023", "expected": "invalid", "category": "period"}
+      ]
+    },
+    {
+      "id": "held_09",
+      "category": "small_integers",
+      "title": "Small counts with word and digit forms",
+      "document": "# Signatories\n\nTwo witnesses signed the register [ev](ev).\n\nFour witnesses signed the register [ev](ev).\n\nThe site has 6 entrances [ev](ev).\n\nThe site has 7 entrances [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "Two witnesses signed the register. The site has 6 entrances."}
+      ],
+      "labels": [
+        {"match": "Two witnesses", "expected": "valid", "category": "small"},
+        {"match": "Four witnesses", "expected": "invalid", "category": "small"},
+        {"match": "6 entrances", "expected": "valid", "category": "small"},
+        {"match": "7 entrances", "expected": "invalid", "category": "small"}
+      ]
+    },
+    {
+      "id": "held_10",
+      "category": "derived",
+      "title": "Derived percentages and totals",
+      "document": "# Calculations\n\nThe cohort grew from 800 to 960 cases, an increase of 20% [ev](ev).\n\nThe cohort grew from 800 to 960 cases, an increase of 25% [ev](ev).\n\nA 15% surcharge on $200 gives $30 [ev](ev).\n\nA 15% surcharge on $200 gives $40 [ev](ev).\n",
+      "sources": [
+        {"id": "ev", "text": "The cohort grew from 800 to 960 cases. A 15% surcharge applies to a $200 base."}
+      ],
+      "labels": [
+        {"match": "increase of 20%", "expected": "valid", "category": "derived"},
+        {"match": "increase of 25%", "expected": "invalid", "category": "derived"},
+        {"match": "gives $30", "expected": "valid", "category": "derived"},
+        {"match": "gives $40", "expected": "invalid", "category": "derived"}
+      ]
+    }
+  ]
+}

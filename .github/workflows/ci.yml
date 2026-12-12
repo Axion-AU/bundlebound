@@ -14,5 +14,12 @@ jobs:
           python-version: "3.12"
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
-      - name: Verify the worked example bundle
-        run: python3 bundlebound.py --bundle examples/bundle.json
+      - name: Run benchmark harness (regression check)
+        run: python3 -m benchmark.harness --engine both --out /tmp/bundlebound-benchmark
+      - name: Verify v0.1 compatibility example
+        run: python3 bundlebound.py --bundle tests/fixtures/bundle.example.json || test $? -eq 2
+      - name: Verify v2 worked examples
+        run: |
+          python3 bundlebound.py --bundle examples/bundle.json
+          python3 bundlebound.py --bundle examples/dogfood/bundle-before.json; test $? -eq 2
+          python3 bundlebound.py --bundle examples/dogfood/bundle-after.json
