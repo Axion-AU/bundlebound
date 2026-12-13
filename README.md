@@ -153,6 +153,11 @@ For tender or grant documents, see [Tender Check](https://axionventures.com.au/t
 
 Contact: ethan@axionventures.com.au
 
+## Contributions
+
+Outside engineers have merged changes into this repository after independent review. Who
+they are and what landed is listed at [axionventures.com.au/contributors](https://axionventures.com.au/contributors?utm_source=github&utm_medium=referral&utm_campaign=first-external-contributions).
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
