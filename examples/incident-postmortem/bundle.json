@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "name": "incident-postmortem-before",
+  "description": "Synthetic harbor relay incident (before correction).",
+  "documents": [
+    {
+      "path": "before.md",
+      "id": "before.md"
+    }
+  ],
+  "sources": [
+    {
+      "path": "sources/notes.md",
+      "id": "sources/notes.md",
+      "title": "Harbor relay incident notes",
+      "authority": "primary",
+      "retrieved_at": "2026-04-20T00:00:00Z"
+    }
+  ],
+  "policy": {
+    "require_sources": true,
+    "min_coverage": 0.8,
+    "fail_on_outcomes": [
+      "contradicted"
+    ],
+    "fail_on_severities": [
+      "error"
+    ],
+    "max_contradictions": 0
+  },
+  "semantic": {
+    "provider": "none",
+    "adopt": false
+  }
+}

@@ -317,6 +317,20 @@ class BundleAllowlistTests(unittest.TestCase):
                 {"documents": ["report.md"],
                  "sources": [{"path": "source.md", "url": "https://example.com"}]}, "b2.json"))
 
+    def test_synthetic_example_bundles(self):
+        for example in ("incident-postmortem", "grant-budget"):
+            for manifest, code, verdict in (("bundle.json", 2, "FAIL"),
+                                             ("bundle-after.json", 0, "PASS")):
+                with self.subTest(example=example, manifest=manifest):
+                    path = ROOT / "examples" / example / manifest
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "bundlebound.py"), "--bundle", str(path)],
+                        capture_output=True, text=True)
+                    self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+                    self.assertIn("Policy: " + verdict, result.stdout)
+                    if code == 2:
+                        self.assertIn("insufficient_evidence=1", result.stdout)
+
     def test_cli_bundle_exit_codes_and_init_bundle(self):
         (self.dir / "pricing.md").write_text("Our price is $490 per report.\n")
         bundle = self.write_bundle({
