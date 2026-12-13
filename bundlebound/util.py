@@ -236,12 +236,23 @@ def parse_dates(text: str, start: int = 0) -> list[Temporal]:
             found.append(Temporal(raw=m.group(0), iso=f"{int(m[2]):04d}-{mo:02d}",
                                   year=int(m[2]), month=mo, granularity="month",
                                   span=Span(start + m.start(), start + m.end())))
+    # A two-year financial year ("FY2025-26") is one period, not "FY2025".
+    fy_ranges: list[tuple[int, int]] = []
+    for m in re.finditer(r"\bFY\s*(20\d{2})\s*[-/]\s*(\d{2})\b", text, re.I):
+        first = int(m[1])
+        second = first // 100 * 100 + int(m[2])
+        fy_ranges.append((start + m.start(), start + m.end()))
+        found.append(Temporal(raw=m.group(0), year=first, granularity="period",
+                              period=f"FY{first}-{second % 100:02d}",
+                              span=Span(start + m.start(), start + m.end())))
     for m in re.finditer(r"\b(20\d{2})[- ]?(Q[1-4]|H[12]|FY)\b", text, re.I):
         period = f"{m[1]} {m[2].upper()}"
         found.append(Temporal(raw=m.group(0), year=int(m[1]),
                               granularity="period", period=period,
                               span=Span(start + m.start(), start + m.end())))
     for m in re.finditer(r"\b(FY|Q[1-4]|H[12])\s*(20\d{2})\b", text, re.I):
+        if any(a <= start + m.start() and start + m.end() <= b for a, b in fy_ranges):
+            continue
         period = f"{m[2]} {m[1].upper()}"
         found.append(Temporal(raw=m.group(0), year=int(m[2]),
                               granularity="period", period=period,
