@@ -44,6 +44,13 @@ class QuantityTests(unittest.TestCase):
         q = parse_quantity_text("9007199254740993", 0)[0]
         self.assertEqual(q.value, Decimal("9007199254740993"))
 
+    def test_financial_year_range_is_one_period(self):
+        temporal = parse_dates("FY2025-26")
+        self.assertEqual(len(temporal), 1)
+        self.assertEqual(temporal[0].raw, "FY2025-26")
+        self.assertEqual(temporal[0].period, "FY2025-26")
+        self.assertEqual((temporal[0].span.start, temporal[0].span.end), (0, 9))
+
     def test_scale_does_not_consume_words(self):
         self.assertEqual([q.value for q in parse_quantity_text("1,250 to 1,500", 0)],
                          [Decimal("1250"), Decimal("1500")])
