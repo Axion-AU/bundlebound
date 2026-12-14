@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "name": "incident-postmortem",
+  "description": "Synthetic post-mortem whose duration claim disagrees with the timeline.",
+  "documents": [{"path": "report.md", "sources": ["sources/incident-timeline.md"]}],
+  "sources": [{"path": "sources/incident-timeline.md", "id": "timeline", "authority": "primary"}],
+  "policy": {"require_sources": true, "min_coverage": 0.75, "max_contradictions": 0, "fail_on_severities": ["error"]},
+  "semantic": {"provider": "none", "adopt": false}
+}
