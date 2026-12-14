@@ -21,6 +21,17 @@ python3 -m bundlebound --bundle bundle.json
 python3 -m bundlebound --doc report.md --source sources/notes.md --format json
 ```
 
+For GitHub Code Scanning, run verification from the repository root so
+SARIF paths match the checkout. For example:
+
+```bash
+python3 -m bundlebound --bundle examples/dogfood/bundle-after.json --format sarif --out results.sarif
+```
+
+`--format sarif` writes SARIF 2.1.0 locally for bundles and single documents.
+It does not upload anything or change policy exits. Check the exit code even
+when the results array is empty.
+
 `bundlebound.py` and `verifier.py` remain as compatibility entry points.
 
 ## GitHub Action: published v0.1.0
