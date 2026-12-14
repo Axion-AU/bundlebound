@@ -14,6 +14,7 @@ from .api import (build_context, ingest_document, ingest_sources, load_bundle,
 from .models import (BundleboundError, Finding, PolicyDecision, Severity,
                      VerificationNotRun)
 from .report import evaluate_policy, merge_policy
+from .sarif import report_sarif
 from .semantic import ExternalModelProvider, LexicalEntailmentProvider, NullProvider
 from .util import load_json_file
 from .legacy import parse_list_input
@@ -98,7 +99,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sources-input", default="", help="sources as newline- or space-separated paths")
     ap.add_argument("--source-id", help="explicit id for a single --source/--text input")
     ap.add_argument("--text", help="inline document text instead of --doc")
-    ap.add_argument("--format", choices=("md", "json"), default="md")
+    formats = {"md": report_markdown, "json": report_json, "sarif": report_sarif}
+    ap.add_argument("--format", choices=tuple(formats), default="md")
     ap.add_argument("--out", help="write the report to this file instead of stdout")
     ap.add_argument("--fail-on", choices=("error", "warning", "never"), default="error")
     ap.add_argument("--policy", help="JSON file overriding verification policy")
@@ -171,8 +173,7 @@ def main(argv: list[str] | None = None) -> int:
             passed = payload.passed if hasattr(payload, "passed") else True
             text_out = (json.dumps(payload, indent=2) + "\n"
                         if not hasattr(payload, "public")
-                        else (report_json(payload) if args.format == "json"
-                              else report_markdown(payload)))
+                        else formats[args.format](payload))
         else:
             if args.retrieve:
                 from .evidence import EvidenceStore
@@ -208,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
                 payload = report
                 findings = report.findings
                 passed = report.policy.passed
-                text_out = report_json(report) if args.format == "json" else report_markdown(report)
+                text_out = formats[args.format](report)
         if args.out:
             Path(args.out).write_text(text_out)
         else:
