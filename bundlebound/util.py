@@ -204,32 +204,30 @@ def parse_dates(text: str, start: int = 0) -> list[Temporal]:
     text = fold(text)
     found: list[Temporal] = []
 
-    def add(raw: str, y: int, mo: int, d: int, gran: str, period: str | None = None):
+    def add(raw: str, y: int, mo: int, d: int, gran: str, idx: int,
+            period: str | None = None):
         try:
             import datetime
             canonical = datetime.date(y, mo, d).isoformat() if gran == "day" else (
                 f"{y:04d}-{mo:02d}" if gran == "month" else f"{y:04d}")
         except ValueError:
             return
-        idx = text.find(raw, found[-1].span.end if found else 0)
-        if idx < 0:
-            idx = 0
         found.append(Temporal(raw=raw, iso=canonical, year=y, month=mo, day=d,
                               granularity=gran, period=period,
                               span=Span(start + idx, start + idx + len(raw))))
 
     for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", text):
-        add(m.group(0), int(m[1]), int(m[2]), int(m[3]), "day")
+        add(m.group(0), int(m[1]), int(m[2]), int(m[3]), "day", m.start())
     for m in re.finditer(r"\b(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})\b", text):
         mo = MONTHS.get(m[2].lower());
         if mo:
-            add(m.group(0), int(m[3]), mo, int(m[1]), "day")
+            add(m.group(0), int(m[3]), mo, int(m[1]), "day", m.start())
     for m in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b", text):
         mo = MONTHS.get(m[1].lower());
         if mo:
-            add(m.group(0), int(m[3]), mo, int(m[2]), "day")
+            add(m.group(0), int(m[3]), mo, int(m[2]), "day", m.start())
     for m in re.finditer(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", text):
-        add(m.group(0), int(m[3]), int(m[2]), int(m[1]), "day")
+        add(m.group(0), int(m[3]), int(m[2]), int(m[1]), "day", m.start())
     for m in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{4})\b", text):
         mo = MONTHS.get(m[1].lower())
         if mo:
