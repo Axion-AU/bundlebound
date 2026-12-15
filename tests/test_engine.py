@@ -62,6 +62,27 @@ class QuantityTests(unittest.TestCase):
         self.assertEqual(parse_dates("FY2025")[0].canonical, "2025 FY")
         self.assertEqual(parse_dates("Q3 2026")[0].canonical, "2026 Q3")
 
+    def test_date_spans_use_match_offsets_across_formats(self):
+        # Regression: spans were re-found by searching from the previous
+        # pattern's end, so a named-month date preceding an ISO date in the
+        # text got span start 0. That swallowed an unrelated leading
+        # quantity during claim extraction and leaked the day number as one.
+        text = "42 items were due on 12 January 2026 and filed 2026-02-03."
+        for temporal in parse_dates(text):
+            self.assertEqual(text[temporal.span.start:temporal.span.end],
+                             temporal.raw)
+        day = next(t for t in parse_dates(text) if t.iso == "2026-01-12")
+        self.assertEqual((day.span.start, day.span.end), (21, 36))
+
+        repeated = "12 January 2026 then 2026-02-03 then 12 January 2026 again"
+        for temporal in parse_dates(repeated):
+            self.assertEqual(repeated[temporal.span.start:temporal.span.end],
+                             temporal.raw)
+
+        doc = parse_document_text(text + "\n", "d.md")
+        claim = next(c for c in extract_claims(doc) if "42 items" in c.text)
+        self.assertEqual([q.raw for q in claim.quantities], ["42"])
+
     def test_safe_arithmetic_evaluator(self):
         self.assertEqual(_evaluate("v0 * v1 / 100", {"v0": Decimal(18), "v1": Decimal(4200)}),
                          Decimal(756))
