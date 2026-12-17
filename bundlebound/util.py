@@ -227,13 +227,19 @@ def parse_dates(text: str, start: int = 0) -> list[Temporal]:
         if mo:
             add(m.group(0), int(m[3]), mo, int(m[2]), "day", m.start())
     for m in re.finditer(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", text):
-        add(m.group(0), int(m[3]), int(m[2]), int(m[1]), "day", m.start())
+        first, second = int(m[1]), int(m[2])
+        # Day first by default; when only the second number can be a day,
+        # read US-style month/day so 12/25/2024 is not silently dropped.
+        day, month = (second, first) if second > 12 >= first else (first, second)
+        add(m.group(0), int(m[3]), month, day, "day", m.start())
     for m in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{4})\b", text):
         mo = MONTHS.get(m[1].lower())
-        if mo:
+        span = Span(start + m.start(), start + m.end())
+        covered = any(t.span.start <= span.start and span.end <= t.span.end for t in found)
+        if mo and not covered:
             found.append(Temporal(raw=m.group(0), iso=f"{int(m[2]):04d}-{mo:02d}",
                                   year=int(m[2]), month=mo, granularity="month",
-                                  span=Span(start + m.start(), start + m.end())))
+                                  span=span))
     # A two-year financial year ("FY2025-26") is one period, not "FY2025".
     fy_ranges: list[tuple[int, int]] = []
     for m in re.finditer(r"\bFY\s*(20\d{2})\s*[-/]\s*(\d{2})\b", text, re.I):
