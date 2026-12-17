@@ -110,6 +110,25 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(len(cur), 1)
         self.assertEqual(cur[0].get("occurrences"), 3)
 
+    def test_slash_dates_accept_us_order(self):
+        from bundlebound.util import parse_dates
+        self.assertEqual([(t.raw, t.iso) for t in parse_dates("12/25/2024")],
+                         [("12/25/2024", "2024-12-25")])
+        # Unambiguous day-first input keeps its meaning.
+        self.assertEqual([(t.raw, t.iso) for t in parse_dates("25/12/2024")],
+                         [("25/12/2024", "2024-12-25")])
+        # Ambiguous input stays day first, the documented default.
+        self.assertEqual([(t.raw, t.iso) for t in parse_dates("03/04/2024")],
+                         [("03/04/2024", "2024-04-03")])
+
+    def test_month_year_is_not_duplicated_inside_a_full_date(self):
+        from bundlebound.util import parse_dates
+        temporals = [(t.raw, t.iso) for t in parse_dates("15 March 2024")]
+        self.assertEqual(temporals, [("15 March 2024", "2024-03-15")])
+        # A standalone month and year is still read as a month.
+        self.assertEqual([(t.raw, t.iso) for t in parse_dates("March 2024")],
+                         [("March 2024", "2024-03")])
+
 class BundleAllowlistTests(unittest.TestCase):
     """Dogfood false-positive classes must be handled by explicit,
     auditable allowlist entries — without weakening genuine errors."""
