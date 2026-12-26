@@ -1,5 +1,5 @@
 {
-  "fixture_set": "/tmp/opencode/bundlebound/benchmark/fixtures/adversarial.json",
+  "fixture_set": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/benchmark/fixtures/adversarial.json",
   "cases": 15,
   "labelled_claims": 60,
   "original_v0_1_0": {
@@ -15,7 +15,7 @@
     "false_negative_rate": 0.5357,
     "accuracy": 0.5,
     "mean_mechanical_coverage": null,
-    "runtime_seconds": 0.0218,
+    "runtime_seconds": 0.0226,
     "per_category": {
       "bullet_claim": {
         "tp": 1,
@@ -391,8 +391,8 @@
     "false_positive_rate": 0.0,
     "false_negative_rate": 0.0,
     "accuracy": 1.0,
-    "mean_mechanical_coverage": 0.7754,
-    "runtime_seconds": 0.0832,
+    "mean_mechanical_coverage": 0.8504,
+    "runtime_seconds": 0.099,
     "per_category": {
       "bullet_claim": {
         "tp": 1,
@@ -755,7 +755,7 @@
         "f1": 0.0
       }
     },
-    "peak_memory_mib": 0.18
+    "peak_memory_mib": 0.19
   },
   "mutation_tests": {
     "baseline": {
@@ -797,7 +797,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },
@@ -805,7 +805,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },
@@ -813,7 +813,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },

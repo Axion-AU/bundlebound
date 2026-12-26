@@ -19,7 +19,15 @@ python3 -m pip install -e '.[pdf,docx]' # optional document extras
 
 python3 -m bundlebound --bundle bundle.json
 python3 -m bundlebound --doc report.md --source sources/notes.md --format json
+
+# Zero-setup: one document plus an evidence folder (recursive, hidden files skipped)
+python3 -m bundlebound --doc report.md --sources-dir evidence/
 ```
+
+Single-document mode uses the deterministic, offline `lexical-local` evidence
+provider by default and adopts its evidence-grounded judgements (`--semantic
+none` disables it; `--no-adopt-semantic` keeps it advisory). External model
+providers remain explicit opt-in.
 
 For GitHub Code Scanning, run verification from the repository root so
 SARIF paths match the checkout. For example:
@@ -114,13 +122,20 @@ political judgement stays in the consuming product.
 ## Optional semantic verification
 
 No model, API key or network access is needed by default. The keyless
-`LexicalEntailmentProvider` is a conservative measured baseline that abstains
-unless evidence overlap and decisive values agree. An external provider is
-available but refuses to run without
+`LexicalEntailmentProvider` is a deterministic local baseline: it matches
+claim content against supplied passages (including compound number words such
+as "four thousand"), checks quantities and dates, detects negation/antonym
+conflicts and cross-passage conflicts, and abstains when overlap is
+insufficient. It is not a general NLI model. Adopted outcomes remain
+distinguishable from mechanically verified outcomes (`basis` is
+`semantic:lexical-local`; `Coverage.semantic_resolved` counts them).
+
+An external provider is available but refuses to run without
 `allow_external_transmission=True` and a key; evidence is delimited as
 untrusted data and every judgement must quote supplied evidence. Confidence is
-advisory, never factual certainty. Model outcomes are distinct from
-mechanically verified outcomes and are not adopted unless explicitly configured.
+derived from recorded signals, never a model's self-rating and never factual
+certainty. Model outcomes are distinct from mechanically verified outcomes and
+are not adopted unless explicitly configured.
 
 ## Reports
 
@@ -132,23 +147,34 @@ patch a deliverable and rerun the gate.
 
 ## Accuracy and limitations
 
-See [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) for the full
-benchmark comparison, reproduction commands and known limits. In short:
-perfect scores on synthetic development/held-out fixtures are **not** evidence
-of general real-world accuracy; on SciFact dev the deterministic engine has
-high recall but low precision because prose scientific claims contain few
-mechanically checkable values; the optional local semantic provider gives a
-measurable precision gain on a targeted prose set but is not a substitute for
-a real NLI model. No external inference was evaluated and no accuracy figure
-is claimed beyond the recorded results.
+**Read these together:**
+- [docs/RECONCILIATION.md](docs/RECONCILIATION.md) distinguishes the published
+  v0.1.0 checker, the public main v0.2.x development preview and the separate
+  unreleased v0.3.0 research evaluation (which abstained on all 296 mapped
+  SciFact claims). Do not combine their numbers.
+- [docs/EVALUATION.md](docs/EVALUATION.md) gives the verdict-level protocol,
+  pre-registered thresholds, controls, per-verdict precision/recall, the
+  honest result that SciFact precision thresholds were **not** met, and all
+  limitations.
+- [docs/ENGINEERING_REPORT.md](docs/ENGINEERING_REPORT.md) is the historical
+  v0.2.0 report; [docs/AUDIT.md](docs/AUDIT.md) is the v0.1.0 audit.
 
-Historical v0.1 documentation and methodology are in [docs/AUDIT.md](docs/AUDIT.md).
+In short: perfect scores on synthetic/author-labelled fixtures are **not**
+independent evidence of general accuracy. On SciFact dev the candidate resolves
+22/124 supported claims and detects 40/64 contradictions, but contradiction
+precision is only 0.25 and supported precision 0.647 (below the pre-registered
+0.70). No external inference was evaluated and no accuracy figure is claimed
+beyond the recorded results.
 
 ## Development
 
 ```bash
 python3 -m unittest discover -s tests -v
 python3 -m benchmark.harness --engine both --out benchmark/results
+python3 -m benchmark.evaluate --fixtures benchmark/fixtures/realistic_heldout.json \
+  --prereg benchmark/preregistration.json --out benchmark/results/realistic_heldout.json
+python3 -m benchmark.scifact_eval --prereg benchmark/preregistration.json \
+  --out benchmark/results/scifact_dev.json
 python3 -m bundlebound --bundle examples/dogfood/bundle-before.json
 python3 -m bundlebound --bundle examples/dogfood/bundle-after.json
 ```

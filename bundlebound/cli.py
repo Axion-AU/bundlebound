@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .api import (build_context, ingest_document, ingest_sources, load_bundle,
-                  report_json, report_markdown, retrieve, verify_bundle,
-                  verify_document)
+from .api import (build_context, discover_evidence_files, ingest_document,
+                  ingest_sources, load_bundle, report_json, report_markdown,
+                  retrieve, verify_bundle, verify_document)
 from .models import (BundleboundError, Finding, PolicyDecision, Severity,
                      VerificationNotRun)
 from .report import evaluate_policy, merge_policy
@@ -45,9 +45,12 @@ def _policy_from_args(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def _semantic_provider(args: argparse.Namespace):
-    if args.semantic in (None, "none", "off"):
+    # Default is the deterministic, offline lexical provider: it is not an
+    # LLM, needs no key or network and is adopted in single-document mode
+    # unless --no-adopt-semantic is given.  Explicit "none" disables it.
+    if args.semantic == "none":
         return NullProvider()
-    if args.semantic == "lexical-local":
+    if args.semantic in (None, "lexical-local"):
         return LexicalEntailmentProvider()
     if args.semantic == "external":
         return ExternalModelProvider(
@@ -96,6 +99,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--init-bundle", metavar="PATH", help="write a starter bundle manifest")
     ap.add_argument("--source", action="append", default=[],
                     help="local evidence source (repeatable)")
+    ap.add_argument("--sources-dir", action="append", default=[],
+                    help="evidence folder: every supported file under it is ingested "
+                         "recursively in sorted order; hidden files skipped (repeatable)")
     ap.add_argument("--sources-input", default="", help="sources as newline- or space-separated paths")
     ap.add_argument("--source-id", help="explicit id for a single --source/--text input")
     ap.add_argument("--text", help="inline document text instead of --doc")
@@ -110,7 +116,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-sources-required", action="store_true",
                     help="allow a run with no evidence (all claims become unchecked)")
     ap.add_argument("--semantic", choices=("none", "lexical-local", "external"),
-                    help="optional advisory semantic provider (default: none)")
+                    default=None,
+                    help="evidence entailment provider (default: lexical-local, "
+                         "deterministic and offline; use none for deterministic-only)")
+    ap.add_argument("--adopt-semantic", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="adopt evidence-grounded lexical-local judgements into "
+                         "single-document claim outcomes (default: true)")
     ap.add_argument("--allow-external", action="store_true",
                     help="explicit opt-in: permit sending document text to a model provider")
     ap.add_argument("--model", help="model name for the external provider")
@@ -146,6 +158,11 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(raw, dict):
                 raw = raw.get("allowlist") or raw.get("entries") or []
             exemptions = [e for e in raw if isinstance(e, dict) and e.get("value")]
+        for directory in args.sources_dir:
+            root = Path(directory).resolve()
+            for path in discover_evidence_files(directory):
+                rel = path.resolve().relative_to(root).as_posix()
+                sources.append({"path": str(path), "id": rel, "title": rel})
 
         if args.bundle:
             if args.retrieve:
@@ -167,7 +184,11 @@ def main(argv: list[str] | None = None) -> int:
                 payload: Any = build_context(store, args.retrieve, args.context_limit,
                                              args.max_chars)
             else:
-                payload = verify_bundle(args.bundle, semantic=semantic)
+                # Let a bundle's own semantic config decide unless the caller
+                # explicitly chose a provider on the command line.
+                payload = verify_bundle(
+                    args.bundle,
+                    semantic=semantic if args.semantic is not None else None)
             findings = ([f for r in payload.reports for f in r.findings]
                         if hasattr(payload, "reports") else [])
             passed = payload.passed if hasattr(payload, "passed") else True
@@ -194,7 +215,8 @@ def main(argv: list[str] | None = None) -> int:
                     document = ingest_document(args.doc, fmt=args.fmt)
                 report = verify_document(
                     document, sources,
-                    config={"exemptions": exemptions},
+                    config={"exemptions": exemptions,
+                            "semantic": {"adopt": bool(args.adopt_semantic)}},
                     policy=policy, semantic=semantic, link_fixture=link_fixture)
                 if args.json_file:
                     if not schema:

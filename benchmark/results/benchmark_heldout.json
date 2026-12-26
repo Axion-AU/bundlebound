@@ -15,7 +15,7 @@
     "false_negative_rate": 0.4375,
     "accuracy": 0.575,
     "mean_mechanical_coverage": null,
-    "runtime_seconds": 0.0147,
+    "runtime_seconds": 0.0155,
     "per_category": {
       "attribution": {
         "tp": 0,
@@ -211,8 +211,8 @@
     "false_positive_rate": 0.0,
     "false_negative_rate": 0.0,
     "accuracy": 1.0,
-    "mean_mechanical_coverage": 0.7991,
-    "runtime_seconds": 0.0593,
+    "mean_mechanical_coverage": 0.8438,
+    "runtime_seconds": 0.0678,
     "per_category": {
       "attribution": {
         "tp": 0,
@@ -395,7 +395,7 @@
         "f1": 1.0
       }
     },
-    "peak_memory_mib": 0.17
+    "peak_memory_mib": 0.18
   },
   "mutation_tests": {
     "baseline": {
@@ -437,7 +437,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },
@@ -445,7 +445,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },
@@ -453,7 +453,7 @@
       "caught": true,
       "outcomes": {
         "not_applicable": 1,
-        "insufficient_evidence": 1,
+        "contradicted": 1,
         "supported": 1
       }
     },

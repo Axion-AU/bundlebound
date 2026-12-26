@@ -321,10 +321,16 @@ class EvidenceStore:
                 elif sig[0] == target[0] and sig[1:] != target[1:]:
                     cls = "value_only"
                 else:
-                    # Compare raw numeric value ignoring scale (e.g. 1.25bn vs 1250m)
-                    if found.value == q.value and found.scale != q.scale:
+                    # Compare raw numeric value ignoring scale (e.g. 1.25bn vs
+                    # 1250m), but only within the same value type: a sign or
+                    # currency change is a value-type mismatch, not a magnitude.
+                    same_type = (found.sign == q.sign
+                                  and found.currency == q.currency
+                                  and found.unit == q.unit
+                                  and found.percent == q.percent)
+                    if same_type and found.value == q.value and found.scale != q.scale:
                         cls = "near"
-                    elif found.value * found.scale == q.value * q.scale:
+                    elif same_type and found.value * found.scale == q.value * q.scale:
                         cls = "near"
                     else:
                         continue

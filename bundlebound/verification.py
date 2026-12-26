@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import re
 from collections import Counter, defaultdict
+from dataclasses import replace
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -23,9 +24,11 @@ from .models import (ADVISORY_OUTCOMES, MECHANICALLY_RESOLVED,
                      ClaimKind, Coverage, EvidenceRef, Finding, Location,
                      Outcome, PolicyDecision, Quantity, Report, Severity,
                      Temporal, dedupe_keep_locations)
-from .semantic import SemanticProvider, NullProvider
-from .util import (normalise_text, parse_quantity_text, safe_relative_path,
-                   sha256_text)
+from .semantic import (SemanticProvider, NullProvider, content_tokens,
+                       quantity_signature, quantity_comparable,
+                       non_date_quantities, decisive_quantity)
+from .util import (normalise_text, parse_dates, parse_quantity_text,
+                   safe_relative_path, sha256_text)
 
 _TOLERANCE = Decimal("0.005")
 _NUMERIC_TOLERANCE_REL = Decimal("0.0001")
@@ -33,7 +36,10 @@ _PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%\s+of\s+([A-Z$0-9,\.]+)", re.I)
 _ROLE_WORDS = {"board", "committee", "council", "team", "ministry", "department",
                "commission", "authority", "agency", "office", "group", "panel"}
 _SENTENCE_STARTERS = {"the", "a", "an", "in", "this", "it", "we", "our", "there",
-                      "for", "on", "at", "by", "of", "and"}
+                      "for", "on", "at", "by", "of", "and", "all", "one",
+                      "two", "three", "four", "five", "six", "seven", "eight",
+                      "nine", "ten", "each", "both", "no", "some", "many",
+                      "most", "several", "various", "every", "other"}
 _DATE_WORDS = {"january", "february", "march", "april", "may", "june", "july",
                "august", "september", "sept", "october", "november", "december",
                "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
@@ -185,29 +191,69 @@ class Verifier:
             return refs
         return [r for r in refs if r.passage_id in cited or r.source_id in cited]
 
+    def _allowed_passages(self, cited: set[str]) -> list[Passage]:
+        if not cited:
+            return list(self.store.passages.values())
+        return [p for p in self.store.passages.values()
+                if p.id in cited or p.source_id in cited]
+
+    def _context_coverage(self, claim_text: str, passage_text: str) -> float:
+        ct = content_tokens(claim_text)
+        if not ct:
+            return 0.0
+        return len(ct & content_tokens(passage_text)) / len(ct)
+
+    def _attribution_compatible(self, claim_text: str, passage_text: str) -> bool:
+        ct = attribution_tokens(claim_text)
+        if not ct:
+            return True
+        return not (ct - attribution_tokens(passage_text))
+
+    def _conflicting_quantities(self, claim: Claim, q, cited: set[str],
+                                 exclude_passages: set[str]) -> list[tuple[Passage, Any]]:
+        """Passages about the same subject that state a different value of the same kind."""
+        signature = quantity_signature(q)
+        out: list[tuple[Passage, Any]] = []
+        for p in self._allowed_passages(cited):
+            if p.id in exclude_passages:
+                continue
+            if self._context_coverage(claim.text, p.text) < 0.7:
+                continue
+            if not self._attribution_compatible(claim.text, p.text):
+                continue
+            found = list(non_date_quantities(p.text))
+            if any(quantity_signature(fq) == signature for fq in found):
+                continue
+            conflict = [fq for fq in found
+                        if quantity_comparable(signature, quantity_signature(fq))]
+            if conflict:
+                out.append((p, conflict[0]))
+        return out
+
     # -- checks ------------------------------------------------------------
     def _check_quantities(self, claim: Claim, findings: list[Finding],
                           cited: set[str]) -> tuple[Outcome, list[EvidenceRef], str, str]:
         all_refs: list[EvidenceRef] = []
         problems: list[str] = []
         contradictions: list[EvidenceRef] = []
+        conflicted = False
         for q in claim.quantities:
             hits = self.store.find_quantity(q, limit=8)
-            exact = [(p, f, c) for p, f, c in hits if c == "exact"]
+            exact_all = [(p, f, c) for p, f, c in hits if c == "exact"]
+            exact = exact_all
             near = [(p, f, c) for p, f, c in hits if c == "near"]
             value_only = [(p, f, c) for p, f, c in hits if c == "value_only"]
-            if exact:
-                refs = self._refs(exact)
-                cited_refs = self._restrict_to_cited(refs, cited)
-                all_refs.extend(cited_refs or refs)
-                if cited and not cited_refs:
+            if exact_all:
+                all_exact_refs = self._refs(exact_all)
+                cited_all_refs = self._restrict_to_cited(all_exact_refs, cited)
+                if cited and not cited_all_refs:
                     findings.append(Finding(
                         code="citation_does_not_support", severity=Severity.ERROR,
                         claim_id=claim.id, claim_text=claim.text,
                         location=claim.location,
                         message=f"Cited evidence does not contain {q.describe()!r}; "
                                 "the value appears only in uncited passages.",
-                        evidence=refs[:3],
+                        evidence=all_exact_refs[:3],
                         remediation="Cite the passage that contains this value, or correct the value."))
                     problems.append(f"cited source does not contain {q.describe()!r}")
                     continue
@@ -215,7 +261,7 @@ class Verifier:
                 ctokens = attribution_tokens(claim.text) if claim.kind != ClaimKind.TABLE_CELL else set()
                 if ctokens:
                     evidence_tokens: set[str] = set()
-                    for r in (cited_refs or refs):
+                    for r in (cited_all_refs or all_exact_refs):
                         evidence_tokens |= attribution_tokens(r.quote)
                     missing = ctokens - evidence_tokens
                     different = evidence_tokens - ctokens
@@ -227,10 +273,44 @@ class Verifier:
                             message=f"{q.describe()!r} appears in a source, but with different "
                                     f"attribution ({', '.join(sorted(different))} instead of "
                                     f"{', '.join(sorted(missing))}).",
-                            evidence=(cited_refs or refs)[:3],
+                            evidence=(cited_all_refs or all_exact_refs)[:3],
                             remediation="Correct the entity/role attributed to this value."))
-                        problems.append("value attributed to a different entity")
-                continue
+                        problems.append("attribution mismatch: value attributed to a different entity")
+                        continue
+                if not exact:
+                    # The value appears, but only in passages about something
+                    # else; fall through to conflict/unsupported handling.
+                    pass
+                else:
+                    refs = self._refs(exact)
+                    exact_passages = {p.id for p, _, _ in exact_all}
+                    cited_refs = self._restrict_to_cited(refs, cited)
+                    all_refs.extend(cited_refs or refs)
+                    # Cross-source conflict: one passage matches, another
+                    # relevant passage states a different value of the same kind.
+                    conflicts = self._conflicting_quantities(
+                        claim, q, cited, exact_passages)
+                    if conflicts:
+                        conflict_refs = self._refs(
+                            [(p, fq.raw, 0.7) for p, fq in conflicts],
+                            relationship="contradicts")
+                        all_refs.extend(conflict_refs)
+                        findings.append(Finding(
+                            code="conflicting_evidence", severity=Severity.WARNING,
+                            claim_id=claim.id, claim_text=claim.text,
+                            location=claim.location,
+                            message=(
+                                f"{q.describe()!r} matches one supplied source but another "
+                                f"relevant source states {conflicts[0][1].describe()!r}; "
+                                "evidence conflicts."),
+                            evidence=(cited_refs or refs)[:2] + conflict_refs[:2],
+                            remediation=(
+                                "Determine which source is authoritative for this metric "
+                                "and period, then correct the claim or supply the "
+                                "superseding evidence.")))
+                        problems.append(f"conflicting evidence for {q.describe()!r}")
+                        conflicted = True
+                    continue
             if near:
                 refs = self._refs(near)
                 all_refs.extend(refs)
@@ -257,6 +337,28 @@ class Verifier:
                     remediation="Correct the currency/unit/sign/percentage or supply a source "
                                 "that contains the exact value type."))
                 continue
+            # No occurrence at all: is there a same-context passage stating a
+            # different value (a fabricated/substituted number)?
+            conflicts = self._conflicting_quantities(claim, q, cited, set())
+            if conflicts:
+                conflict_refs = self._refs(
+                    [(p, fq.raw, 0.7) for p, fq in conflicts],
+                    relationship="contradicts")
+                all_refs.extend(conflict_refs)
+                p0, fq0 = conflicts[0]
+                findings.append(Finding(
+                    code="contradicted_by_evidence", severity=Severity.ERROR,
+                    claim_id=claim.id, claim_text=claim.text,
+                    location=claim.location,
+                    message=(
+                        f"Claim states {q.describe()!r}, but the relevant supplied "
+                        f"evidence ({p0.source_id}) states {fq0.describe()!r}."),
+                    evidence=conflict_refs[:3],
+                    remediation=(
+                        f"Correct the figure to the evidence value or supply a source "
+                        f"that states {q.describe()!r}.")))
+                problems.append(f"{q.describe()!r} conflicts with evidence")
+                continue
             findings.append(Finding(
                 code="number_unsupported", severity=Severity.ERROR,
                 claim_id=claim.id, claim_text=claim.text, location=claim.location,
@@ -264,7 +366,10 @@ class Verifier:
                 remediation="Supply the source that establishes this figure, correct it, or "
                             "mark it as a derived calculation with --derive."))
             problems.append(f"{q.describe()!r} unsupported")
-        if contradictions or any("mismatch" in p for p in problems):
+        if conflicted:
+            return Outcome.AMBIGUOUS, all_refs, "; ".join(problems), \
+                "Resolve the conflicting evidence before relying on this figure."
+        if contradictions or any("mismatch" in p or "conflicts" in p for p in problems):
             return Outcome.CONTRADICTED, all_refs, "; ".join(problems), \
                 "Correct the contradicted value or its attribution."
         if problems:
@@ -301,12 +406,42 @@ class Verifier:
                     evidence=alt[:3],
                     remediation="Correct the date/reporting period to match the cited source."))
             else:
-                problems.append(f"date {t.raw!r} not in sources")
-                findings.append(Finding(
-                    code="date_unsupported", severity=Severity.ERROR,
-                    claim_id=claim.id, claim_text=claim.text, location=claim.location,
-                    message=f"Date {t.raw!r} ({t.canonical}) does not appear in any source.",
-                    remediation="Supply the source establishing this date or correct it."))
+                # Context-based date conflict: same subject, different date.
+                conflict_date: tuple[Passage, Any] | None = None
+                if len(claim.temporals) == 1:
+                    for p in self._allowed_passages(cited):
+                        if self._context_coverage(claim.text, p.text) < 0.7:
+                            continue
+                        if not self._attribution_compatible(claim.text, p.text):
+                            continue
+                        pds = [d for d in parse_dates(p.text, 0)
+                               if d.canonical != t.canonical]
+                        if pds:
+                            conflict_date = (p, pds[0])
+                            break
+                if conflict_date is not None:
+                    p0, d0 = conflict_date
+                    alt_refs = self._refs(
+                        [(p0, d0.raw, 0.7)], relationship="contradicts")
+                    refs.extend(alt_refs)
+                    problems.append(f"date conflict for {t.raw!r}")
+                    findings.append(Finding(
+                        code="date_conflict", severity=Severity.ERROR,
+                        claim_id=claim.id, claim_text=claim.text,
+                        location=claim.location,
+                        message=f"Claim states date {t.raw!r} ({t.canonical}), but the "
+                                f"relevant evidence ({p0.source_id}) states {d0.raw!r} "
+                                f"({d0.canonical}).",
+                        evidence=alt_refs[:3],
+                        remediation="Correct the date/reporting period to match the "
+                                    "cited source."))
+                else:
+                    problems.append(f"date {t.raw!r} not in sources")
+                    findings.append(Finding(
+                        code="date_unsupported", severity=Severity.ERROR,
+                        claim_id=claim.id, claim_text=claim.text, location=claim.location,
+                        message=f"Date {t.raw!r} ({t.canonical}) does not appear in any source.",
+                        remediation="Supply the source establishing this date or correct it."))
         if any("conflict" in p for p in problems):
             return Outcome.CONTRADICTED, refs, "; ".join(problems), "Correct the date or period."
         if problems:
@@ -639,6 +774,8 @@ class Verifier:
                     outcome = Outcome.CONTRADICTED
                 elif any(o == Outcome.INSUFFICIENT_EVIDENCE for o in outcomes):
                     outcome = Outcome.INSUFFICIENT_EVIDENCE
+                elif any(o == Outcome.AMBIGUOUS for o in outcomes):
+                    outcome = Outcome.AMBIGUOUS
                 elif outcomes:
                     outcome = Outcome.SUPPORTED
                 elif claim.citations:
@@ -675,13 +812,67 @@ class Verifier:
                 judgement = self.semantic.verify(
                     claim.text, [p for p, _ in self.store.passages_for_claim(claim.text, 6)])
                 if judgement and not judgement.error:
+                    # Fill in provenance the provider cannot see directly.
+                    enriched = []
+                    for ref in judgement.evidence:
+                        src = self.store.sources.get(ref.source_id)
+                        if src and (not ref.url or not ref.retrieved_at):
+                            ref = replace(ref, url=ref.url or src.url,
+                                          retrieved_at=ref.retrieved_at or src.retrieved_at)
+                        enriched.append(ref)
+                    judgement.evidence = enriched
                     assessment.semantic = judgement
-                    if self.adopt_semantic and judgement.suggested_outcome in ADVISORY_OUTCOMES:
-                        assessment.outcome = judgement.suggested_outcome
+                    adoptable = ADVISORY_OUTCOMES | {Outcome.AMBIGUOUS}
+                    # A semantic-provider support judgement must never mask a
+                    # deterministic error (e.g. attribution/value mismatch).
+                    deterministic_objection = any(
+                        f.severity == Severity.ERROR for f in assessment.findings)
+                    support_blocked = (
+                        deterministic_objection
+                        and judgement.suggested_outcome == Outcome.SEMANTICALLY_SUPPORTED)
+                    if (self.adopt_semantic and judgement.suggested_outcome in adoptable
+                            and not support_blocked):
+                        assessment.outcome = {
+                            Outcome.SEMANTICALLY_SUPPORTED: Outcome.SUPPORTED,
+                            Outcome.SEMANTICALLY_CONTRADICTED: Outcome.CONTRADICTED,
+                            Outcome.AMBIGUOUS: Outcome.AMBIGUOUS,
+                        }[judgement.suggested_outcome]
                         assessment.basis = f"semantic:{judgement.provider}"
+                        if judgement.evidence:
+                            assessment.evidence = list(judgement.evidence)
                         assessment.explanation = (
-                            f"Advisory model judgement (confidence {judgement.confidence:.2f}, "
-                            "not factual certainty): " + judgement.rationale)
+                            f"Evidence-grounded {judgement.provider} judgement "
+                            f"(confidence {judgement.confidence:.2f}, derived from "
+                            "recorded signals, not factual certainty): "
+                            + judgement.rationale)
+                        if judgement.suggested_outcome == Outcome.SEMANTICALLY_CONTRADICTED:
+                            f = Finding(
+                                code="semantic_contradiction",
+                                severity=Severity.ERROR,
+                                claim_id=claim.id, claim_text=claim.text,
+                                location=claim.location,
+                                message="Supplied evidence contradicts this claim: "
+                                        + judgement.rationale,
+                                evidence=judgement.evidence[:3],
+                                remediation="Correct or remove this claim to match the "
+                                            "evidence, then re-run verification.")
+                        elif judgement.suggested_outcome == Outcome.AMBIGUOUS:
+                            f = Finding(
+                                code="conflicting_evidence",
+                                severity=Severity.WARNING,
+                                claim_id=claim.id, claim_text=claim.text,
+                                location=claim.location,
+                                message="Supplied evidence conflicts about this claim: "
+                                        + judgement.rationale,
+                                evidence=judgement.evidence[:3],
+                                remediation="Determine which evidence is authoritative "
+                                            "for the claim's scope and period, then "
+                                            "correct or qualify the claim.")
+                        else:
+                            f = None
+                        if f is not None:
+                            findings.append(f)
+                            assessment.findings.append(f)
             assessments.append(assessment)
 
         coverage = build_coverage(assessments)
@@ -733,6 +924,11 @@ def build_coverage(assessments: list[ClaimAssessment]) -> Coverage:
         and a.basis == "deterministic")
     c.semantic_advisory = sum(1 for a in assessments if a.semantic is not None
                               and a.outcome in UNVERIFIED_OUTCOMES)
+    c.semantic_resolved = sum(
+        1 for a in assessments
+        if a.basis.startswith("semantic:")
+        and a.outcome in ({Outcome.SUPPORTED, Outcome.CONTRADICTED,
+                            Outcome.AMBIGUOUS} | ADVISORY_OUTCOMES))
     c.unverified = sum(1 for a in assessments if a.outcome in UNVERIFIED_OUTCOMES)
     c.exempted = counts.get(Outcome.EXEMPTED.value, 0)
     c.not_applicable = counts.get(Outcome.NOT_APPLICABLE.value, 0)

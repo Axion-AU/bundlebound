@@ -275,12 +275,15 @@ class VerificationTests(unittest.TestCase):
     def test_semantic_is_advisory_and_opt_in(self):
         with self.assertRaises(bb.BundleboundError):
             bb.ExternalModelProvider(allow_external_transmission=False, api_key="x")
+        store = EvidenceStore()
+        store.add(id="policy", text="The committee approved the proposal after review.",
+                  fmt="text")
         doc = parse_document_text("The committee approved the proposal [s](s).\n", "r.md")
-        rep = bb.verify_document(doc, self.store, semantic=bb.LexicalEntailmentProvider())
+        rep = bb.verify_document(doc, store, semantic=bb.LexicalEntailmentProvider())
         self.assertTrue(all(a.semantic is None or a.basis == "deterministic"
                             for a in rep.assessments))
         rep2 = bb.verify_document(
-            doc, self.store, semantic=bb.LexicalEntailmentProvider(min_overlap=0.1),
+            doc, store, semantic=bb.LexicalEntailmentProvider(min_overlap=0.1),
             config={"semantic": {"adopt": True}})
         self.assertTrue(any(a.basis.startswith("semantic:") for a in rep2.assessments))
 

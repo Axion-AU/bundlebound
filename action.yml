@@ -16,6 +16,10 @@ inputs:
     description: "Local evidence sources: newline-separated (one path per line) or space-separated"
     required: false
     default: ""
+  sources-dir:
+    description: "Evidence folder(s), newline-separated: every supported file under each folder is ingested recursively"
+    required: false
+    default: ""
   allowlist:
     description: "Legacy v0.1 allowance file, converted to explicit auditable exemptions"
     required: false
@@ -41,9 +45,13 @@ inputs:
     required: false
     default: ""
   semantic:
-    description: "none | lexical-local (optional advisory provider; external requires explicit opt-in in code)"
+    description: "none | lexical-local | external (default lexical-local: deterministic offline evidence entailment; external requires explicit opt-in in code)"
     required: false
-    default: "none"
+    default: "lexical-local"
+  adopt-semantic:
+    description: "true | false: adopt evidence-grounded lexical-local judgements into single-document outcomes (default true)"
+    required: false
+    default: "true"
 runs:
   using: "composite"
   steps:
@@ -57,6 +65,7 @@ runs:
         INPUT_BUNDLE: ${{ inputs.bundle }}
         INPUT_DOC: ${{ inputs.doc }}
         INPUT_SOURCES: ${{ inputs.sources }}
+        INPUT_SOURCES_DIR: ${{ inputs.sources-dir }}
         INPUT_ALLOWLIST: ${{ inputs.allowlist }}
         INPUT_LINKS: ${{ inputs.links }}
         INPUT_SCHEMA: ${{ inputs.schema }}
@@ -64,6 +73,7 @@ runs:
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_MIN_COVERAGE: ${{ inputs.min-coverage }}
         INPUT_SEMANTIC: ${{ inputs.semantic }}
+        INPUT_ADOPT_SEMANTIC: ${{ inputs.adopt-semantic }}
       run: |
         args=()
         if [ -n "$INPUT_BUNDLE" ]; then
@@ -71,6 +81,11 @@ runs:
         else
           args+=(--doc "$INPUT_DOC")
           if [ -n "$INPUT_SOURCES" ]; then args+=(--sources-input "$INPUT_SOURCES"); fi
+          if [ -n "$INPUT_SOURCES_DIR" ]; then
+            while IFS= read -r dir; do
+              [ -n "$dir" ] && args+=(--sources-dir "$dir")
+            done <<< "$INPUT_SOURCES_DIR"
+          fi
           if [ -n "$INPUT_ALLOWLIST" ]; then args+=(--allowlist "$INPUT_ALLOWLIST"); fi
           if [ -n "$INPUT_LINKS" ]; then args+=(--links "$INPUT_LINKS"); fi
           if [ -n "$INPUT_SCHEMA" ]; then args+=(--schema "$INPUT_SCHEMA"); fi
@@ -78,6 +93,7 @@ runs:
         args+=(--fail-on "$INPUT_FAIL_ON")
         if [ -n "$INPUT_MIN_COVERAGE" ]; then args+=(--min-coverage "$INPUT_MIN_COVERAGE"); fi
         if [ -n "$INPUT_SEMANTIC" ] && [ "$INPUT_SEMANTIC" != "none" ]; then args+=(--semantic "$INPUT_SEMANTIC"); fi
+        if [ "$INPUT_ADOPT_SEMANTIC" = "false" ]; then args+=(--no-adopt-semantic); else args+=(--adopt-semantic); fi
         if [ -n "$INPUT_POLICY" ]; then
           printf '%s' "$INPUT_POLICY" > bundlebound-policy.json
           args+=(--policy bundlebound-policy.json)

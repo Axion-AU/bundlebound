@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.2.1 (development preview, AX-218)
+
+- Added verdict-level evaluation (`benchmark/evaluate.py`) scoring
+  supported/contradicted/conflicted/insufficient separately, with unmapped and
+  abstained claims in the denominator, pre-registered thresholds
+  (`benchmark/preregistration.json`), selective accuracy/coverage curves,
+  calibration, controls (abstain-all/accept-all), and independent SciFact dev
+  evaluation (`benchmark/scifact_eval.py`).
+- Added author-labelled realistic development and held-out fixtures spanning
+  business, policy, prose, numerical, table, quotation, conflict, implied and
+  unverifiable claims.
+- Rebuilt `LexicalEntailmentProvider` as an evidence-grounded deterministic
+  provider: compound number words ("four thousand", "one hundred and twenty"),
+  content-token coverage, quantity/date agreement, negation/antonym detection,
+  cross-passage conflict detection, verbatim sentence evidence spans, and
+  recorded confidence signals. `--semantic lexical-local` with adoption is now
+  the single-document CLI default; `--semantic none` disables it and
+  `--no-adopt-semantic` keeps it advisory.
+- Added deterministic numeric and date contradiction/conflict detection across
+  passages (wrong value in relevant evidence; conflicting values across
+  sources; conflicting dates).
+- Added zero-setup evidence folder ingestion: `--sources-dir DIR` on the CLI
+  and `ingest_directory()` / `discover_evidence_files()` in the API.
+- Added `--adopt-semantic/--no-adopt-semantic`; policy `min_coverage` now
+  gates on resolution coverage (mechanical + adopted semantic), with
+  `min_mechanical_coverage` available for deterministic-only gates.
+- Fixed clock times and bullet dashes being mis-parsed as signed quantities,
+  dotted release versions being parsed as numbers, and duplicated finding
+  locations failing JSON serialisation.
+- Added `docs/RECONCILIATION.md` and `docs/EVALUATION.md`; `docs/AUDIT.md` and
+  `docs/ENGINEERING_REPORT.md` retained as historical v0.1.0/v0.2.0 records.
+
 ## v0.2.0
 
 - Replaced the value-level checker with a claim-level evidence engine:

@@ -1,0 +1,1912 @@
+{
+  "protocol": "verdict_evaluation_v1",
+  "engine_version": "0.2.1",
+  "git_commit": "d51260c32f93fdb28188e894fd8b29d9865d737f",
+  "engine_configurations": {
+    "deterministic_only": {
+      "semantic_provider": "none",
+      "semantic_adopt": false
+    },
+    "candidate_lexical_advisory": {
+      "semantic_provider": "lexical-local",
+      "semantic_adopt": false
+    },
+    "candidate_lexical_adopted": {
+      "semantic_provider": "lexical-local",
+      "semantic_adopt": true
+    },
+    "control_abstain_all": {
+      "control": "always insufficient"
+    },
+    "control_accept_all": {
+      "control": "always supported"
+    }
+  },
+  "fixture_set": "benchmark/fixtures/realistic_dev.json",
+  "preregistration": null,
+  "cases": 10,
+  "labelled_claims": 51,
+  "engines": {
+    "deterministic_only": {
+      "runtime_seconds": 0.018,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 51,
+        "mapped": 51,
+        "unmapped": 0,
+        "confusion": {
+          "supported": {
+            "supported": 16,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 6,
+            "unmapped": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 11,
+            "conflicted": 0,
+            "insufficient": 6,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 3,
+            "insufficient": 1,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 8,
+            "unmapped": 0
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 22,
+            "predicted": 16,
+            "tp": 16,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.7273,
+            "f1": 0.8421
+          },
+          "contradicted": {
+            "gold": 17,
+            "predicted": 11,
+            "tp": 11,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.6471,
+            "f1": 0.7857
+          },
+          "conflicted": {
+            "gold": 4,
+            "predicted": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "insufficient": {
+            "gold": 8,
+            "predicted": 21,
+            "tp": 8,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.381,
+            "recall": 1.0,
+            "f1": 0.5517
+          }
+        },
+        "accuracy": 0.7451,
+        "macro_f1": 0.7591,
+        "decisive_resolution_rate": 0.5882,
+        "useful_resolution_rate": 0.5294,
+        "supported_precision": 1.0,
+        "supported_recall": 0.7273,
+        "contradicted_precision": 1.0,
+        "contradicted_recall": 0.6471,
+        "conflicted_precision": 1.0,
+        "conflicted_recall": 0.75,
+        "insufficient_precision": 0.381,
+        "insufficient_recall": 1.0,
+        "false_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_denominator": 29,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.7": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.8": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.9": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          }
+        },
+        "calibration": {
+          "0.9-1.0": {
+            "n": 30,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": 0.0
+          }
+        }
+      },
+      "predictions": {
+        "dev_01#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "016d67d6d779f091",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_01#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "464276ca8a8b8b88",
+          "explanation": "'1500' conflicts with evidence"
+        },
+        "dev_01#2": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d6f709d599f0f2d6",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_01#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "8e9605488df7cc7d",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_01#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "b93b159d859a4cc7",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "e4f9f2bae4094754",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "bf32ab19c525bfa0",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_02#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cc16e4e6346c5fd1",
+          "explanation": "'AUD 50000' conflicts with evidence"
+        },
+        "dev_02#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ca136ccb0d9ede69",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_02#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "90668a116f961b7b",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "64b868f76c5a6353",
+          "explanation": "date '1 March 2027' not in sources"
+        },
+        "dev_03#0": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "ceec0631d9cdc245",
+          "explanation": "conflicting evidence for '96 %'"
+        },
+        "dev_03#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "bcbf9a136e7588b9",
+          "explanation": "'80 %' conflicts with evidence"
+        },
+        "dev_03#2": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "37f93d2da63bfe59",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d1a8fa980a7bbc0b",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "81f8edf8b30adb2c",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ddb6021a5b34ea7f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_04#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6d0a7453616e340f",
+          "explanation": "'5000' unsupported"
+        },
+        "dev_04#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "e974cbede1b9d755",
+          "explanation": "'3' unsupported"
+        },
+        "dev_04#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d61b5c9487d8e3ac",
+          "explanation": "'12' unsupported"
+        },
+        "dev_05#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "9b4636bc5d5116bd",
+          "explanation": "Quote found verbatim in a source."
+        },
+        "dev_05#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "7e7f78d6ae34b2d7",
+          "explanation": "Quote text differs from the closest source passage."
+        },
+        "dev_05#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "deec9e6d51ab5ff1",
+          "explanation": "'28 %' conflicts with evidence"
+        },
+        "dev_05#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1d60af489e0ec1c3",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_05#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "a63b7de80ecc60c0",
+          "explanation": "'40 %' unsupported"
+        },
+        "dev_06#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "62f6f3e7f61d07dd",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "47aee937ae0a05e1",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_06#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ad561d0aaa55f521",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "df117d4aeac4b1b6",
+          "explanation": "'AUD 500000' conflicts with evidence"
+        },
+        "dev_06#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "5e75b3c36a38e154",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_07#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c43e56f79190d0f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1cdb170ec749ae40",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "639088a015e785a7",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "dev_07#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c548f788de6eb95",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#4": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "569c61fcfd1fad1b",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#5": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "96254c4f8224af9d",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_08#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "b58131ce56c64683",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_08#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "8adb7cddea9a769d",
+          "explanation": "date conflict for '12 March 2027'"
+        },
+        "dev_08#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "6c3fd8840cf2db2f",
+          "explanation": "date conflict for '14 April 2026'"
+        },
+        "dev_08#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "c8976b138276ca06",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_08#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6e405ccb7e1c50c0",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "5f54d3146b8d774c",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "7ccaa8134847c681",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "4f1b446d8a198129",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_09#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cfa5f46efae2d2e9",
+          "explanation": "date conflict for '1 July 2025'"
+        },
+        "dev_09#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "7f507e74a8f2d5cb",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_10#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "76c2204d1abb06ea",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence."
+        },
+        "dev_10#1": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "cc83b80b4dda3d8a",
+          "explanation": "conflicting evidence for '88 %' Dates matched evidence."
+        },
+        "dev_10#2": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "2def5d58c6d5dc8a",
+          "explanation": "conflicting evidence for '82 %' Dates matched evidence."
+        },
+        "dev_10#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "1cba12af67d538ec",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for 'Q4 2026'"
+        },
+        "dev_10#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6a7b8c1eea023577",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        }
+      }
+    },
+    "candidate_lexical_advisory": {
+      "runtime_seconds": 0.0241,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 51,
+        "mapped": 51,
+        "unmapped": 0,
+        "confusion": {
+          "supported": {
+            "supported": 16,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 6,
+            "unmapped": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 11,
+            "conflicted": 0,
+            "insufficient": 6,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 3,
+            "insufficient": 1,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 8,
+            "unmapped": 0
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 22,
+            "predicted": 16,
+            "tp": 16,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.7273,
+            "f1": 0.8421
+          },
+          "contradicted": {
+            "gold": 17,
+            "predicted": 11,
+            "tp": 11,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.6471,
+            "f1": 0.7857
+          },
+          "conflicted": {
+            "gold": 4,
+            "predicted": 3,
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "insufficient": {
+            "gold": 8,
+            "predicted": 21,
+            "tp": 8,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.381,
+            "recall": 1.0,
+            "f1": 0.5517
+          }
+        },
+        "accuracy": 0.7451,
+        "macro_f1": 0.7591,
+        "decisive_resolution_rate": 0.5882,
+        "useful_resolution_rate": 0.5294,
+        "supported_precision": 1.0,
+        "supported_recall": 0.7273,
+        "contradicted_precision": 1.0,
+        "contradicted_recall": 0.6471,
+        "conflicted_precision": 1.0,
+        "conflicted_recall": 0.75,
+        "insufficient_precision": 0.381,
+        "insufficient_recall": 1.0,
+        "false_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_denominator": 29,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.7": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.8": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          },
+          "0.9": {
+            "selected": 30,
+            "coverage": 0.5882,
+            "accuracy": 1.0
+          }
+        },
+        "calibration": {
+          "0.9-1.0": {
+            "n": 30,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": 0.0
+          }
+        }
+      },
+      "predictions": {
+        "dev_01#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "016d67d6d779f091",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_01#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "464276ca8a8b8b88",
+          "explanation": "'1500' conflicts with evidence"
+        },
+        "dev_01#2": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d6f709d599f0f2d6",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_01#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "8e9605488df7cc7d",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_01#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "b93b159d859a4cc7",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "e4f9f2bae4094754",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "bf32ab19c525bfa0",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_02#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cc16e4e6346c5fd1",
+          "explanation": "'AUD 50000' conflicts with evidence"
+        },
+        "dev_02#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ca136ccb0d9ede69",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_02#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "90668a116f961b7b",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "64b868f76c5a6353",
+          "explanation": "date '1 March 2027' not in sources"
+        },
+        "dev_03#0": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "ceec0631d9cdc245",
+          "explanation": "conflicting evidence for '96 %'"
+        },
+        "dev_03#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "bcbf9a136e7588b9",
+          "explanation": "'80 %' conflicts with evidence"
+        },
+        "dev_03#2": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "37f93d2da63bfe59",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d1a8fa980a7bbc0b",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "81f8edf8b30adb2c",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_04#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ddb6021a5b34ea7f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_04#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6d0a7453616e340f",
+          "explanation": "'5000' unsupported"
+        },
+        "dev_04#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "e974cbede1b9d755",
+          "explanation": "'3' unsupported"
+        },
+        "dev_04#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d61b5c9487d8e3ac",
+          "explanation": "'12' unsupported"
+        },
+        "dev_05#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "9b4636bc5d5116bd",
+          "explanation": "Quote found verbatim in a source."
+        },
+        "dev_05#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "7e7f78d6ae34b2d7",
+          "explanation": "Quote text differs from the closest source passage."
+        },
+        "dev_05#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "deec9e6d51ab5ff1",
+          "explanation": "'28 %' conflicts with evidence"
+        },
+        "dev_05#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1d60af489e0ec1c3",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_05#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "a63b7de80ecc60c0",
+          "explanation": "'40 %' unsupported"
+        },
+        "dev_06#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "62f6f3e7f61d07dd",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "47aee937ae0a05e1",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_06#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ad561d0aaa55f521",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "df117d4aeac4b1b6",
+          "explanation": "'AUD 500000' conflicts with evidence"
+        },
+        "dev_06#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "5e75b3c36a38e154",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_07#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c43e56f79190d0f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1cdb170ec749ae40",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "639088a015e785a7",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "dev_07#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c548f788de6eb95",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#4": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "569c61fcfd1fad1b",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#5": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "96254c4f8224af9d",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_08#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "b58131ce56c64683",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_08#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "8adb7cddea9a769d",
+          "explanation": "date conflict for '12 March 2027'"
+        },
+        "dev_08#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "6c3fd8840cf2db2f",
+          "explanation": "date conflict for '14 April 2026'"
+        },
+        "dev_08#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "c8976b138276ca06",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_08#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6e405ccb7e1c50c0",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#0": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "5f54d3146b8d774c",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "7ccaa8134847c681",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_09#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "4f1b446d8a198129",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_09#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cfa5f46efae2d2e9",
+          "explanation": "date conflict for '1 July 2025'"
+        },
+        "dev_09#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "7f507e74a8f2d5cb",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_10#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "76c2204d1abb06ea",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence."
+        },
+        "dev_10#1": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "cc83b80b4dda3d8a",
+          "explanation": "conflicting evidence for '88 %' Dates matched evidence."
+        },
+        "dev_10#2": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "claim_id": "2def5d58c6d5dc8a",
+          "explanation": "conflicting evidence for '82 %' Dates matched evidence."
+        },
+        "dev_10#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "1cba12af67d538ec",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for 'Q4 2026'"
+        },
+        "dev_10#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6a7b8c1eea023577",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        }
+      }
+    },
+    "candidate_lexical_adopted": {
+      "runtime_seconds": 0.0242,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 51,
+        "mapped": 51,
+        "unmapped": 0,
+        "confusion": {
+          "supported": {
+            "supported": 22,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 17,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 4,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 8,
+            "unmapped": 0
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 22,
+            "predicted": 22,
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "contradicted": {
+            "gold": 17,
+            "predicted": 17,
+            "tp": 17,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "conflicted": {
+            "gold": 4,
+            "predicted": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "insufficient": {
+            "gold": 8,
+            "predicted": 8,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "decisive_resolution_rate": 0.8431,
+        "useful_resolution_rate": 0.7647,
+        "supported_precision": 1.0,
+        "supported_recall": 1.0,
+        "contradicted_precision": 1.0,
+        "contradicted_recall": 1.0,
+        "conflicted_precision": 1.0,
+        "conflicted_recall": 1.0,
+        "insufficient_precision": 1.0,
+        "insufficient_recall": 1.0,
+        "false_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_denominator": 29,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 43,
+            "coverage": 0.8431,
+            "accuracy": 1.0
+          },
+          "0.7": {
+            "selected": 42,
+            "coverage": 0.8235,
+            "accuracy": 1.0
+          },
+          "0.8": {
+            "selected": 39,
+            "coverage": 0.7647,
+            "accuracy": 1.0
+          },
+          "0.9": {
+            "selected": 27,
+            "coverage": 0.5294,
+            "accuracy": 1.0
+          }
+        },
+        "calibration": {
+          "0.6-0.7": {
+            "n": 1,
+            "mean_confidence": 0.68,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": -0.32
+          },
+          "0.7-0.8": {
+            "n": 3,
+            "mean_confidence": 0.769,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": -0.231
+          },
+          "0.8-0.9": {
+            "n": 12,
+            "mean_confidence": 0.8375,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": -0.1625
+          },
+          "0.9-1.0": {
+            "n": 27,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 1.0,
+            "calibration_gap": 0.0
+          }
+        }
+      },
+      "predictions": {
+        "dev_01#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "016d67d6d779f091",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_01#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "464276ca8a8b8b88",
+          "explanation": "'1500' conflicts with evidence"
+        },
+        "dev_01#2": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "d6f709d599f0f2d6",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_e6d1ff6ae5bb13f9 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_01#3": {
+          "verdict": "contradicted",
+          "confidence": 0.8,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "8e9605488df7cc7d",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.80, derived from recorded signals, not factual certainty): Evidence passage ev_e6d1ff6ae5bb13f9 overlaps the claim (83%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_01#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "b93b159d859a4cc7",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_02#0": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "e4f9f2bae4094754",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_16151b577621932a covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_02#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "bf32ab19c525bfa0",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_02#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cc16e4e6346c5fd1",
+          "explanation": "'AUD 50000' conflicts with evidence"
+        },
+        "dev_02#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ca136ccb0d9ede69",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_02#4": {
+          "verdict": "contradicted",
+          "confidence": 0.8,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "90668a116f961b7b",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.80, derived from recorded signals, not factual certainty): Evidence passage ev_16151b577621932a overlaps the claim (100%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_02#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "64b868f76c5a6353",
+          "explanation": "date '1 March 2027' not in sources"
+        },
+        "dev_03#0": {
+          "verdict": "conflicted",
+          "confidence": 0.85,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "claim_id": "ceec0631d9cdc245",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_ccfc01aafee0c95c supports the claim (coverage 1.00) while passage ev_0173105cd6274656 contradicts it via quantity (coverage 1.00)."
+        },
+        "dev_03#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "bcbf9a136e7588b9",
+          "explanation": "'80 %' conflicts with evidence"
+        },
+        "dev_03#2": {
+          "verdict": "conflicted",
+          "confidence": 0.767,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "claim_id": "37f93d2da63bfe59",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.77, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_ccfc01aafee0c95c supports the claim (coverage 1.00) while passage ev_0173105cd6274656 contradicts it via antonym (coverage 0.67)."
+        },
+        "dev_04#0": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "d1a8fa980a7bbc0b",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_c474f6f5b20d4c91 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_04#1": {
+          "verdict": "contradicted",
+          "confidence": 0.79,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "81f8edf8b30adb2c",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.79, derived from recorded signals, not factual certainty): Evidence passage ev_c474f6f5b20d4c91 overlaps the claim (80%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_04#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ddb6021a5b34ea7f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_04#3": {
+          "verdict": "contradicted",
+          "confidence": 0.68,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "6d0a7453616e340f",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.68, derived from recorded signals, not factual certainty): Evidence passage ev_631f8a914a11355c overlaps the claim (60%) but conflicts via quantity; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_04#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "e974cbede1b9d755",
+          "explanation": "'3' unsupported"
+        },
+        "dev_04#5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "d61b5c9487d8e3ac",
+          "explanation": "'12' unsupported"
+        },
+        "dev_05#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "9b4636bc5d5116bd",
+          "explanation": "Quote found verbatim in a source."
+        },
+        "dev_05#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "7e7f78d6ae34b2d7",
+          "explanation": "Quote text differs from the closest source passage."
+        },
+        "dev_05#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "deec9e6d51ab5ff1",
+          "explanation": "'28 %' conflicts with evidence"
+        },
+        "dev_05#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1d60af489e0ec1c3",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_05#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "a63b7de80ecc60c0",
+          "explanation": "'40 %' unsupported"
+        },
+        "dev_06#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "62f6f3e7f61d07dd",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#1": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "47aee937ae0a05e1",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_78c8242b71f4b00b covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_06#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "ad561d0aaa55f521",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_06#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "df117d4aeac4b1b6",
+          "explanation": "'AUD 500000' conflicts with evidence"
+        },
+        "dev_06#4": {
+          "verdict": "contradicted",
+          "confidence": 0.8,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "5e75b3c36a38e154",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.80, derived from recorded signals, not factual certainty): Evidence passage ev_78c8242b71f4b00b overlaps the claim (100%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_07#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c43e56f79190d0f",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#1": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "1cdb170ec749ae40",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "dev_07#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "639088a015e785a7",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "dev_07#3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "0c548f788de6eb95",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#4": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "569c61fcfd1fad1b",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_07#5": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "96254c4f8224af9d",
+          "explanation": "Table cell value found in a source with its column value type."
+        },
+        "dev_08#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "b58131ce56c64683",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_08#1": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "8adb7cddea9a769d",
+          "explanation": "date conflict for '12 March 2027'"
+        },
+        "dev_08#2": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "6c3fd8840cf2db2f",
+          "explanation": "date conflict for '14 April 2026'"
+        },
+        "dev_08#3": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "c8976b138276ca06",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_08#4": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "6e405ccb7e1c50c0",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_4ca5c5e61a325cf1 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_09#0": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "claim_id": "5f54d3146b8d774c",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_dcb40999e94a9ef1 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_09#1": {
+          "verdict": "contradicted",
+          "confidence": 0.75,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "claim_id": "7ccaa8134847c681",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.75, derived from recorded signals, not factual certainty): Evidence passage ev_dcb40999e94a9ef1 overlaps the claim (83%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "dev_09#2": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "4f1b446d8a198129",
+          "explanation": "Dates matched evidence."
+        },
+        "dev_09#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "cfa5f46efae2d2e9",
+          "explanation": "date conflict for '1 July 2025'"
+        },
+        "dev_09#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "7f507e74a8f2d5cb",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "dev_10#0": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "claim_id": "76c2204d1abb06ea",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence."
+        },
+        "dev_10#1": {
+          "verdict": "conflicted",
+          "confidence": 0.85,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "claim_id": "cc83b80b4dda3d8a",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_99ffdbaed8d0ceaa supports the claim (coverage 1.00) while passage ev_7398a42fc5ffe79a contradicts it via quantity (coverage 1.00)."
+        },
+        "dev_10#2": {
+          "verdict": "conflicted",
+          "confidence": 0.85,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "claim_id": "2def5d58c6d5dc8a",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_7398a42fc5ffe79a supports the claim (coverage 1.00) while passage ev_99ffdbaed8d0ceaa contradicts it via quantity (coverage 1.00)."
+        },
+        "dev_10#3": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "claim_id": "1cba12af67d538ec",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for 'Q4 2026'"
+        },
+        "dev_10#4": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "claim_id": "6a7b8c1eea023577",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        }
+      }
+    },
+    "control_abstain_all": {
+      "runtime_seconds": 0.0,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 51,
+        "mapped": 51,
+        "unmapped": 0,
+        "confusion": {
+          "supported": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 22,
+            "unmapped": 0
+          },
+          "contradicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 17,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 4,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 8,
+            "unmapped": 0
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 22,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 22,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "contradicted": {
+            "gold": 17,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 17,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicted": {
+            "gold": 4,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient": {
+            "gold": 8,
+            "predicted": 51,
+            "tp": 8,
+            "fp": 43,
+            "fn": 0,
+            "precision": 0.1569,
+            "recall": 1.0,
+            "f1": 0.2712
+          }
+        },
+        "accuracy": 0.1569,
+        "macro_f1": 0.0678,
+        "decisive_resolution_rate": 0.0,
+        "useful_resolution_rate": 0.0,
+        "supported_precision": 0.0,
+        "supported_recall": 0.0,
+        "contradicted_precision": 0.0,
+        "contradicted_recall": 0.0,
+        "conflicted_precision": 0.0,
+        "conflicted_recall": 0.0,
+        "insufficient_precision": 0.1569,
+        "insufficient_recall": 1.0,
+        "false_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_denominator": 29,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.1569
+          },
+          "0.7": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.1569
+          },
+          "0.8": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.1569
+          },
+          "0.9": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.1569
+          }
+        },
+        "calibration": {}
+      }
+    },
+    "control_accept_all": {
+      "runtime_seconds": 0.0,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 51,
+        "mapped": 51,
+        "unmapped": 0,
+        "confusion": {
+          "supported": {
+            "supported": 22,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "contradicted": {
+            "supported": 17,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 4,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 8,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 22,
+            "predicted": 51,
+            "tp": 22,
+            "fp": 29,
+            "fn": 0,
+            "precision": 0.4314,
+            "recall": 1.0,
+            "f1": 0.6027
+          },
+          "contradicted": {
+            "gold": 17,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 17,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "conflicted": {
+            "gold": 4,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient": {
+            "gold": 8,
+            "predicted": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "accuracy": 0.4314,
+        "macro_f1": 0.1507,
+        "decisive_resolution_rate": 1.0,
+        "useful_resolution_rate": 1.0,
+        "supported_precision": 0.4314,
+        "supported_recall": 1.0,
+        "contradicted_precision": 0.0,
+        "contradicted_recall": 0.0,
+        "conflicted_precision": 0.0,
+        "conflicted_recall": 0.0,
+        "insufficient_precision": 0.0,
+        "insufficient_recall": 0.0,
+        "false_acceptance_count": 29,
+        "false_acceptance_rate": 1.0,
+        "false_acceptance_denominator": 29,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.4314
+          },
+          "0.7": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.4314
+          },
+          "0.8": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.4314
+          },
+          "0.9": {
+            "selected": 51,
+            "coverage": 1.0,
+            "accuracy": 0.4314
+          }
+        },
+        "calibration": {
+          "0.9-1.0": {
+            "n": 51,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 0.4314,
+            "calibration_gap": 0.5686
+          }
+        }
+      }
+    }
+  },
+  "threshold_check": {
+    "evaluated": false,
+    "passed": null,
+    "checks": []
+  }
+}

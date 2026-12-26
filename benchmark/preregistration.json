@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "registered_at": "2026-12-27",
+  "registered_by": "Builder (AX-218), on the public main engine d51260c + candidate changes in this branch",
+  "purpose": "Pre-register the verdict-level evaluation protocol and acceptance thresholds before running the candidate on the held-out realistic set or the independent SciFact dev set. Thresholds were chosen after inspecting only benchmark/fixtures/realistic_dev.json (the tuning split) and the existing synthetic fixtures.",
+  "protocol": {
+    "verdicts": ["supported", "contradicted", "conflicted", "insufficient"],
+    "script": "python3 -m benchmark.evaluate --fixtures <fixture> --prereg benchmark/preregistration.json --out <result>",
+    "label_policy": "Each labelled claim is matched to exactly one extracted claim by its verbatim text fragment. A label that does not match any claim is recorded as 'unmapped' and counted as wrong in every denominator. Abstentions count as 'insufficient', never excluded.",
+    "outcome_mapping": {
+      "supported": ["supported", "verified_derived_calculation", "partially_supported", "semantically_supported_advisory"],
+      "contradicted": ["contradicted", "semantically_contradicted_advisory"],
+      "conflicted": ["ambiguous_conflicting_evidence"],
+      "insufficient": ["insufficient_evidence", "unchecked", "explicitly_exempted", "not_applicable"]
+    },
+    "engines": {
+      "deterministic_only": "Bundlebound main engine, semantic.adopt=false, no provider",
+      "candidate_lexical_adopted": "Bundlebound main engine + deterministic offline LexicalEntailmentProvider with semantic.adopt=true (the new CLI single-document default)",
+      "candidate_lexical_advisory": "Same provider with semantic.adopt=false (control for advisory-only)",
+      "control_abstain_all": "Always predicts insufficient_evidence",
+      "control_accept_all": "Always predicts supported"
+    },
+    "metrics": {
+      "per_verdict": "precision, recall, F1 and support for supported, contradicted, conflicted, insufficient",
+      "macro_f1": "unweighted mean F1 over all four verdicts",
+      "accuracy": "correct verdicts / all labels, including unmapped and abstained",
+      "false_acceptance_rate": "predicted supported among labels whose expected verdict is not supported (contradicted + conflicted + insufficient)",
+      "useful_resolution_rate": "predicted supported or contradicted / all labels",
+      "decisive_resolution_rate": "predicted supported, contradicted or conflicted / all labels",
+      "selective_accuracy_curve": "accuracy among decisive predictions with reported confidence >= 0.5, 0.7, 0.8, 0.9",
+      "calibration": "empirical accuracy by reported confidence bin for decisive predictions"
+    },
+    "cost": "Zero external inference calls and A$0 inference spend; runtime is wall-clock single local run."
+  },
+  "datasets": {
+    "realistic_dev": {
+      "path": "benchmark/fixtures/realistic_dev.json",
+      "role": "tuning/development only",
+      "provenance": "Author-labelled synthetic realistic documents"
+    },
+    "realistic_heldout": {
+      "path": "benchmark/fixtures/realistic_heldout.json",
+      "role": "held-out, evaluated once after this file is committed",
+      "provenance": "Author-labelled synthetic realistic documents"
+    },
+    "scifact_dev": {
+      "source": "Official SciFact dev claims (CC BY 4.0) + BEIR SciFact corpus/queries/qrels",
+      "role": "independent public prose stress test, not used for tuning",
+      "protocol": "Top-5 documents retrieved by the engine; gold from official SciFact evidence labels (SUPPORT/CONTRADICT/NOINFO -> supported/contradicted/insufficient); conflicting labels, if any, are reported separately. Unmapped claims are counted in the denominator."
+    }
+  },
+  "thresholds": {
+    "realistic_heldout": {
+      "candidate": {
+        "min": {
+          "supported_precision": 0.85,
+          "supported_recall": 0.8,
+          "contradicted_precision": 0.85,
+          "contradicted_recall": 0.8,
+          "conflicted_precision": 0.8,
+          "conflicted_recall": 0.5,
+          "insufficient_recall": 0.5,
+          "macro_f1": 0.8,
+          "accuracy": 0.85,
+          "useful_resolution_rate": 0.65
+        },
+        "max": {
+          "false_acceptance_rate": 0.05
+        }
+      }
+    },
+    "scifact_dev": {
+      "candidate": {
+        "min": {
+          "supported_precision": 0.7,
+          "contradicted_precision": 0.5,
+          "useful_resolution_rate": 0.05,
+          "supported_recall": 0.1
+        },
+        "max": {
+          "false_acceptance_rate": 0.1
+        }
+      }
+    }
+  },
+  "regression_gates": {
+    "unit_tests": "python3 -m unittest discover -s tests must pass",
+    "synthetic_benchmark": "benchmark/fixtures/adversarial.json and benchmark/fixtures/heldout.json must keep precision=1.0, recall=1.0 and mutation_tests 8/8",
+    "infrastructure_contracts": "exit codes 0/1/2/3, JSON schema 2.0, SARIF output and v0.1 compatibility tests must keep passing"
+  },
+  "post_hoc_rule": "Any change to provider rules or thresholds after seeing held-out or SciFact results is reported separately as post-hoc analysis, not presented as the pre-registered result."
+}
