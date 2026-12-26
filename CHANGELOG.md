@@ -29,7 +29,14 @@
 - Fixed clock times and bullet dashes being mis-parsed as signed quantities,
   dotted release versions being parsed as numbers, and duplicated finding
   locations failing JSON serialisation.
-- Added `docs/RECONCILIATION.md` and `docs/EVALUATION.md`; `docs/AUDIT.md` and
+- Added `benchmark/value_gate.py` implementing the abstention stop rule
+  (GM decision 2026-12-27, AX-218): fail-closed value gate over pre-registered
+  evaluation results; no marketing or paid CTA for the headline prose job when
+  any honest evaluation fails or abstains on everything.
+  `benchmark/results/value_gate.json` currently records **STOP** because the
+  SciFact precision thresholds failed.
+- Added `docs/RECONCILIATION.md`, `docs/EVALUATION.md` and
+  `docs/PRODUCT_ACCEPTANCE.md`; `docs/AUDIT.md` and
   `docs/ENGINEERING_REPORT.md` retained as historical v0.1.0/v0.2.0 records.
 
 ## v0.2.0

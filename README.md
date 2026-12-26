@@ -148,6 +148,11 @@ patch a deliverable and rerun the gate.
 ## Accuracy and limitations
 
 **Read these together:**
+- [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md) states the
+  abstention stop rule (value gate): when an honest evaluation fails the
+  headline prose job, there is no marketing or paid CTA for it. Current gate
+  result: **STOP** (`benchmark/results/value_gate.json`) because the SciFact
+  precision thresholds failed.
 - [docs/RECONCILIATION.md](docs/RECONCILIATION.md) distinguishes the published
   v0.1.0 checker, the public main v0.2.x development preview and the separate
   unreleased v0.3.0 research evaluation (which abstained on all 296 mapped
