@@ -11,6 +11,14 @@ with supplied evidence*, reports explicit outcomes and coverage, and labels
 everything it cannot resolve. A clean report means "these claims were checked
 against this evidence and no mismatch was found", nothing more.
 
+> **Current public position (27 December 2026): value gate STOP for the
+> headline prose-verification job.** The pre-registered SciFact precision
+> thresholds failed, so there is no marketing or paid CTA for prose
+> verification. The permitted surface is the narrower deterministic job
+> (numbers, currency, units, dates, quotations, attribution, tables, links)
+> with a worked before/after example, or a research note. See
+> [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md).
+
 ## Run the v0.2 development preview locally
 
 ```bash
