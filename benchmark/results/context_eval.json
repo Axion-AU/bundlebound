@@ -1,0 +1,145 @@
+{
+  "protocol": "context_eval_v1",
+  "engine_version": "0.2.1",
+  "fixture_set": "benchmark/fixtures/context_eval.json",
+  "cases": 11,
+  "labels": 11,
+  "tp": 5,
+  "fp": 1,
+  "fn": 0,
+  "tn": 5,
+  "precision": 0.8333,
+  "recall": 1.0,
+  "f1": 0.9091,
+  "verdict_preserved_all": true,
+  "runtime_seconds": 0.0124,
+  "provenance": "Authored by Builder (AX-218) on 2026-12-27. Synthetic examples; not independent human annotation.",
+  "limitations": [
+    "Author-labelled synthetic examples, not independent human annotation.",
+    "Rule-based detector covers explicit qualifiers, selective quotation, universal-vs-subset scope and association-vs-causation only; general omission and misleading-comparison detection is not claimed.",
+    "Immaterial qualifiers can be flagged (see the disclosed counterexample)."
+  ],
+  "per_label": [
+    {
+      "case": "ctx_01",
+      "category": "omitted_qualification",
+      "match": "reduced processing time by 18%",
+      "expected_codes": [
+        "qualification_omitted"
+      ],
+      "detected_codes": [
+        "qualification_omitted"
+      ],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_02",
+      "category": "qualification_included",
+      "match": "reduced processing time by 18%",
+      "expected_codes": [],
+      "detected_codes": [],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_03",
+      "category": "selective_quote",
+      "match": "manual review caught every exception",
+      "expected_codes": [
+        "selective_quotation"
+      ],
+      "detected_codes": [
+        "selective_quotation"
+      ],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_04",
+      "category": "full_quote",
+      "match": "manual review caught every exception",
+      "expected_codes": [],
+      "detected_codes": [],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_05",
+      "category": "scope_mismatch",
+      "match": "All teams reduced handling time",
+      "expected_codes": [
+        "scope_mismatch"
+      ],
+      "detected_codes": [
+        "scope_mismatch"
+      ],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_06",
+      "category": "scope_preserved",
+      "match": "Two of the five teams reduced handling time",
+      "expected_codes": [],
+      "detected_codes": [],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_07",
+      "category": "causal_overreach",
+      "match": "treatment causes lower costs",
+      "expected_codes": [
+        "unsupported_causal_inference"
+      ],
+      "detected_codes": [
+        "unsupported_causal_inference"
+      ],
+      "verdict_preserved": true,
+      "outcome": "insufficient_evidence"
+    },
+    {
+      "case": "ctx_08",
+      "category": "causal_evidence",
+      "match": "treatment causes lower costs",
+      "expected_codes": [],
+      "detected_codes": [],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_09",
+      "category": "immaterial_qualifier_counterexample",
+      "match": "workshop ran on Tuesday",
+      "expected_codes": [],
+      "detected_codes": [
+        "qualification_omitted"
+      ],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_10",
+      "category": "omitted_exception",
+      "match": "policy applies to residential customers",
+      "expected_codes": [
+        "qualification_omitted"
+      ],
+      "detected_codes": [
+        "qualification_omitted"
+      ],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    },
+    {
+      "case": "ctx_11",
+      "category": "universal_matches_source",
+      "match": "All teams reduced handling time",
+      "expected_codes": [],
+      "detected_codes": [],
+      "verdict_preserved": true,
+      "outcome": "supported"
+    }
+  ]
+}

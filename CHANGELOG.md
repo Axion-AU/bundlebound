@@ -1,5 +1,72 @@
 # Changelog
 
+## v0.2.1 (development preview, AX-218)
+
+- Added verdict-level evaluation (`benchmark/evaluate.py`) scoring
+  supported/contradicted/conflicted/insufficient separately, with unmapped and
+  abstained claims in the denominator, pre-registered thresholds
+  (`benchmark/preregistration.json`), selective accuracy/coverage curves,
+  calibration, controls (abstain-all/accept-all), and independent SciFact dev
+  evaluation (`benchmark/scifact_eval.py`).
+- Added author-labelled realistic development and held-out fixtures spanning
+  business, policy, prose, numerical, table, quotation, conflict, implied and
+  unverifiable claims.
+- Rebuilt `LexicalEntailmentProvider` as an evidence-grounded deterministic
+  provider: compound number words ("four thousand", "one hundred and twenty"),
+  content-token coverage, quantity/date agreement, negation/antonym detection,
+  cross-passage conflict detection, verbatim sentence evidence spans, and
+  recorded confidence signals. `--semantic lexical-local` with adoption is now
+  the single-document CLI default; `--semantic none` disables it and
+  `--no-adopt-semantic` keeps it advisory.
+- Added deterministic numeric and date contradiction/conflict detection across
+  passages (wrong value in relevant evidence; conflicting values across
+  sources; conflicting dates).
+- Added zero-setup evidence folder ingestion: `--sources-dir DIR` on the CLI
+  and `ingest_directory()` / `discover_evidence_files()` in the API.
+- Added evidence-backed contextual findings (`bundlebound/context.py`):
+  `qualification_omitted`, `selective_quotation`, `scope_mismatch` and
+  `unsupported_causal_inference`, configurable severity and independent of the
+  factual verdict (#21).
+- Added reviewable corrections (`bundlebound/corrections.py`): unified-diff
+  proposals with explicit opt-in, document-hash and evidence-fingerprint guards,
+  original preservation, CLI `--propose-corrections` / `--apply-corrections` /
+  `--corrected-out`, and re-verification; semantic/uncertain items stay manual
+  review only (#25).
+- Added a stdlib-only free hosted assessment service (`bundlebound/hosted.py`)
+  with upload/paste form, evidence folder upload, result review, deletion,
+  bounded inputs, retention, no content logging and no external inference;
+  versioned hosted API with server-side paid entitlement checks
+  (`bundlebound/entitlements.py`: token validity, expiry, revocation, quota,
+  rate limit, tenant isolation, reverification) (#26, #22) and a thin stdio MCP
+  adapter (`bundlebound/mcp.py`).
+- Fixed sentence-initial capitals and gene/acronym identifiers being treated as
+  attribution entities, and multiple-percentage prose being mistaken for a
+  derived calculation.
+- Added `--adopt-semantic/--no-adopt-semantic`; policy `min_coverage` now
+  gates on resolution coverage (mechanical + adopted semantic), with
+  `min_mechanical_coverage` available for deterministic-only gates.
+- Fixed clock times and bullet dashes being mis-parsed as signed quantities,
+  dotted release versions being parsed as numbers, and duplicated finding
+  locations failing JSON serialisation.
+- Added `benchmark/value_gate.py` implementing the abstention stop rule
+  (GM decision 2026-12-27, AX-218) and value gate v2 narrowed to deterministic
+  evidence checks. The gate accepts only `evidence_phase: pre_registered`
+  results whose `preregistration_sha256` matches; post-hoc evidence fails.
+  Prose/semantic verification remains research-only with no marketing or paid
+  CTA.
+- Added `benchmark/narrow_eval.py`, `benchmark/preregistration_v2.json` and
+  `benchmark/preregistration_v3.json`: mechanically seeded errors and matched
+  controls over real open documents (RFC 2616, CPython README, requests
+  README, Bundlebound MIT docs/examples). The v2 pre-registered run failed
+  (`narrow_eval_v2_run1.json`); after general attribution/truncation fixes and
+  excluding RFC cross-reference lines, the fresh v3 pre-registered run passed
+  (54 cases, precision 1.000, seeded recall 1.000, false-flag rate 0.000,
+  supported resolution 1.000, 0 unmapped). `value_gate.json` records PASS for
+  the narrow deterministic job; prose remains research-only.
+- Added `docs/RECONCILIATION.md`, `docs/EVALUATION.md` and
+  `docs/PRODUCT_ACCEPTANCE.md`; `docs/AUDIT.md` and
+  `docs/ENGINEERING_REPORT.md` retained as historical v0.1.0/v0.2.0 records.
+
 ## v0.2.0
 
 - Replaced the value-level checker with a claim-level evidence engine:

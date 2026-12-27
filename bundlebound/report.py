@@ -35,9 +35,15 @@ def evaluate_policy(report: Report, policy: dict[str, Any] | None = None) -> Pol
     if p.get("require_sources") and report.inputs.get("source_count", 0) == 0:
         reasons.append("no evidence sources were supplied (verification cannot pass)")
     minimum = float(p.get("min_coverage", 0))
-    if c.total_claims and c.mechanical_rate < minimum:
+    if c.total_claims and c.resolution_rate < minimum:
+        reasons.append(f"resolution coverage {c.resolution_rate:.0%} is below "
+                       f"the required {minimum:.0%} (mechanical "
+                       f"{c.mechanical_rate:.0%}, semantic "
+                       f"{c.semantic_resolved}/{c.total_claims})")
+    min_mech = float(p.get("min_mechanical_coverage", 0))
+    if c.total_claims and c.mechanical_rate < min_mech:
         reasons.append(f"mechanical coverage {c.mechanical_rate:.0%} is below "
-                       f"the required {minimum:.0%}")
+                       f"the required {min_mech:.0%}")
     min_ev = float(p.get("min_evidence_coverage", 0))
     if c.total_claims and c.evidence_rate < min_ev:
         reasons.append(f"evidence-backed coverage {c.evidence_rate:.0%} is below "
@@ -100,6 +106,7 @@ def render_markdown(report: Report) -> str:
          + ("" if report.policy.passed else " — " + "; ".join(report.policy.reasons)), "",
          f"Verification coverage: **{c.mechanical_rate:.0%}** "
          f"({c.mechanically_verified}/{c.total_claims} mechanically resolved); "
+         f"semantic evidence-grounded: {c.semantic_resolved}; "
          f"evidence-backed: **{c.evidence_rate:.0%}**; "
          f"unverified: {c.unverified}; exempted: {c.exempted}; "
          f"not applicable: {c.not_applicable}.", "",

@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .api import (build_context, ingest_document, ingest_sources, load_bundle,
-                  report_json, report_markdown, retrieve, verify_bundle,
-                  verify_document)
+from .api import (build_context, discover_evidence_files, ingest_document,
+                  ingest_sources, load_bundle, report_json, report_markdown,
+                  retrieve, verify_bundle, verify_document)
 from .models import (BundleboundError, Finding, PolicyDecision, Severity,
                      VerificationNotRun)
 from .report import evaluate_policy, merge_policy
@@ -45,9 +45,12 @@ def _policy_from_args(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def _semantic_provider(args: argparse.Namespace):
-    if args.semantic in (None, "none", "off"):
+    # Default is the deterministic, offline lexical provider: it is not an
+    # LLM, needs no key or network and is adopted in single-document mode
+    # unless --no-adopt-semantic is given.  Explicit "none" disables it.
+    if args.semantic == "none":
         return NullProvider()
-    if args.semantic == "lexical-local":
+    if args.semantic in (None, "lexical-local"):
         return LexicalEntailmentProvider()
     if args.semantic == "external":
         return ExternalModelProvider(
@@ -96,6 +99,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--init-bundle", metavar="PATH", help="write a starter bundle manifest")
     ap.add_argument("--source", action="append", default=[],
                     help="local evidence source (repeatable)")
+    ap.add_argument("--sources-dir", action="append", default=[],
+                    help="evidence folder: every supported file under it is ingested "
+                         "recursively in sorted order; hidden files skipped (repeatable)")
     ap.add_argument("--sources-input", default="", help="sources as newline- or space-separated paths")
     ap.add_argument("--source-id", help="explicit id for a single --source/--text input")
     ap.add_argument("--text", help="inline document text instead of --doc")
@@ -110,7 +116,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-sources-required", action="store_true",
                     help="allow a run with no evidence (all claims become unchecked)")
     ap.add_argument("--semantic", choices=("none", "lexical-local", "external"),
-                    help="optional advisory semantic provider (default: none)")
+                    default=None,
+                    help="evidence entailment provider (default: lexical-local, "
+                         "deterministic and offline; use none for deterministic-only)")
+    ap.add_argument("--adopt-semantic", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="adopt evidence-grounded lexical-local judgements into "
+                         "single-document claim outcomes (default: true)")
     ap.add_argument("--allow-external", action="store_true",
                     help="explicit opt-in: permit sending document text to a model provider")
     ap.add_argument("--model", help="model name for the external provider")
@@ -118,6 +130,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--schema", help="legacy JSON-schema subset (single-document mode)")
     ap.add_argument("--allowlist", help="legacy allowance file (converted to explicit exemptions)")
     ap.add_argument("--json-file", help="legacy standalone JSON file to validate")
+    ap.add_argument("--propose-corrections", metavar="PATH",
+                    help="write reviewable correction proposals (diff + manual review) to PATH")
+    ap.add_argument("--apply-corrections", metavar="PATH",
+                    help="apply selected safe corrections from a proposal JSON after explicit opt-in; "
+                         "requires --doc and --corrected-out, re-verifies the corrected document")
+    ap.add_argument("--corrected-out", metavar="PATH",
+                    help="output path for the corrected document (original is never overwritten)")
+    ap.add_argument("--select-corrections",
+                    help="comma-separated correction ids to apply (default: all safe proposals)")
     ap.add_argument("--retrieve", action="append", default=[],
                     help="pre-generation: retrieve evidence passages for this query")
     ap.add_argument("--context-limit", type=int, default=6)
@@ -146,6 +167,11 @@ def main(argv: list[str] | None = None) -> int:
             if isinstance(raw, dict):
                 raw = raw.get("allowlist") or raw.get("entries") or []
             exemptions = [e for e in raw if isinstance(e, dict) and e.get("value")]
+        for directory in args.sources_dir:
+            root = Path(directory).resolve()
+            for path in discover_evidence_files(directory):
+                rel = path.resolve().relative_to(root).as_posix()
+                sources.append({"path": str(path), "id": rel, "title": rel})
 
         if args.bundle:
             if args.retrieve:
@@ -167,7 +193,11 @@ def main(argv: list[str] | None = None) -> int:
                 payload: Any = build_context(store, args.retrieve, args.context_limit,
                                              args.max_chars)
             else:
-                payload = verify_bundle(args.bundle, semantic=semantic)
+                # Let a bundle's own semantic config decide unless the caller
+                # explicitly chose a provider on the command line.
+                payload = verify_bundle(
+                    args.bundle,
+                    semantic=semantic if args.semantic is not None else None)
             findings = ([f for r in payload.reports for f in r.findings]
                         if hasattr(payload, "reports") else [])
             passed = payload.passed if hasattr(payload, "passed") else True
@@ -192,10 +222,46 @@ def main(argv: list[str] | None = None) -> int:
                     if not Path(args.doc).is_file():
                         raise BundleboundError(f"document not found: {args.doc}")
                     document = ingest_document(args.doc, fmt=args.fmt)
+                config = {"exemptions": exemptions,
+                          "semantic": {"adopt": bool(args.adopt_semantic)}}
                 report = verify_document(
                     document, sources,
-                    config={"exemptions": exemptions},
+                    config=config,
                     policy=policy, semantic=semantic, link_fixture=link_fixture)
+                if args.propose_corrections:
+                    from .corrections import propose_corrections
+                    proposal = propose_corrections(report, document)
+                    pp = Path(args.propose_corrections)
+                    pp.parent.mkdir(parents=True, exist_ok=True)
+                    pp.write_text(json.dumps(proposal, indent=2) + "\n")
+                    print(f"wrote correction proposals to {pp} "
+                          f"(auto-correctable {proposal['summary']['auto_correctable']}, "
+                          f"manual review {proposal['summary']['manual_review']})",
+                          file=sys.stderr)
+                if args.apply_corrections:
+                    if args.text is not None or not args.doc:
+                        raise BundleboundError(
+                            "--apply-corrections requires --doc (not --text)")
+                    if not args.corrected_out:
+                        raise BundleboundError(
+                            "--apply-corrections requires --corrected-out")
+                    from .corrections import apply_corrections
+                    proposal = load_json_file(args.apply_corrections)
+                    selected = None
+                    if args.select_corrections:
+                        selected = [x.strip() for x in
+                                    args.select_corrections.split(",") if x.strip()]
+                    applied = apply_corrections(
+                        args.doc, report, proposal, selected_ids=selected,
+                        out_path=args.corrected_out, allow_apply=True)
+                    print(f"applied {len(applied['applied'])} correction(s) to "
+                          f"{applied['out_path']} (original preserved: "
+                          f"{applied['original_preserved']})", file=sys.stderr)
+                    document = ingest_document(applied["out_path"])
+                    report = verify_document(
+                        document, sources, config=config,
+                        policy=policy, semantic=semantic,
+                        link_fixture=link_fixture)
                 if args.json_file:
                     if not schema:
                         raise BundleboundError("--json-file needs --schema")

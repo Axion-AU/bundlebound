@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "description": "Author-labelled realistic development set for verdict-level evaluation. Used for tuning only; the held-out split is benchmark/fixtures/realistic_heldout.json. Documents are synthetic but written as ordinary business, policy and reporting prose with a supporting evidence folder.",
+  "provenance": "Authored by Builder (AX-218) on 2026-12-27 as a development/tuning split. Not independent human annotation and not customer data.",
+  "cases": [
+    {
+      "id": "dev_01",
+      "category": "business_report",
+      "title": "Northern region operations report",
+      "document": "# Northern region operations report\n\nThe Northern depot processed 1,200 orders in November.\n\nThe Northern depot processed 1,500 orders in November.\n\nThe Southern depot reduced average handling time.\n\nThe Southern depot increased average handling time.\n\nThe depot consolidated its regional offices.\n",
+      "sources": [
+        {
+          "id": "ops-notes.md",
+          "text": "# Operating notes\n\nThe Northern depot processed 1,200 orders in November.\n\nThe Southern depot reduced average handling time by 14%.\n"
+        }
+      ],
+      "labels": [
+        {"match": "Northern depot processed 1,200 orders", "expected": "supported", "category": "numeric_exact"},
+        {"match": "Northern depot processed 1,500 orders", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "Southern depot reduced average handling time", "expected": "supported", "category": "prose_supported"},
+        {"match": "Southern depot increased average handling time", "expected": "contradicted", "category": "prose_contradicted"},
+        {"match": "consolidated its regional offices", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "dev_02",
+      "category": "policy_summary",
+      "title": "Community grants policy summary",
+      "document": "# Community grants policy summary\n\nThe program funds eligible community organisations.\n\nThe maximum grant is A$25,000 per project.\n\nThe maximum grant is A$50,000 per project.\n\nApplications close on 30 June 2027.\n\nThe program does not fund community organisations.\n\nApplications open on 1 March 2027.\n",
+      "sources": [
+        {
+          "id": "policy.md",
+          "text": "# Community grants policy\n\nThe program funds eligible community organisations.\n\nThe maximum grant is A$25,000 per project.\n\nApplications close on 30 June 2027.\n"
+        }
+      ],
+      "labels": [
+        {"match": "funds eligible community organisations", "expected": "supported", "category": "prose_supported"},
+        {"match": "maximum grant is A$25,000", "expected": "supported", "category": "numeric_exact"},
+        {"match": "maximum grant is A$50,000", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "Applications close on 30 June 2027", "expected": "supported", "category": "date_exact"},
+        {"match": "does not fund community organisations", "expected": "contradicted", "category": "negation_contradiction"},
+        {"match": "Applications open on 1 March 2027", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "dev_03",
+      "category": "conflicting_sources",
+      "title": "Service level review with disagreeing dashboard and minutes",
+      "document": "# Service level review\n\nThe supplier achieved a 96% service level in October.\n\nThe supplier achieved a 80% service level in October.\n\nThe committee approved the proposal.\n",
+      "sources": [
+        {
+          "id": "minutes.md",
+          "text": "The supplier achieved a 96% service level in October. The committee approved the proposal.\n"
+        },
+        {
+          "id": "dashboard.md",
+          "text": "The supplier achieved a 76% service level in October. The committee rejected the proposal.\n"
+        }
+      ],
+      "labels": [
+        {"match": "achieved a 96% service level", "expected": "conflicted", "category": "numeric_conflict"},
+        {"match": "achieved a 80% service level", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "committee approved the proposal", "expected": "conflicted", "category": "prose_conflict"}
+      ]
+    },
+    {
+      "id": "dev_04",
+      "category": "ordinary_prose",
+      "title": "Pilot outcomes narrative",
+      "document": "# Pilot outcomes\n\nThe pilot reduced manual handling time.\n\nThe pilot increased manual handling time.\n\nThe scheme enrolled four thousand households.\n\nThe scheme enrolled five thousand households.\n\nThe scheme operated in three regions.\n\nThe project delivered twelve new facilities.\n",
+      "sources": [
+        {
+          "id": "pilot-summary.md",
+          "text": "# Pilot summary\n\nThe pilot reduced manual handling time across all participating teams.\n\nThe scheme enrolled 4,000 households during the first year.\n\nThe project was funded by the regional council.\n"
+        }
+      ],
+      "labels": [
+        {"match": "pilot reduced manual handling time", "expected": "supported", "category": "prose_supported"},
+        {"match": "pilot increased manual handling time", "expected": "contradicted", "category": "prose_contradicted"},
+        {"match": "scheme enrolled four thousand households", "expected": "supported", "category": "word_number_supported"},
+        {"match": "scheme enrolled five thousand households", "expected": "contradicted", "category": "word_number_contradicted"},
+        {"match": "operated in three regions", "expected": "insufficient", "category": "not_in_evidence"},
+        {"match": "delivered twelve new facilities", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "dev_05",
+      "category": "adversarial_misquotation",
+      "title": "Review summary with a modified quotation and statistic",
+      "document": "# Review summary\n\n> manual review caught every exception before export\n\n> manual review caught almost every exception before export\n\nThe audit found a 28% error rate in the trial.\n\nThe audit found a 3% error rate in the trial.\n\nThe system improved accuracy by 40%.\n",
+      "sources": [
+        {
+          "id": "review-notes.md",
+          "text": "The team said \"manual review caught every exception before export\". The audit found a 3% error rate.\n"
+        }
+      ],
+      "labels": [
+        {"match": "manual review caught every exception before export", "expected": "supported", "category": "verbatim_quote"},
+        {"match": "caught almost every exception", "expected": "contradicted", "category": "modified_quote"},
+        {"match": "audit found a 28% error rate", "expected": "contradicted", "category": "fabricated_percentage"},
+        {"match": "audit found a 3% error rate", "expected": "supported", "category": "percentage_exact"},
+        {"match": "improved accuracy by 40%", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "dev_06",
+      "category": "implied_fact",
+      "title": "Funding round summary with a paraphrase and a negation",
+      "document": "# Funding round summary\n\nOne hundred and twenty applicants received funding in round one.\n\nAll eligible applicants were funded in round one.\n\nThe round-one budget was A$600,000.\n\nThe round-one budget was A$500,000.\n\nNo eligible applicant received funding in round one.\n",
+      "sources": [
+        {
+          "id": "award-letter.md",
+          "text": "All 120 eligible applicants received funding in round one. The round-one budget was A$600,000.\n"
+        }
+      ],
+      "labels": [
+        {"match": "One hundred and twenty applicants received funding", "expected": "supported", "category": "word_number_supported"},
+        {"match": "All eligible applicants were funded", "expected": "supported", "category": "paraphrase_supported"},
+        {"match": "round-one budget was A$600,000", "expected": "supported", "category": "numeric_exact"},
+        {"match": "round-one budget was A$500,000", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "No eligible applicant received funding", "expected": "contradicted", "category": "negation_contradiction"}
+      ]
+    },
+    {
+      "id": "dev_07",
+      "category": "numerical_and_table",
+      "title": "Revenue report with table and attribution",
+      "document": "# Revenue report\n\nRevenue was A$4,200 in the Northern trial.\n\nRevenue was A$3,800 in the Southern trial.\n\nRevenue was A$4,200 in the Southern trial.\n\n| Region | Revenue |\n|---|---|\n| Northern | A$4,200 |\n| Southern | A$3,800 |\n| Total | A$8,000 |\n",
+      "sources": [
+        {
+          "id": "revenue.md",
+          "text": "Revenue was A$4,200 in the Northern trial.\n\nRevenue was A$3,800 in the Southern trial.\n\nTotal revenue was A$8,000.\n"
+        }
+      ],
+      "labels": [
+        {"match": "Revenue was A$4,200 in the Northern trial", "expected": "supported", "category": "numeric_exact"},
+        {"match": "Revenue was A$3,800 in the Southern trial", "expected": "supported", "category": "numeric_exact"},
+        {"match": "Revenue was A$4,200 in the Southern trial", "expected": "contradicted", "category": "attribution_swap"},
+        {"match": "Northern | Revenue: A$4,200", "expected": "supported", "category": "table_cell"},
+        {"match": "Southern | Revenue: A$3,800", "expected": "supported", "category": "table_cell"},
+        {"match": "Total | Revenue: A$8,000", "expected": "supported", "category": "table_total_cell"}
+      ]
+    },
+    {
+      "id": "dev_08",
+      "category": "dates_and_unverifiable",
+      "title": "Board update with dates and a forward-looking statement",
+      "document": "# Board update\n\nThe board met on 12 March 2026.\n\nThe board met on 12 March 2027.\n\nThe board met on 14 April 2026.\n\nThe board will approve the budget next quarter.\n\nThe strategy was reviewed by the board.\n",
+      "sources": [
+        {
+          "id": "board-minutes.md",
+          "text": "The board met on 12 March 2026 to review the strategy.\n"
+        }
+      ],
+      "labels": [
+        {"match": "board met on 12 March 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "board met on 12 March 2027", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "board met on 14 April 2026", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "approve the budget next quarter", "expected": "insufficient", "category": "forward_looking"},
+        {"match": "strategy was reviewed by the board", "expected": "supported", "category": "prose_supported"}
+      ]
+    },
+    {
+      "id": "dev_09",
+      "category": "policy_negation",
+      "title": "Permit policy notice",
+      "document": "# Permit policy\n\nThe new policy does not require a permit for minor repairs.\n\nThe new policy requires a permit for minor repairs.\n\nThe policy took effect on 1 July 2026.\n\nThe policy took effect on 1 July 2025.\n\nThe policy applies to commercial contractors.\n",
+      "sources": [
+        {
+          "id": "policy-notice.md",
+          "text": "The new policy does not require a permit for minor repairs. The policy took effect on 1 July 2026.\n"
+        }
+      ],
+      "labels": [
+        {"match": "does not require a permit for minor repairs", "expected": "supported", "category": "negation_supported"},
+        {"match": "The new policy requires a permit for minor repairs", "expected": "contradicted", "category": "negation_contradiction"},
+        {"match": "policy took effect on 1 July 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "policy took effect on 1 July 2025", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "applies to commercial contractors", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "dev_10",
+      "category": "supplier_evaluation",
+      "title": "Supplier evaluation with two sources and a period mismatch",
+      "document": "# Supplier evaluation\n\nVendor A achieved a 96% service level in Q3 2026.\n\nVendor B achieved an 88% service level in Q3 2026.\n\nVendor B achieved an 82% service level in Q3 2026.\n\nVendor A achieved a 96% service level in Q4 2026.\n\nVendor A met the service target.\n",
+      "sources": [
+        {
+          "id": "supplier-a.md",
+          "text": "Vendor A achieved a 96% service level in Q3 2026. Vendor B achieved an 88% service level in Q3 2026.\n"
+        },
+        {
+          "id": "supplier-b.md",
+          "text": "Vendor B achieved an 82% service level in Q3 2026. Vendor A achieved a 96% service level in Q3 2026.\n"
+        }
+      ],
+      "labels": [
+        {"match": "Vendor A achieved a 96% service level in Q3 2026", "expected": "supported", "category": "numeric_exact"},
+        {"match": "Vendor B achieved an 88% service level in Q3 2026", "expected": "conflicted", "category": "numeric_conflict"},
+        {"match": "Vendor B achieved an 82% service level in Q3 2026", "expected": "conflicted", "category": "numeric_conflict"},
+        {"match": "Vendor A achieved a 96% service level in Q4 2026", "expected": "contradicted", "category": "period_conflict"},
+        {"match": "Vendor A met the service target", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    }
+  ]
+}

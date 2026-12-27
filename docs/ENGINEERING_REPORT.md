@@ -1,5 +1,9 @@
 # Bundlebound v0.2.0 — engineering report
 
+> **Historical record.** This is the v0.2.0 report. For the 27 December 2026
+> AX-218 evaluation see [EVALUATION.md](EVALUATION.md) and for the engine
+> reconciliation see [RECONCILIATION.md](RECONCILIATION.md).
+
 Commit range: `d0e3e16..` (v0.1.0 baseline → v0.2.0).  All results below are
 reproduced by `python3 -m benchmark.harness` and
 `python3 -m benchmark.dataset_eval`; raw JSON is in `benchmark/results/`.

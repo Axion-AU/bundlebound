@@ -32,6 +32,58 @@ SOURCE_KEYS = {"id", "path", "text", "url", "title", "role", "retrieved_at",
 DOCUMENT_KEYS = {"path", "id", "format", "sources", "allowlist", "tags"}
 
 
+SUPPORTED_EVIDENCE_SUFFIXES = frozenset({
+    ".md", ".markdown", ".txt", ".text", ".html", ".htm", ".csv", ".json",
+    ".pdf", ".docx",
+})
+
+
+def discover_evidence_files(directory: str | Path, *, recursive: bool = True,
+                              max_files: int = 1000) -> list[Path]:
+    """Deterministically list supported evidence files inside a directory."""
+    d = Path(directory)
+    if not d.is_dir():
+        raise BundleboundError(f"evidence directory not found: {directory}")
+    root = d.resolve()
+    candidates = sorted(
+        (d.rglob("*") if recursive else d.glob("*")),
+        key=lambda p: p.as_posix())
+    files: list[Path] = []
+    for p in candidates:
+        if not p.is_file() or p.is_symlink():
+            continue
+        try:
+            rel = p.resolve().relative_to(root)
+        except ValueError:
+            continue
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        if p.suffix.lower() not in SUPPORTED_EVIDENCE_SUFFIXES:
+            continue
+        files.append(p)
+        if len(files) >= max_files:
+            break
+    if not files:
+        raise BundleboundError(
+            f"no supported evidence files found in {directory} "
+            f"(supported: {', '.join(sorted(SUPPORTED_EVIDENCE_SUFFIXES))})")
+    return files
+
+
+def ingest_directory(store: EvidenceStore, directory: str | Path, *,
+                       recursive: bool = True,
+                       max_files: int = 1000) -> dict[str, Any]:
+    """Ingest every supported evidence file under a directory into a store."""
+    root = Path(directory).resolve()
+    files = discover_evidence_files(directory, recursive=recursive,
+                                     max_files=max_files)
+    items = []
+    for p in files:
+        rel = p.resolve().relative_to(root).as_posix()
+        items.append({"path": str(p), "id": rel, "title": rel})
+    return ingest_sources(store, items)
+
+
 def create_store(**kw) -> EvidenceStore:
     return EvidenceStore(**kw)
 
@@ -329,6 +381,7 @@ def _combine_coverage(reports: list[Report]):
     c.total_claims = sum(r.coverage.total_claims for r in reports)
     c.mechanically_verified = sum(r.coverage.mechanically_verified for r in reports)
     c.semantic_advisory = sum(r.coverage.semantic_advisory for r in reports)
+    c.semantic_resolved = sum(r.coverage.semantic_resolved for r in reports)
     c.unverified = sum(r.coverage.unverified for r in reports)
     c.exempted = sum(r.coverage.exempted for r in reports)
     c.not_applicable = sum(r.coverage.not_applicable for r in reports)

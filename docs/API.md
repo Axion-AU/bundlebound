@@ -104,6 +104,39 @@ claim hash and evidence fingerprint are unchanged.
 An unavailable provider produces an explicit error/advisory with no evidence;
 it never turns into a successful verification.
 
+## Reviewable corrections
+
+```python
+proposal = bb.propose_corrections(report, document)
+# proposal["corrections"]: safe_to_apply diffs; proposal["manual_review"]: no auto rewrite
+applied = bb.apply_corrections(
+    "report.md", report, proposal, out_path="report-fixed.md", allow_apply=True)
+fixed_doc = bb.ingest_document("report-fixed.md")
+fixed_report = bb.verify_document(fixed_doc, store)  # re-verify same evidence
+```
+
+Applying corrections requires `allow_apply=True`, refuses a changed document hash
+or evidence fingerprint, never overwrites the original, and cannot be used for
+manual-review items.
+
+## Hosted service, versioned API and MCP
+
+Run the free service locally with `python3 -m bundlebound.hosted --port 8000`.
+It serves the upload form at `/`, a worked example at `/example`, and a
+stdlib-only API:
+- `POST /api/v1/assessments` (Bearer token; JSON `{document: {name, content},
+  evidence: [{name, content}]}`)
+- `GET /api/v1/assessments/<id>`
+- `POST /api/v1/assessments/<id>/reverify`
+- `DELETE /api/v1/assessments/<id>`
+
+API access is paid-entitlement gated server-side by
+`bundlebound.entitlements.EntitlementStore` (configured through
+`BUNDLEBOUND_API_TOKENS`). The MCP adapter in `bundlebound.mcp` calls the same
+API (`bundlebound_assess`, `bundlebound_get_assessment`,
+`bundlebound_reverify_assessment`) and does not duplicate the engine or
+entitlement path. The local library and CLI remain free and offline.
+
 ## Extension points
 
 `Claim` carries arbitrary `tags`; `Source` carries arbitrary `tags`/`metadata`

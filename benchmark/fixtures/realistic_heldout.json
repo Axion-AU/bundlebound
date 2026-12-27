@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "description": "Author-labelled realistic held-out set for verdict-level evaluation. Frozen before candidate evaluation; not used to tune thresholds or provider rules. Documents are synthetic but written as ordinary business, policy, research and public-sector prose with supporting evidence folders.",
+  "provenance": "Authored by Builder (AX-218) on 2026-12-27. Author-labelled, not independent human annotation and not customer data.",
+  "cases": [
+    {
+      "id": "held_01",
+      "category": "business_report",
+      "title": "Hospital annual report summary",
+      "document": "# Hospital summary\n\nThe hospital treated 18,400 patients in 2026.\n\nThe hospital treated 21,000 patients in 2026.\n\nThe emergency department reduced waiting time.\n\nThe emergency department increased waiting time.\n\nThe hospital opened four new clinics in 2026.\n\nThe hospital's total expenditure was A$142 million.\n",
+      "sources": [
+        {
+          "id": "annual-report.md",
+          "text": "# Annual report extract\n\nThe hospital treated 18,400 patients in 2026.\n\nThe emergency department reduced waiting time by 22%.\n\nThe hospital opened three new clinics in 2026.\n\nThe hospital's total expenditure was A$142 million.\n"
+        }
+      ],
+      "labels": [
+        {"match": "treated 18,400 patients in 2026", "expected": "supported", "category": "numeric_exact"},
+        {"match": "treated 21,000 patients in 2026", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "emergency department reduced waiting time", "expected": "supported", "category": "prose_supported"},
+        {"match": "emergency department increased waiting time", "expected": "contradicted", "category": "prose_contradicted"},
+        {"match": "opened four new clinics in 2026", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "total expenditure was A$142 million", "expected": "supported", "category": "currency_exact"}
+      ]
+    },
+    {
+      "id": "held_02",
+      "category": "policy_summary",
+      "title": "Privacy policy summary",
+      "document": "# Privacy summary\n\nThe service collects account details and usage data.\n\nThe service does not sell personal information to advertisers.\n\nThe service sells personal information to advertisers.\n\nPersonal information is retained for 24 months after account closure.\n\nPersonal information is retained for 30 months after account closure.\n\nUsers can request deletion of their account data.\n\nUsers cannot request deletion of their account data.\n",
+      "sources": [
+        {
+          "id": "privacy-policy.md",
+          "text": "# Privacy policy\n\nThe service collects account details and usage data.\n\nThe service does not sell personal information to advertisers.\n\nPersonal information is retained for 30 months after account closure.\n\nUsers can request deletion of their account data at any time.\n"
+        }
+      ],
+      "labels": [
+        {"match": "collects account details and usage data", "expected": "supported", "category": "prose_supported"},
+        {"match": "does not sell personal information to advertisers", "expected": "supported", "category": "negation_supported"},
+        {"match": "The service sells personal information to advertisers", "expected": "contradicted", "category": "negation_contradiction"},
+        {"match": "retained for 24 months after account closure", "expected": "contradicted", "category": "numeric_conflict"},
+        {"match": "retained for 30 months after account closure", "expected": "supported", "category": "numeric_exact"},
+        {"match": "can request deletion of their account data", "expected": "supported", "category": "prose_supported"},
+        {"match": "cannot request deletion of their account data", "expected": "contradicted", "category": "negation_contradiction"}
+      ]
+    },
+    {
+      "id": "held_03",
+      "category": "ordinary_prose",
+      "title": "Research study summary",
+      "document": "# Research summary\n\nThe training program improved reading fluency in primary students.\n\nThe training program reduced reading fluency in primary students.\n\nThe program ran for eight weeks in three schools.\n\nThe program ran for six weeks in three schools.\n\nThe study found no significant change in mathematics scores.\n\nThe study found a significant improvement in mathematics scores.\n\nThe study found similar results in secondary students.\n",
+      "sources": [
+        {
+          "id": "study.md",
+          "text": "# Study summary\n\nThe training program improved reading fluency in primary students.\n\nThe program ran for eight weeks in three schools.\n\nThe study found no significant change in mathematics scores.\n"
+        }
+      ],
+      "labels": [
+        {"match": "improved reading fluency in primary students", "expected": "supported", "category": "prose_supported"},
+        {"match": "reduced reading fluency in primary students", "expected": "contradicted", "category": "prose_contradicted"},
+        {"match": "ran for eight weeks in three schools", "expected": "supported", "category": "word_number_supported"},
+        {"match": "ran for six weeks in three schools", "expected": "contradicted", "category": "word_number_contradicted"},
+        {"match": "found no significant change in mathematics scores", "expected": "supported", "category": "negation_supported"},
+        {"match": "found a significant improvement in mathematics scores", "expected": "contradicted", "category": "negation_contradiction"},
+        {"match": "similar results in secondary students", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "held_04",
+      "category": "funding_announcement",
+      "title": "Foundation funding announcement",
+      "document": "# Funding announcement summary\n\nThe Foundation awarded A$1.2 million across 15 projects in 2026.\n\nThe Foundation awarded A$1.2 million across 12 projects in 2026.\n\nThe largest project received A$350,000.\n\nThe largest project received A$530,000.\n\nApplications closed on 15 September 2026.\n\nApplications closed on 15 September 2027.\n\nThe Foundation expects to award more funding next year.\n",
+      "sources": [
+        {
+          "id": "announcement.md",
+          "text": "# Funding announcement\n\nThe Foundation awarded A$1.2 million across 15 projects in 2026.\n\nThe largest project received A$350,000.\n\nApplications closed on 15 September 2026.\n"
+        }
+      ],
+      "labels": [
+        {"match": "awarded A$1.2 million across 15 projects", "expected": "supported", "category": "numeric_exact"},
+        {"match": "awarded A$1.2 million across 12 projects", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "largest project received A$350,000", "expected": "supported", "category": "numeric_exact"},
+        {"match": "largest project received A$530,000", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "Applications closed on 15 September 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "Applications closed on 15 September 2027", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "expects to award more funding next year", "expected": "insufficient", "category": "forward_looking"}
+      ]
+    },
+    {
+      "id": "held_05",
+      "category": "adversarial_misquotation",
+      "title": "Media release check against a transcript",
+      "document": "# Media release check\n\n> the programme will create 2,000 jobs by 2028\n\n> the programme will create 20,000 jobs by 2028\n\nThe department estimated the cost at A$54 million.\n\nThe department estimated the cost at A$45 million.\n\nThe programme will create 2,000 jobs by 2029.\n",
+      "sources": [
+        {
+          "id": "transcript.md",
+          "text": "# Transcript\n\nThe Minister said \"the programme will create 2,000 jobs by 2028\".\n\nThe department estimated the cost at A$45 million.\n"
+        }
+      ],
+      "labels": [
+        {"match": "the programme will create 2,000 jobs by 2028", "expected": "supported", "category": "verbatim_quote"},
+        {"match": "create 20,000 jobs by 2028", "expected": "contradicted", "category": "modified_quote"},
+        {"match": "cost at A$54 million", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "cost at A$45 million", "expected": "supported", "category": "currency_exact"},
+        {"match": "create 2,000 jobs by 2029", "expected": "contradicted", "category": "date_conflict"}
+      ]
+    },
+    {
+      "id": "held_06",
+      "category": "conflicting_sources",
+      "title": "Council minutes vs financial report",
+      "document": "# Council summary\n\nThe council approved a library budget of A$2.4 million.\n\nThe council approved a library budget of A$2.1 million.\n\nThe council approved the new bike lane.\n\nThe council rejected the new bike lane.\n",
+      "sources": [
+        {
+          "id": "minutes.md",
+          "text": "# Council minutes\n\nThe council approved a library budget of A$2.4 million.\n\nThe council approved the new bike lane.\n"
+        },
+        {
+          "id": "financial-report.md",
+          "text": "# Financial report\n\nThe council approved a library budget of A$2.1 million.\n\nThe council rejected the new bike lane.\n"
+        }
+      ],
+      "labels": [
+        {"match": "approved a library budget of A$2.4 million", "expected": "conflicted", "category": "numeric_conflict"},
+        {"match": "approved a library budget of A$2.1 million", "expected": "conflicted", "category": "numeric_conflict"},
+        {"match": "approved the new bike lane", "expected": "conflicted", "category": "prose_conflict"},
+        {"match": "rejected the new bike lane", "expected": "conflicted", "category": "prose_conflict"}
+      ]
+    },
+    {
+      "id": "held_07",
+      "category": "implied_fact",
+      "title": "Board minutes summary",
+      "document": "# Board summary\n\nThe Board appointed Ms Patel as treasurer on 2 February 2026.\n\nMs Patel was appointed treasurer by the Board.\n\nThe Board approved all three grant applications.\n\nThe Board approved the fourth application.\n\nThe Board approved all four grant applications.\n\nThe Board met in camera.\n",
+      "sources": [
+        {
+          "id": "board-minutes.md",
+          "text": "# Board minutes\n\nThe Board appointed Ms Patel as treasurer on 2 February 2026.\n\nThe Board approved all three grant applications.\n\nThe Board did not approve the fourth application.\n"
+        }
+      ],
+      "labels": [
+        {"match": "Board appointed Ms Patel as treasurer on 2 February 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "Ms Patel was appointed treasurer by the Board", "expected": "supported", "category": "paraphrase_supported"},
+        {"match": "approved all three grant applications", "expected": "supported", "category": "word_number_supported"},
+        {"match": "approved the fourth application", "expected": "contradicted", "category": "negation_contradiction"},
+        {"match": "approved all four grant applications", "expected": "contradicted", "category": "word_number_contradicted"},
+        {"match": "met in camera", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "held_08",
+      "category": "numerical_and_table",
+      "title": "Procurement report and table",
+      "document": "# Procurement summary\n\nThe panel assessed 240 submissions.\n\nThe panel assessed 310 submissions.\n\nThe recommended supplier was Contoso Ltd at A$1.8 million.\n\nThe recommended supplier was Fabrikam Ltd at A$1.8 million.\n\nThe contract term is three years.\n\nThe contract term is two years.\n\n| Measure | Value |\n|---|---|\n| Submissions | 240 |\n| Contract | three years |\n",
+      "sources": [
+        {
+          "id": "procurement.md",
+          "text": "# Procurement report\n\nThe panel assessed 240 submissions.\n\nThe recommended supplier was Contoso Ltd at A$1.8 million.\n\nThe contract term is three years.\n"
+        }
+      ],
+      "labels": [
+        {"match": "panel assessed 240 submissions", "expected": "supported", "category": "numeric_exact"},
+        {"match": "panel assessed 310 submissions", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "recommended supplier was Contoso Ltd", "expected": "supported", "category": "numeric_exact"},
+        {"match": "recommended supplier was Fabrikam Ltd", "expected": "contradicted", "category": "attribution_swap"},
+        {"match": "contract term is three years", "expected": "supported", "category": "word_number_supported"},
+        {"match": "contract term is two years", "expected": "contradicted", "category": "word_number_contradicted"},
+        {"match": "Submissions | Value: 240", "expected": "supported", "category": "table_cell"},
+        {"match": "Contract | Value: three years", "expected": "supported", "category": "table_cell"}
+      ]
+    },
+    {
+      "id": "held_09",
+      "category": "clinic_outcomes",
+      "title": "Clinic outcomes summary",
+      "document": "# Clinic summary\n\nThe clinic saw 2,400 patients in the first quarter.\n\nThe clinic saw 2,800 patients in the first quarter.\n\nThe clinic reduced missed appointments.\n\nThe clinic increased missed appointments.\n\nThe clinic opened a new evening session on 1 April 2026.\n\nThe clinic opened a new evening session on 1 May 2026.\n\nThe clinic expanded its weekend service.\n",
+      "sources": [
+        {
+          "id": "clinic.md",
+          "text": "# Clinic outcomes\n\nThe clinic saw 2,400 patients in the first quarter.\n\nThe clinic reduced missed appointments by 17%.\n\nThe clinic opened a new evening session on 1 April 2026.\n"
+        }
+      ],
+      "labels": [
+        {"match": "saw 2,400 patients", "expected": "supported", "category": "numeric_exact"},
+        {"match": "saw 2,800 patients", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "clinic reduced missed appointments", "expected": "supported", "category": "prose_supported"},
+        {"match": "clinic increased missed appointments", "expected": "contradicted", "category": "prose_contradicted"},
+        {"match": "opened a new evening session on 1 April 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "opened a new evening session on 1 May 2026", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "expanded its weekend service", "expected": "insufficient", "category": "not_in_evidence"}
+      ]
+    },
+    {
+      "id": "held_10",
+      "category": "sector_summary",
+      "title": "Regulator sector briefing summary",
+      "document": "# Sector summary\n\nThe regulator consulted on the draft rules between March and June 2026.\n\nThe regulator received 1,200 submissions from stakeholders.\n\nThe regulator received 2,100 submissions from stakeholders.\n\nThe final rules will be published in December 2026.\n\nThe final rules will be published in November 2026.\n\nThe regulator expects the rules to reduce compliance costs by 30%.\n\nThe regulator did not consult on the draft rules.\n",
+      "sources": [
+        {
+          "id": "briefing.md",
+          "text": "# Sector briefing\n\nThe regulator consulted on the draft rules between March and June 2026.\n\nThe regulator received 1,200 submissions from stakeholders.\n\nThe final rules will be published in December 2026.\n"
+        }
+      ],
+      "labels": [
+        {"match": "consulted on the draft rules", "expected": "supported", "category": "date_exact"},
+        {"match": "received 1,200 submissions", "expected": "supported", "category": "numeric_exact"},
+        {"match": "received 2,100 submissions", "expected": "contradicted", "category": "fabricated_number"},
+        {"match": "final rules will be published in December 2026", "expected": "supported", "category": "date_exact"},
+        {"match": "final rules will be published in November 2026", "expected": "contradicted", "category": "date_conflict"},
+        {"match": "expects the rules to reduce compliance costs", "expected": "insufficient", "category": "unverifiable_projection"},
+        {"match": "did not consult on the draft rules", "expected": "contradicted", "category": "negation_contradiction"}
+      ]
+    }
+  ]
+}

@@ -125,7 +125,7 @@ def load_json_file(path: str | Path, max_bytes: int = DEFAULT_MAX_BYTES):
 
 _NUM_RE = re.compile(
     r"(?P<prefix>(?:A\$|US\$|\$|€|£|¥|₹|USD\s|AUD\s|EUR\s|GBP\s)?)\s*"
-    r"(?P<sign>[-−]?)\s*"
+    r"(?P<sign>[-−]?)"
     r"(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
     r"(?P<pct>\s*%(?!\w)|\s*percent\b|\s*per\s+cent)?"
     r"(?P<scale>\s*(?:thousand|million|millions|billion|billions|trillion|bn)|\s?[kmbt](?![A-Za-z]))?"
@@ -143,10 +143,28 @@ def parse_quantity_text(text: str, start: int = 0) -> list[Quantity]:
         raw = text[m.start():m.end()].strip()
         if not raw_num:
             continue
-        # Avoid matching a digit that is part of a date/identifier/word.
-        before = text[m.start() - 1] if m.start() > 0 else ""
+        # Avoid matching a digit that is part of a date/identifier/word,
+        # a clock time (09:12) or a dotted release/version number (2026.10.3).
+        # Lead whitespace is part of the regex match, so check against the
+        # first non-space character (the prefix/sign/number).
+        raw_match = m.group(0)
+        core_offset = len(raw_match) - len(raw_match.lstrip())
+        core_start = m.start() + core_offset
+        before = text[core_start - 1] if core_start > 0 else ""
         after = text[m.end()] if m.end() < len(text) else ""
         if (before and before in "./_") or (after and after in "_/"):
+            continue
+        if before and (before.isalpha() or before.isdigit()):
+            # Part of a word/identifier/gene name (Th2, p53, APOE4, CX3CR1).
+            continue
+        if after == ":" and text[m.end() + 1:m.end() + 3].isdigit():
+            continue
+        if (before == ":" and m.start() >= 3
+                and text[m.start() - 3:m.start() - 1].isdigit()):
+            continue
+        if raw_num.startswith(".") and before.isdigit():
+            continue
+        if after == "." and m.end() + 1 < len(text) and text[m.end() + 1].isdigit():
             continue
         try:
             value = Decimal(raw_num.replace(",", ""))
@@ -177,14 +195,31 @@ def parse_quantity_text(text: str, start: int = 0) -> list[Quantity]:
             value=value, raw=raw, currency=currency, unit=unit, sign=sign,
             scale=scale, percent=bool(m.group("pct")),
             span=Span(start + m.start(), start + m.end())))
-    for m in re.finditer(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
-                         r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b",
-                         text, re.I):
-        word = m.group(0).lower()
-        if any(q.span and q.span.start <= m.start() < q.span.end for q in out):
+    for m in _WORD_NUMBER_RE.finditer(text):
+        phrase = m.group(0)
+        if any(q.span and q.span.start < m.end() and m.start() < q.span.end
+               for q in out):
             continue
-        out.append(Quantity(value=Decimal(_NUMBER_WORDS[word]), raw=word,
-                            span=Span(start + m.start(), start + m.end())))
+        value = _parse_word_number(phrase)
+        if value is None:
+            continue
+        leading = text[:m.start()].rstrip()
+        prev_words = re.findall(r"[a-z]+", leading[-40:].lower())
+        previous = prev_words[-1] if prev_words else ""
+        if (value <= 20 and previous in {
+                "round", "phase", "stage", "step", "section", "part", "chapter",
+                "level", "tier", "version", "number", "no"}):
+            continue
+        tail = text[m.end():]
+        unit_match = re.match(r"\s+([A-Za-z]+)", tail)
+        unit = unit_match.group(1).lower() if unit_match else None
+        if unit not in _UNITS:
+            unit = None
+        pct_match = re.match(r"\s*(?:%|percent\b|per\s+cent\b)", tail, re.I)
+        out.append(Quantity(
+            value=Decimal(value), raw=phrase, unit=unit,
+            percent=bool(pct_match),
+            span=Span(start + m.start(), start + m.end())))
     out.sort(key=lambda q: q.span.start if q.span else 0)
     return out
 
@@ -194,6 +229,39 @@ _NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
                  "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
                  "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
                  "nineteen": 19, "twenty": 20}
+_WORD_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+               "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_WORD_NUMBER_RE = re.compile(
+    r"\b(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)"
+    r"(?:[\s-]+(?:and[\s-]+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|"
+    r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|"
+    r"nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|million|billion|trillion))*)\b", re.I)
+
+
+def _parse_word_number(phrase: str) -> int | None:
+    """Parse a compound English number phrase such as 'four thousand'."""
+    total = 0
+    current = 0
+    saw_token = False
+    for token in re.split(r"[\s-]+", phrase.lower()):
+        if not token or token == "and":
+            continue
+        saw_token = True
+        if token in _NUMBER_WORDS:
+            current += _NUMBER_WORDS[token]
+        elif token in _WORD_TENS:
+            current += _WORD_TENS[token]
+        elif token == "hundred":
+            current = (current or 1) * 100
+        elif token in ("thousand", "million", "billion", "trillion"):
+            total += (current or 1) * _SCALES[token]
+            current = 0
+        else:
+            return None
+    return total + current if saw_token else None
 
 
 _NUMBER_RE = re.compile(r"(?<![\w./-])\d{4}(?![\w./-])")
@@ -275,6 +343,27 @@ def parse_dates(text: str, start: int = 0) -> list[Temporal]:
                                   month=t.month, day=t.day, granularity="day",
                                   period=f"year ended {t.iso}",
                                   span=Span(start + m.start(), start + m.end())))
+    # A bare year after a preposition ("in 2028", "by 2029") is a period.
+    for m in re.finditer(
+            r"\b(?:in|by|since|during|until|before|after|from)\s+(20\d{2})\b",
+            text, re.I):
+        span = Span(start + m.start(), start + m.end())
+        if any(t.span and t.span.start <= span.start and span.end <= t.span.end
+               for t in found):
+            continue
+        found.append(Temporal(raw=m.group(0), year=int(m[1]),
+                              granularity="year", period=m[1], span=span))
+    # Clock times ("09:14 UTC", "9:14") are checkable temporal claims.
+    for m in re.finditer(r"(?<!\d)(\d{1,2}):(\d{2})(?::(\d{2}))?(?!\d)", text):
+        hour, minute = int(m[1]), int(m[2])
+        second = int(m[3]) if m[3] else None
+        if hour > 23 or minute > 59 or (second is not None and second > 59):
+            continue
+        canonical = f"{hour:02d}:{minute:02d}" + (
+            f":{second:02d}" if second is not None else "")
+        found.append(Temporal(raw=m.group(0), granularity="time",
+                              period=canonical,
+                              span=Span(start + m.start(), start + m.end())))
     # De-duplicate identical spans.
     unique: dict[tuple, Temporal] = {}
     for t in found:

@@ -13,13 +13,15 @@ available to application code.
 """
 from __future__ import annotations
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .claims import extract_claims
-from .api import (build_context, create_store, generate_citations, ground,
-                  ingest_document, ingest_sources, load_bundle as load_bundle_v2, map_claims,
+from .api import (build_context, create_store, discover_evidence_files,
+                  generate_citations, ground, ingest_directory, ingest_document,
+                  ingest_sources, load_bundle as load_bundle_v2, map_claims,
                   report_json, report_markdown, resolve_citation, retrieve,
                   verify_bundle as verify_bundle_v2, verify_document, verify_incremental)
+from .corrections import apply_corrections, propose_corrections
 from .evidence import EvidenceStore, Passage, Source
 from .models import (Authority, BundleReport, BundleboundError, Claim,
                      ClaimAssessment, ClaimKind, Coverage, EvidenceRef, Finding,
@@ -58,6 +60,8 @@ from .cli import main
 
 __all__ = [
     "__version__", "extract_claims", "create_store", "ingest_sources", "ingest_document",
+    "ingest_directory", "discover_evidence_files",
+    "propose_corrections", "apply_corrections",
     "retrieve", "build_context", "ground", "resolve_citation",
     "generate_citations", "map_claims", "verify_document", "verify_bundle",
     "verify_incremental", "report_json", "report_markdown", "load_bundle_v2", "verify_bundle_v2",

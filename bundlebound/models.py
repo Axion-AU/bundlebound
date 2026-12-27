@@ -266,6 +266,24 @@ class Claim:
         }
 
 
+def _jsonable(value: Any) -> Any:
+    """Convert nested dataclasses in finding metadata to JSON-safe values."""
+    if isinstance(value, Location):
+        return {"document": value.document, "line": value.line,
+                "column": value.column, "block": value.block,
+                "path": value.path, "page": value.page,
+                "row": value.row, "cell": value.cell}
+    if isinstance(value, Span):
+        return [value.start, value.end]
+    if isinstance(value, dict):
+        return {str(k): _jsonable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_jsonable(v) for v in value]
+    if hasattr(value, "value") and isinstance(value, Enum):
+        return value.value
+    return value
+
+
 @dataclass
 class Finding:
     """An actionable, machine-readable problem report."""
@@ -291,13 +309,13 @@ class Finding:
                 "row": self.location.row, "cell": self.location.cell,
             } if self.location else None,
             "evidence": [e.public() for e in self.evidence],
-            "remediation": self.remediation, "meta": self.meta,
+            "remediation": self.remediation, "meta": _jsonable(self.meta),
         }
 
 
 @dataclass
 class SemanticJudgement:
-    """Advisory model output.  Confidence is never factual certainty."""
+    """Evidence-grounded judgement.  Confidence is never factual certainty."""
 
     provider: str
     suggested_outcome: Outcome
@@ -305,6 +323,8 @@ class SemanticJudgement:
     confidence: float = 0.0
     rationale: str = ""
     error: str | None = None
+    confidence_basis: str = ""
+    signals: dict[str, Any] = field(default_factory=dict)
 
     def public(self) -> dict[str, Any]:
         return {
@@ -313,6 +333,8 @@ class SemanticJudgement:
             "evidence": [e.public() for e in self.evidence],
             "confidence": round(self.confidence, 3),
             "confidence_is_probability": False,
+            "confidence_basis": self.confidence_basis,
+            "signals": self.signals,
             "rationale": self.rationale, "error": self.error,
             "advisory": True,
         }
@@ -348,6 +370,7 @@ class Coverage:
     total_claims: int = 0
     mechanically_verified: int = 0
     semantic_advisory: int = 0
+    semantic_resolved: int = 0
     unverified: int = 0
     exempted: int = 0
     not_applicable: int = 0
@@ -366,14 +389,25 @@ class Coverage:
             return 0.0
         return round(self.evidence_backed_claims / self.total_claims, 4)
 
+    @property
+    def resolution_rate(self) -> float:
+        """Resolved claims: deterministic resolutions plus adopted semantic ones."""
+        if not self.total_claims:
+            return 0.0
+        return round(
+            (self.mechanically_verified + self.semantic_resolved)
+            / self.total_claims, 4)
+
     def public(self) -> dict[str, Any]:
         return {
             "total_claims": self.total_claims,
             "mechanically_verified": self.mechanically_verified,
             "mechanical_coverage": self.mechanical_rate,
+            "resolution_coverage": self.resolution_rate,
             "evidence_backed_claims": self.evidence_backed_claims,
             "evidence_coverage": self.evidence_rate,
             "semantic_advisory": self.semantic_advisory,
+            "semantic_resolved": self.semantic_resolved,
             "unverified": self.unverified,
             "exempted": self.exempted,
             "not_applicable": self.not_applicable,

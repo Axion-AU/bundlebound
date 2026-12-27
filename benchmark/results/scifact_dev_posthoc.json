@@ -1,0 +1,4546 @@
+{
+  "protocol": "verdict_evaluation_v1",
+  "engine_version": "0.2.1",
+  "git_commit": "f3de9f18d414ad260ca49045aa716ba99ba4af21",
+  "engine_configurations": {
+    "deterministic_only": {
+      "semantic_provider": "none",
+      "semantic_adopt": false
+    },
+    "candidate_lexical_adopted": {
+      "semantic_provider": "lexical-local",
+      "semantic_adopt": true
+    }
+  },
+  "dataset": "SciFact dev (official SciFact release)",
+  "data_url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "input_sha256_prefixes": "claims_dev.jsonl:86f0435d08fdb65d corpus.jsonl:b8d6c89624cb2ed7",
+  "corpus_abstracts": 5183,
+  "cases": 300,
+  "labelled_claims": 300,
+  "retrieval": {
+    "top_k": 5,
+    "relevant_doc_source": "official cited_doc_ids",
+    "claims_with_cited_docs": 300,
+    "recall": {
+      "1": 0.4967,
+      "5": 0.69,
+      "10": 0.7467
+    }
+  },
+  "engines": {
+    "deterministic_only": {
+      "runtime_seconds": null,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 300,
+        "mapped": 296,
+        "unmapped": 4,
+        "confusion": {
+          "supported": {
+            "supported": 5,
+            "contradicted": 4,
+            "conflicted": 3,
+            "insufficient": 111,
+            "unmapped": 1
+          },
+          "contradicted": {
+            "supported": 5,
+            "contradicted": 1,
+            "conflicted": 0,
+            "insufficient": 58,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 7,
+            "contradicted": 5,
+            "conflicted": 0,
+            "insufficient": 97,
+            "unmapped": 3
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 124,
+            "predicted": 17,
+            "tp": 5,
+            "fp": 12,
+            "fn": 119,
+            "precision": 0.2941,
+            "recall": 0.0403,
+            "f1": 0.0709
+          },
+          "contradicted": {
+            "gold": 64,
+            "predicted": 10,
+            "tp": 1,
+            "fp": 9,
+            "fn": 63,
+            "precision": 0.1,
+            "recall": 0.0156,
+            "f1": 0.027
+          },
+          "conflicted": {
+            "gold": 0,
+            "predicted": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient": {
+            "gold": 112,
+            "predicted": 266,
+            "tp": 97,
+            "fp": 169,
+            "fn": 15,
+            "precision": 0.3647,
+            "recall": 0.8661,
+            "f1": 0.5132
+          }
+        },
+        "accuracy": 0.3433,
+        "macro_f1": 0.1528,
+        "decisive_resolution_rate": 0.1,
+        "useful_resolution_rate": 0.09,
+        "supported_precision": 0.2941,
+        "supported_recall": 0.0403,
+        "contradicted_precision": 0.1,
+        "contradicted_recall": 0.0156,
+        "conflicted_precision": 0.0,
+        "conflicted_recall": 0.0,
+        "insufficient_precision": 0.3647,
+        "insufficient_recall": 0.8661,
+        "false_acceptance_count": 12,
+        "false_acceptance_rate": 0.0682,
+        "false_acceptance_denominator": 176,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 30,
+            "coverage": 0.1,
+            "accuracy": 0.2
+          },
+          "0.7": {
+            "selected": 30,
+            "coverage": 0.1,
+            "accuracy": 0.2
+          },
+          "0.8": {
+            "selected": 30,
+            "coverage": 0.1,
+            "accuracy": 0.2
+          },
+          "0.9": {
+            "selected": 30,
+            "coverage": 0.1,
+            "accuracy": 0.2
+          }
+        },
+        "calibration": {
+          "0.9-1.0": {
+            "n": 30,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 0.2,
+            "calibration_gap": 0.8
+          }
+        }
+      },
+      "predictions": {
+        "1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'0' unsupported"
+        },
+        "3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "13": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '5 %'"
+        },
+        "36": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "42": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "48": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'1000 people' unsupported"
+        },
+        "49": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "50": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "51": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "53": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "54": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "56": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "57": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "70": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "72": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "75": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "94": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "99": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "100": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "113": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "115": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "118": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "124": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "127": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'90' unsupported"
+        },
+        "128": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "129": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "130": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "132": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "133": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'4' unsupported"
+        },
+        "137": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "141": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Claim has a citation but no mechanically checkable content."
+        },
+        "142": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "143": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "146": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "148": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "163": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "171": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "179": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "180": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "183": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "185": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "198": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "208": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "212": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "213": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "216": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "217": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "218": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "219": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "230": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "232": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "233": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "236": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "237": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "238": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "239": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "248": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "249": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "261": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "268": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "269": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "274": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "275": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '3'"
+        },
+        "279": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "294": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "295": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "298": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "300": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "303": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "312": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "314": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "324": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "327": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "338": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "343": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "350": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "354": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "362": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "380": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "384": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "385": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "386": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "388": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "399": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "410": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "411": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "415": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "421": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "431": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "436": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "437": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "439": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "440": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "443": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "452": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "475": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "478": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "491": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '14 years'"
+        },
+        "501": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "502": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "507": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "508": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "513": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "514": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "516": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "517": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "521": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "525": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "527": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "528": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "532": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "533": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "535": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "536": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "539": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "540": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "544": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "549": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "551": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "552": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "554": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "560": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "569": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "575": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "577": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "578": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "587": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'10 %' unsupported"
+        },
+        "589": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "593": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '10 %'"
+        },
+        "597": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "598": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "613": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "619": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "623": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "628": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "636": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "637": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "641": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "644": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "649": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "659": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "660": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "674": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "684": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "690": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity; attribution mismatch: value attributed to a different entity"
+        },
+        "691": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "692": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "693": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "700": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "702": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "715": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "716": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "718": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "721": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "723": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "727": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "728": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "729": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "742": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "743": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "744": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "756": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "759": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "768": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "770": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "775": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "781": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "783": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "784": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "785": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "793": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "800": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "805": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "808": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "811": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "814": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "820": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "821": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "823": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "830": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "831": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "832": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "834": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "837": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "839": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "845": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "847": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "852": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "859": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "870": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "873": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "879": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "880": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity; '0' unsupported"
+        },
+        "882": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "887": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "903": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "904": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "907": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "911": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "913": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "914": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "921": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '6 months'"
+        },
+        "922": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "936": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "956": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "957": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "960": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "967": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "971": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '2'"
+        },
+        "975": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "982": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "985": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "993": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1012": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1014": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1019": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1020": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1021": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1024": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1029": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "1041": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1049": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1062": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1086": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1088": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1089": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1099": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1100": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1104": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1107": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1110": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1121": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1130": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1132": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1137": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1140": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1144": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1146": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1150": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1163": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1175": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1179": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1180": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1185": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1187": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1191": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '10 years'"
+        },
+        "1194": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1196": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1197": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1199": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1200": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1202": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1204": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1207": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1213": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1216": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1221": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1225": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1226": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1232": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1241": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1245": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1259": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1262": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1266": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1270": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1271": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1272": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1273": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1274": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "1278": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1279": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1280": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1281": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1282": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1290": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1292": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1298": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1303": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1316": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1319": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1320": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1332": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1335": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1336": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1337": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1339": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1344": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1352": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1359": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1362": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1363": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1368": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1370": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1379": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1382": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1385": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1389": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1395": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        }
+      }
+    },
+    "candidate_lexical_adopted": {
+      "runtime_seconds": 14.1371,
+      "inference_cost_aud": 0.0,
+      "external_inference_calls": 0,
+      "metrics": {
+        "labelled_claims": 300,
+        "mapped": 296,
+        "unmapped": 4,
+        "confusion": {
+          "supported": {
+            "supported": 12,
+            "contradicted": 10,
+            "conflicted": 5,
+            "insufficient": 96,
+            "unmapped": 1
+          },
+          "contradicted": {
+            "supported": 6,
+            "contradicted": 6,
+            "conflicted": 0,
+            "insufficient": 52,
+            "unmapped": 0
+          },
+          "conflicted": {
+            "supported": 0,
+            "contradicted": 0,
+            "conflicted": 0,
+            "insufficient": 0,
+            "unmapped": 0
+          },
+          "insufficient": {
+            "supported": 7,
+            "contradicted": 6,
+            "conflicted": 0,
+            "insufficient": 96,
+            "unmapped": 3
+          }
+        },
+        "per_verdict": {
+          "supported": {
+            "gold": 124,
+            "predicted": 25,
+            "tp": 12,
+            "fp": 13,
+            "fn": 112,
+            "precision": 0.48,
+            "recall": 0.0968,
+            "f1": 0.1611
+          },
+          "contradicted": {
+            "gold": 64,
+            "predicted": 22,
+            "tp": 6,
+            "fp": 16,
+            "fn": 58,
+            "precision": 0.2727,
+            "recall": 0.0938,
+            "f1": 0.1395
+          },
+          "conflicted": {
+            "gold": 0,
+            "predicted": 5,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "insufficient": {
+            "gold": 112,
+            "predicted": 244,
+            "tp": 96,
+            "fp": 148,
+            "fn": 16,
+            "precision": 0.3934,
+            "recall": 0.8571,
+            "f1": 0.5393
+          }
+        },
+        "accuracy": 0.38,
+        "macro_f1": 0.21,
+        "decisive_resolution_rate": 0.1733,
+        "useful_resolution_rate": 0.1567,
+        "supported_precision": 0.48,
+        "supported_recall": 0.0968,
+        "contradicted_precision": 0.2727,
+        "contradicted_recall": 0.0938,
+        "conflicted_precision": 0.0,
+        "conflicted_recall": 0.0,
+        "insufficient_precision": 0.3934,
+        "insufficient_recall": 0.8571,
+        "false_acceptance_count": 13,
+        "false_acceptance_rate": 0.0739,
+        "false_acceptance_denominator": 176,
+        "selective_accuracy_curve": {
+          "0.5": {
+            "selected": 52,
+            "coverage": 0.1733,
+            "accuracy": 0.3462
+          },
+          "0.7": {
+            "selected": 52,
+            "coverage": 0.1733,
+            "accuracy": 0.3462
+          },
+          "0.8": {
+            "selected": 41,
+            "coverage": 0.1367,
+            "accuracy": 0.3415
+          },
+          "0.9": {
+            "selected": 30,
+            "coverage": 0.1,
+            "accuracy": 0.2
+          }
+        },
+        "calibration": {
+          "0.7-0.8": {
+            "n": 11,
+            "mean_confidence": 0.7363,
+            "empirical_accuracy": 0.3636,
+            "calibration_gap": 0.3726
+          },
+          "0.8-0.9": {
+            "n": 11,
+            "mean_confidence": 0.8316,
+            "empirical_accuracy": 0.7273,
+            "calibration_gap": 0.1044
+          },
+          "0.9-1.0": {
+            "n": 30,
+            "mean_confidence": 1.0,
+            "empirical_accuracy": 0.2,
+            "calibration_gap": 0.8
+          }
+        }
+      },
+      "predictions": {
+        "1": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'0' unsupported"
+        },
+        "3": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "5": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "13": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '5 %'"
+        },
+        "36": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "42": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "48": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'1000 people' unsupported"
+        },
+        "49": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "50": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_9c6eb8011a88f2c6 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "51": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "53": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "54": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "56": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "57": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "70": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "72": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "75": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "94": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "99": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "100": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "113": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "115": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "118": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "124": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "127": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'90' unsupported"
+        },
+        "128": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "129": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "130": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "132": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "133": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'4' unsupported"
+        },
+        "137": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "141": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Claim has a citation but no mechanically checkable content."
+        },
+        "142": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "143": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "146": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "148": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "163": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "171": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "179": {
+          "verdict": "conflicted",
+          "confidence": 0.814,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.81, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_bccc53e929b3e894 supports the claim (coverage 0.86) while passage ev_06105e36d8d09a59 contradicts it via negation (coverage 0.86)."
+        },
+        "180": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "183": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "185": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "198": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "208": {
+          "verdict": "contradicted",
+          "confidence": 0.74,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.74, derived from recorded signals, not factual certainty): Evidence passage ev_bccc53e929b3e894 overlaps the claim (80%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "212": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "213": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "216": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "217": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "218": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "219": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "230": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "232": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "233": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "236": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "237": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "238": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "239": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "248": {
+          "verdict": "contradicted",
+          "confidence": 0.738,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.74, derived from recorded signals, not factual certainty): Evidence passage ev_9c636906c061a0be overlaps the claim (62%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "249": {
+          "verdict": "contradicted",
+          "confidence": 0.738,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.74, derived from recorded signals, not factual certainty): Evidence passage ev_604038eeceae4378 overlaps the claim (62%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "261": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "268": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "269": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "274": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "275": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '3'"
+        },
+        "279": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "294": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "295": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "298": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "300": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "303": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "312": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "314": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "324": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "327": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_0db4b238d54c6d2b covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "338": {
+          "verdict": "contradicted",
+          "confidence": 0.85,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_7b7214fb4931803c overlaps the claim (100%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "343": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "350": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "354": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "362": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "380": {
+          "verdict": "contradicted",
+          "confidence": 0.733,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.73, derived from recorded signals, not factual certainty): Evidence passage ev_018e024618213eea overlaps the claim (78%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "384": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "385": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "386": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "388": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "399": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "410": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "411": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "415": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "421": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "431": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "436": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "437": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "439": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "440": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "443": {
+          "verdict": "contradicted",
+          "confidence": 0.725,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.72, derived from recorded signals, not factual certainty): Evidence passage ev_57b72c0dcfc17cb0 overlaps the claim (75%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "452": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "475": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "478": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "491": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '14 years'"
+        },
+        "501": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "502": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "507": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "508": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "513": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "514": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "516": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "517": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "521": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "525": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "527": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "528": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "532": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "533": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "535": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "536": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "539": {
+          "verdict": "contradicted",
+          "confidence": 0.725,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.72, derived from recorded signals, not factual certainty): Evidence passage ev_66b52b873c255b46 overlaps the claim (75%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "540": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "544": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "549": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_a89e65e1485ba72d covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "551": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "552": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "554": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "560": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "569": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "575": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "577": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "578": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "587": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "'10 %' unsupported"
+        },
+        "589": {
+          "verdict": "conflicted",
+          "confidence": 0.817,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.82, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_366bde4e48dc4fa7 supports the claim (coverage 0.93) while passage ev_8af2fbcf587668ec contradicts it via negation (coverage 0.87)."
+        },
+        "593": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '10 %'"
+        },
+        "597": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "598": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "613": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "619": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "623": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "628": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "636": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "637": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "641": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "644": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "649": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "659": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "660": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "674": {
+          "verdict": "contradicted",
+          "confidence": 0.75,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.75, derived from recorded signals, not factual certainty): Evidence passage ev_4e248ac6086e5c95 overlaps the claim (83%) but conflicts via negation; advisory/evidence-grounded, not factual certainty."
+        },
+        "684": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "690": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity; attribution mismatch: value attributed to a different entity"
+        },
+        "691": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "692": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "693": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "700": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "702": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "715": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "716": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "718": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "721": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "723": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "727": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "728": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "729": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "742": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "743": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "744": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "756": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "759": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "768": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "770": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "775": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "781": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "783": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "784": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "785": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "793": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "800": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "805": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_4d7c9207d3903a80 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "808": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "811": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "814": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "820": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "821": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "823": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "830": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "831": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "832": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "834": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "837": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "839": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "845": {
+          "verdict": "supported",
+          "confidence": 0.85,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence passage ev_32a1038e4db3b2c4 covers 100% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "847": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "852": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "859": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "870": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "873": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "879": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "880": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity; '0' unsupported"
+        },
+        "882": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "887": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "903": {
+          "verdict": "contradicted",
+          "confidence": 0.75,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.75, derived from recorded signals, not factual certainty): Evidence passage ev_3f10e4e076e055ef overlaps the claim (67%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "904": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "907": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "911": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "913": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "914": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "921": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '6 months'"
+        },
+        "922": {
+          "verdict": "supported",
+          "confidence": 0.8,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.80, derived from recorded signals, not factual certainty): Evidence passage ev_4c46faa462ede85b covers 86% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "936": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "956": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "957": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "960": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "967": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "971": {
+          "verdict": "conflicted",
+          "confidence": 1.0,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '2'"
+        },
+        "975": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "982": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "985": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "993": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1012": {
+          "verdict": "contradicted",
+          "confidence": 0.75,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.75, derived from recorded signals, not factual certainty): Evidence passage ev_35fa1e039642235a overlaps the claim (67%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "1014": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1019": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1020": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1021": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1024": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1029": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity"
+        },
+        "1041": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1049": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1062": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1086": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1088": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1089": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1099": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1100": {
+          "verdict": "contradicted",
+          "confidence": 0.7,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.70, derived from recorded signals, not factual certainty): Evidence passage ev_5dc7532592ba1e2d overlaps the claim (50%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "1104": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1107": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1110": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1121": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1130": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1132": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1137": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1140": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1144": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1146": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1150": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1163": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1175": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1179": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1180": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1185": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1187": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1191": {
+          "verdict": "contradicted",
+          "confidence": 1.0,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "value type mismatch for '10 years'"
+        },
+        "1194": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1196": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1197": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1199": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1200": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1202": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1204": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1207": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1213": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1216": {
+          "verdict": "supported",
+          "confidence": 0.806,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.81, derived from recorded signals, not factual certainty): Evidence passage ev_ea5275619bee9645 covers 88% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "1221": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1225": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1226": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1232": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1241": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1245": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1259": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1262": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1266": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1270": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1271": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1272": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1273": {
+          "verdict": "supported",
+          "confidence": 0.811,
+          "outcome": "supported",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.81, derived from recorded signals, not factual certainty): Evidence passage ev_0278892bdab23a43 covers 89% of the claim's content terms with quantity/date agreement and no polarity conflict; advisory/evidence-grounded, not factual certainty."
+        },
+        "1274": {
+          "verdict": "unmapped",
+          "confidence": 0.0,
+          "outcome": null,
+          "basis": "unmapped",
+          "explanation": "claim was not mapped to exactly one assessment"
+        },
+        "1278": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1279": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1280": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1281": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1282": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1290": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1292": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1298": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1303": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1316": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1319": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1320": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1332": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1335": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1336": {
+          "verdict": "contradicted",
+          "confidence": 0.75,
+          "outcome": "contradicted",
+          "basis": "semantic:lexical-local",
+          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.75, derived from recorded signals, not factual certainty): Evidence passage ev_dbcfa290fe27ea0b overlaps the claim (67%) but conflicts via antonym; advisory/evidence-grounded, not factual certainty."
+        },
+        "1337": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1339": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1344": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1352": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1359": {
+          "verdict": "supported",
+          "confidence": 1.0,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved."
+        },
+        "1362": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1363": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1368": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1370": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1379": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1382": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1385": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1389": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        },
+        "1395": {
+          "verdict": "insufficient",
+          "confidence": 0.0,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Assertion requires semantic interpretation; not verified deterministically."
+        }
+      }
+    }
+  },
+  "threshold_check": {
+    "evaluated": true,
+    "passed": false,
+    "checks": [
+      {
+        "metric": "contradicted_precision",
+        "op": ">=",
+        "threshold": 0.5,
+        "value": 0.2727,
+        "passed": false
+      },
+      {
+        "metric": "supported_precision",
+        "op": ">=",
+        "threshold": 0.7,
+        "value": 0.48,
+        "passed": false
+      },
+      {
+        "metric": "supported_recall",
+        "op": ">=",
+        "threshold": 0.1,
+        "value": 0.0968,
+        "passed": false
+      },
+      {
+        "metric": "useful_resolution_rate",
+        "op": ">=",
+        "threshold": 0.05,
+        "value": 0.1567,
+        "passed": true
+      },
+      {
+        "metric": "false_acceptance_rate",
+        "op": "<=",
+        "threshold": 0.1,
+        "value": 0.0739,
+        "passed": true
+      }
+    ]
+  },
+  "evaluation_seconds": 14.1371,
+  "external_inference_cost_aud": 0.0
+}
