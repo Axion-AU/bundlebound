@@ -159,8 +159,11 @@ author-labelled synthetic cases) reports:
   form, evidence multi-file upload, claim-level results with evidence excerpts
   and findings, `/example`, `/health`, deletion, bounded upload limits,
   in-memory 60-minute retention, no document text in logs, and no external
-  model calls. Public deployment was not made because no hosting/payment
-  authorization or credential was available in this run.
+  model calls. **Live public free service (v0.2.1, deployed by Ops):
+  https://bundlebound.axionventures.com.au** — `/health` returns
+  `200 {"ok": true, "service": "bundlebound-hosted", "paid_ctas": false}`.
+  The paid API/MCP is built and locally tested but not publicly enabled or on
+  sale; no API tokens were issued.
 - Versioned API: `POST /api/v1/assessments`, `GET
   /api/v1/assessments/<id>`, `POST /api/v1/assessments/<id>/reverify`, `DELETE
   /api/v1/assessments/<id>`. Server-side `EntitlementStore`
@@ -173,8 +176,18 @@ author-labelled synthetic cases) reports:
 - Tests: `tests/test_hosted.py` 7/7 pass (free example/upload/validation/
   delete, invalid/expired/revoked tokens, quota/rate limits, tenant isolation,
   reverify, MCP adapter and paid-token error path).
-- Remaining gaps: no public deployment, no live checkout/payment gateway
-  integration, and no MCP registration in a client.
+- Remaining gaps: paid API/MCP has no public enablement, live checkout/payment
+  gateway integration, or MCP client registration; the free hosted assessment
+  is live at https://bundlebound.axionventures.com.au.
+- **Live dogfooding on the public free service** (`benchmark/live_dogfood.py`,
+  `benchmark/results/live_dogfood.json`, run 2026-12-27T00:45:38Z): all 54
+  real-document narrow evaluation cases were submitted to the live service via
+  the public multipart form; 54 results were deleted after parsing. Results:
+  27/27 seeded problems detected, 0 false positives on 27 exact controls, 27/27
+  controls resolved supported, 0 HTTP errors, 54/54 deletions returned 200.
+  Timing: total 22.865 s, mean 0.423 s/request, median 0.399 s, p95 1.051 s,
+  max 1.396 s; `/health` 200 in 0.092 s. This is a completed live user journey
+  for the narrow deterministic job; it is not proof of general accuracy.
 
 ## Narrow deterministic evaluation (value gate v2, GM decision 2026-12-27)
 
@@ -230,7 +243,9 @@ table 2 pairs, link 4 pairs.
 - No independent human review of labels was performed.
 - SciFact precision thresholds fail; prose verification is not presented as
   generally useful.
-- The hosted service has not been publicly deployed or connected to billing.
+- The free hosted assessment is public at https://bundlebound.axionventures.com.au,
+  but the paid API/MCP has no public enablement and no billing/checkout is
+  connected.
 - Source credibility/authority assessment remains deferred; supplied provenance
   and tags are preserved.
 

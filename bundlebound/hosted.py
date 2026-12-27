@@ -10,9 +10,13 @@ It has an explicit privacy contract:
 * document and evidence text are never logged;
 * external model inference is never called.
 
-The public website is under the abstention stop rule (see
-docs/PRODUCT_ACCEPTANCE.md): while the value gate is STOP this free service is
-offered for deterministic evidence checks only and there is no paid CTA.
+The public website follows value gate v2 (see docs/PRODUCT_ACCEPTANCE.md):
+this free service is offered for deterministic evidence checks only; prose /
+semantic verification is research-only, and there is no paid CTA. The paid
+API/MCP is not enabled on the public free service.
+
+Public instance:
+    https://bundlebound.axionventures.com.au
 
 Run locally:
     python3 -m bundlebound.hosted --host 127.0.0.1 --port 8000
@@ -291,171 +295,463 @@ def _esc(value: Any) -> str:
 
 
 _CSS = """
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-max-width:920px;margin:0 auto;padding:24px;color:#111827;line-height:1.5}
-h1,h2,h3{line-height:1.2}label{display:block;font-weight:600;margin:16px 0 6px}
-input[type=file],textarea{display:block;width:100%;max-width:100%;padding:8px;
-border:1px solid #9ca3af;border-radius:4px;font:inherit;box-sizing:border-box}
-textarea{min-height:140px}button{margin-top:16px;padding:10px 18px;
-border:0;border-radius:4px;background:#1d4ed8;color:#fff;font:inherit;
-font-weight:600;cursor:pointer}.note{background:#fef3c7;border-left:4px solid #d97706;
-padding:12px 14px;margin:16px 0}.summary{display:flex;flex-wrap:wrap;gap:12px;
-margin:16px 0}.pill{border:1px solid #9ca3af;border-radius:999px;
-padding:6px 12px;font-size:14px}.claim{border:1px solid #d1d5db;
-border-radius:6px;padding:16px;margin:14px 0}.verdict{display:inline-block;
-padding:2px 8px;border-radius:4px;font-weight:700;font-size:13px}
-.v-supported{background:#dcfce7}.v-contradicted{background:#fee2e2}
-.v-conflicted{background:#fef3c7}.v-insufficient{background:#e5e7eb}
-.v-other{background:#e0e7ff}blockquote{margin:8px 0;padding:8px 12px;
-border-left:3px solid #9ca3af;background:#f9fafb}code{background:#f3f4f6;
-padding:1px 4px;border-radius:3px}.muted{color:#4b5563;font-size:14px}
-.error{background:#fee2e2;padding:12px;border-left:4px solid #b91c1c}
+:root {
+  --bg: #ffffff;
+  --surface: #f4f4f0;
+  --surface-strong: #ecece6;
+  --ink: #111315;
+  --ink-mid: #424952;
+  --muted: #5b626d;
+  --rule: rgba(17, 19, 21, 0.14);
+  --rule-strong: rgba(17, 19, 21, 0.32);
+  --cobalt: #1a4bff;
+  --cobalt-deep: #1035c2;
+  --cobalt-wash: rgba(26, 75, 255, 0.08);
+  --orange-ink: #b82807;
+  --orange-wash: #fff1ec;
+  --green-ink: #0e5a3a;
+  --green-wash: #e8f5ee;
+  --neutral-wash: #eef0f2;
+  --radius: 4px;
+  --font-sans: "Archivo Variable", "Archivo", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--cobalt-deep); }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 100; }
+.skip:focus { left: 12px; top: 12px; }
+.skip:hover { color: #fff; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+.topbar { border-bottom: 1px solid var(--rule); background: rgba(255, 255, 255, 0.96); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 1.15rem; letter-spacing: -0.02em; }
+.wordmark:hover { color: var(--ink); }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 3px; background: var(--ink); position: relative; }
+.mark::before { content: ""; position: absolute; left: 5px; top: 5px; width: 12px; height: 12px; border: 2px solid var(--cobalt); border-radius: 1px; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; white-space: nowrap; }
+.nav a { color: var(--ink-mid); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--cobalt); }
+
+.hero { padding: 54px 0 44px; border-bottom: 1px solid var(--rule); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: start; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; margin-top: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 780; margin-bottom: 18px; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 760; margin-bottom: 12px; }
+h3 { font-size: 1.08rem; font-weight: 740; margin-bottom: 8px; }
+.lede { font-size: 1.16rem; color: var(--ink-mid); max-width: 60ch; margin: 0 0 24px; text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: var(--radius); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out; }
+.button-primary { background: var(--cobalt); color: #fff; }
+.button-primary:hover { background: var(--cobalt-deep); color: #fff; }
+.button-secondary { background: #fff; color: var(--ink); border-color: var(--rule-strong); }
+.button-secondary:hover { border-color: var(--ink); color: var(--ink); }
+.trust-line { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+.demo { border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); padding: 24px; }
+.demo-title { font-size: 0.95rem; font-weight: 750; color: var(--ink); margin-bottom: 14px; }
+.demo-row { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; }
+.demo-label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.82rem; font-weight: 650; color: var(--muted); }
+.mini-badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 0.75rem; font-weight: 700; }
+.mini-bad { background: var(--orange-wash); color: var(--orange-ink); }
+.mini-good { background: var(--green-wash); color: var(--green-ink); }
+.demo-claim { margin: 0 0 8px; font-weight: 700; font-size: 1.02rem; }
+.demo-claim mark { background: var(--orange-wash); color: var(--orange-ink); padding: 0 3px; border-radius: 2px; }
+.demo-good .demo-claim mark { background: var(--green-wash); color: var(--green-ink); }
+.demo-evidence { margin: 0; font-size: 0.88rem; color: var(--ink-mid); }
+.demo-fix { margin: 8px 0 0; font-size: 0.88rem; color: var(--orange-ink); font-weight: 600; }
+.demo-arrow { text-align: center; color: var(--muted); font-size: 1.1rem; padding: 6px 0; }
+.demo-link { margin: 14px 0 0; font-size: 0.88rem; }
+
+.section { padding: 46px 0; }
+.section-intro { max-width: 64ch; margin-bottom: 24px; }
+.section-intro p { color: var(--ink-mid); margin: 0; }
+.form-panel { border: 1px solid var(--rule-strong); border-radius: 8px; padding: 28px; background: #fff; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-weight: 760; font-size: 1.02rem; padding: 0; margin-bottom: 14px; }
+.field-label { display: block; font-weight: 700; margin: 14px 0 6px; }
+.field-help { color: var(--muted); font-size: 0.85rem; margin: 6px 0 0; }
+input[type=file], textarea { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: #fff; color: var(--ink); font: inherit; }
+input[type=file] { background: var(--surface); }
+textarea { min-height: 150px; resize: vertical; }
+input[type=file]:hover, textarea:hover { border-color: var(--ink); }
+.submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 22px; }
+.fine-print { color: var(--muted); font-size: 0.84rem; margin: 16px 0 0; max-width: 78ch; }
+
+.checks-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.checks-list li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.checks-list strong { display: block; margin-bottom: 2px; }
+.checks-list span { color: var(--ink-mid); font-size: 0.94rem; }
+.scope-note { margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); color: var(--ink-mid); font-size: 0.94rem; max-width: 78ch; }
+
+.inline-status { border: 1px solid var(--rule-strong); background: var(--surface); padding: 12px 16px; border-radius: var(--radius); margin-bottom: 20px; }
+.error-panel { border: 1px solid rgba(184, 40, 7, 0.35); background: var(--orange-wash); color: var(--orange-ink); padding: 16px 18px; border-radius: var(--radius); }
+.error-actions { margin-top: 20px; }
+.result-head { padding: 36px 0 24px; border-bottom: 1px solid var(--rule); }
+.result-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 8px; }
+.result-meta { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.summary-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.summary-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; font-size: 0.88rem; background: #fff; }
+.summary-chip b { font-weight: 760; }
+.chip-supported { background: var(--green-wash); border-color: rgba(14, 90, 58, 0.25); color: var(--green-ink); }
+.chip-attention { background: var(--orange-wash); border-color: rgba(184, 40, 7, 0.25); color: var(--orange-ink); }
+.chip-conflict { background: #fff8e6; border-color: rgba(146, 94, 0, 0.28); color: #744600; }
+.chip-unresolved { background: var(--neutral-wash); color: var(--muted); }
+
+.claim { border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 22px; margin: 18px 0; background: #fff; }
+.claim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.verdict { display: inline-block; padding: 3px 9px; border-radius: 3px; font-weight: 760; font-size: 0.82rem; }
+.v-supported { background: var(--green-wash); color: var(--green-ink); }
+.v-contradicted { background: var(--orange-wash); color: var(--orange-ink); }
+.v-conflicted { background: #fff8e6; color: #744600; }
+.v-insufficient { background: var(--neutral-wash); color: var(--muted); }
+.v-other { background: var(--cobalt-wash); color: var(--cobalt-deep); }
+.claim-meta { color: var(--muted); font-size: 0.84rem; }
+.claim-text { margin: 0 0 10px; font-weight: 720; font-size: 1.04rem; }
+.explanation { color: var(--ink-mid); margin: 0 0 14px; max-width: 72ch; }
+.evidence { margin: 12px 0; padding: 12px 14px; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--rule); }
+.evidence blockquote { margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); overflow-wrap: anywhere; }
+.evidence figcaption { color: var(--muted); font-size: 0.84rem; }
+.relationship { font-weight: 700; color: var(--ink-mid); }
+.findings { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.finding { border-top: 1px solid var(--rule); padding-top: 10px; }
+.finding p { margin: 0; }
+.finding-label { display: inline-block; font-weight: 760; font-size: 0.8rem; margin-right: 6px; }
+.finding-error { color: var(--orange-ink); }
+.finding-warning { color: #744600; }
+.finding-info, .finding-note { color: var(--muted); }
+.finding-fix { margin-top: 4px !important; color: var(--ink-mid); }
+.technical { margin-top: 12px; color: var(--muted); font-size: 0.84rem; }
+.technical summary { cursor: pointer; font-weight: 650; }
+.technical p { margin: 6px 0 0; }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.button-danger { background: #fff; color: var(--orange-ink); border: 1px solid rgba(184, 40, 7, 0.4); }
+.button-danger:hover { background: var(--orange-wash); color: var(--orange-ink); }
+.muted { color: var(--muted); }
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 36px; color: var(--muted); font-size: 0.86rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 34px 0 30px; }
+  .hero-grid, .form-grid { grid-template-columns: 1fr; gap: 26px; }
+  .checks-list { grid-template-columns: 1fr; }
+  .nav { gap: 14px; }
+  .form-panel { padding: 20px; }
+}
+@media (max-width: 520px) {
+  .topbar-inner { min-height: 58px; gap: 12px; }
+  .wordmark { font-size: 1.04rem; }
+  .nav { gap: 10px; font-size: 0.78rem; }
+  .button { width: 100%; }
+  .hero-actions { flex-direction: column; }
+  .claim { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 """
 
-_VERDICT_CLASS = {
-    "supported": "v-supported",
-    "verified_derived_calculation": "v-supported",
-    "contradicted": "v-contradicted",
-    "ambiguous_conflicting_evidence": "v-conflicted",
-    "insufficient_evidence": "v-insufficient",
-    "unchecked": "v-insufficient",
+_VERDICT_DISPLAY = {
+    "supported": ("Supported", "v-supported"),
+    "verified_derived_calculation": ("Supported", "v-supported"),
+    "partially_supported": ("Partly supported", "v-supported"),
+    "contradicted": ("Needs attention", "v-contradicted"),
+    "ambiguous_conflicting_evidence": ("Conflicting evidence", "v-conflicted"),
+    "insufficient_evidence": ("Unresolved", "v-insufficient"),
+    "unchecked": ("Unresolved", "v-insufficient"),
+    "semantically_supported_advisory": ("Supported (advisory)", "v-supported"),
+    "semantically_contradicted_advisory": ("Needs attention (advisory)", "v-contradicted"),
 }
+_RELATIONSHIP_LABEL = {
+    "supports": "Supports this claim",
+    "contradicts": "Contradicts this claim",
+    "context": "Context from the evidence",
+}
+_SEVERITY_LABEL = {"error": "Problem", "warning": "Note", "info": "Note"}
 
 
 def _page(title: str, body: str) -> bytes:
-    nav = ('<p><a href="/">New assessment</a> · '
-           '<a href="/example">Run the example</a> · '
-           '<a href="/health">Health</a></p>')
     return (
         "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        f"<title>{_esc(title)}</title><style>{_CSS}</style></head>"
-        f"<body>{nav}{body}</body></html>").encode("utf-8")
+        "<link rel=\"icon\" href=\"data:,\">"
+        f"<title>{_esc(title)}</title>"
+        "<meta name=\"description\" content=\"Check the numbers, dates, quotes and "
+        "tables in a document against its supporting evidence with Bundlebound.\">"
+        f"<style>{_CSS}</style></head><body>"
+        "<a class=\"skip\" href=\"#main\">Skip to content</a>"
+        "<header class=\"topbar\"><div class=\"wrap topbar-inner\">"
+        "<a class=\"wordmark\" href=\"/\"><span class=\"mark\" aria-hidden=\"true\"></span>"
+        "Bundlebound</a>"
+        "<nav class=\"nav\" aria-label=\"Primary\">"
+        "<a href=\"/#check\">Check a document</a>"
+        "<a href=\"/#checks\">What it checks</a>"
+        "</nav></div></header>"
+        f"<main id=\"main\">{body}</main>"
+        "<footer class=\"footer\"><div class=\"wrap footer-inner\">"
+        "<span>Bundlebound is free and open source under the MIT licence.</span>"
+        "<span>Results are kept in memory for up to 60 minutes and can be deleted "
+        "from the result page.</span></div></footer></body></html>"
+    ).encode("utf-8")
 
 
 def render_home(message: str = "") -> bytes:
-    msg = f'<p class="note">{_esc(message)}</p>' if message else ""
+    msg = (f'<p class="inline-status" role="status">{_esc(message)}</p>'
+           if message else "")
     body = f"""
-<h1>Bundlebound free assessment</h1>
-<p>Submit one document and the evidence files it should be checked against.
-Bundlebound reports, claim by claim, what is supported, contradicted,
-conflicted or unresolved, with evidence excerpts and fixes.</p>
-<div class="note"><strong>What this free service does today:</strong>
-deterministic evidence checks (numbers, currency, units, dates, quotations,
-attribution, table totals, relative links). The separate prose-verification
-experiment is under a value-gate STOP because its SciFact precision thresholds
-were not met, so prose verification is not promised here and no paid hosted
-option is on sale. It checks only the evidence you upload and is not a truth
-oracle.</div>
-{msg}
-<form method="post" action="/assess" enctype="multipart/form-data">
-  <label for="document">Report file (Markdown, text, HTML, CSV, JSON;
-  optional PDF/DOCX)</label>
-  <input id="document" type="file" name="document"
-    accept=".md,.markdown,.txt,.text,.html,.htm,.csv,.json,.pdf,.docx">
-  <label for="document_text">or paste the report text</label>
-  <textarea id="document_text" name="document_text"
-    placeholder="Paste the document to verify"></textarea>
-  <label for="evidence">Evidence files (select one or more; up to 20)</label>
-  <input id="evidence" type="file" name="evidence" multiple
-    accept=".md,.markdown,.txt,.text,.html,.htm,.csv,.json,.pdf,.docx">
-  <button type="submit">Assess against evidence</button>
-</form>
-<p class="muted">Limits: document up to 1 MiB; each evidence file up to 1 MiB,
-up to 20 files and 2 MiB total. Files are processed locally by this service,
-kept in memory for at most {RETAIN_SECONDS // 60} minutes, can be deleted from
-the result page, and are never logged or sent to an external model.</p>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Check every number, date and quote against your evidence.</h1>
+    <p class="lede">Upload a report and the source files it was built from.
+    Bundlebound flags claims that do not match, shows the exact passage, and
+    tells you what to fix.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#check">Check a document</a>
+      <a class="button button-secondary" href="/example">Run the example</a>
+    </div>
+    <p class="trust-line">Free · No account · Markdown, text, HTML, CSV, JSON, PDF and DOCX</p>
+  </div>
+  <aside class="demo" aria-labelledby="demo-title">
+    <p class="demo-title" id="demo-title">What Bundlebound catches</p>
+    <div class="demo-row">
+      <div class="demo-label"><span class="mini-badge mini-bad">Needs attention</span> Draft claim</div>
+      <p class="demo-claim">The audit found a <mark>28%</mark> error rate in the trial.</p>
+      <p class="demo-evidence">Evidence in <code>pilot-notes.md</code>: “The audit found a 3% error rate.”</p>
+      <p class="demo-fix">Fix: change 28% to 3%.</p>
+    </div>
+    <div class="demo-arrow" aria-hidden="true">↓</div>
+    <div class="demo-row demo-good">
+      <div class="demo-label"><span class="mini-badge mini-good">Supported</span> Corrected claim</div>
+      <p class="demo-claim">The audit found a <mark>3%</mark> error rate in the trial.</p>
+      <p class="demo-evidence">Matches the evidence exactly.</p>
+    </div>
+    <p class="demo-link"><a href="/example">Run the full example →</a></p>
+  </aside>
+</div></section>
+
+<section class="section" id="check" aria-labelledby="check-title"><div class="wrap">
+  <div class="section-intro">
+    <h2 id="check-title">Check your document</h2>
+    <p>One report and the evidence it depends on. Nothing else to configure.</p>
+  </div>
+  {msg}
+  <div class="form-panel">
+    <form method="post" action="/assess" enctype="multipart/form-data">
+      <div class="form-grid">
+        <fieldset>
+          <legend>1. Your document</legend>
+          <label class="field-label" for="document">Upload a file</label>
+          <input id="document" type="file" name="document"
+            accept=".md,.markdown,.txt,.text,.html,.htm,.csv,.json,.pdf,.docx">
+          <p class="field-help">Markdown, text, HTML, CSV, JSON, PDF or DOCX. Up to 1 MiB.</p>
+          <label class="field-label" for="document_text">Or paste the text</label>
+          <textarea id="document_text" name="document_text"
+            placeholder="Paste the document you want checked"></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>2. Supporting evidence</legend>
+          <label class="field-label" for="evidence">Evidence files</label>
+          <input id="evidence" type="file" name="evidence" multiple
+            accept=".md,.markdown,.txt,.text,.html,.htm,.csv,.json,.pdf,.docx">
+          <p class="field-help">Up to 20 files, 1 MiB each and 2 MiB total.
+          These are the files your document should match.</p>
+          <div class="scope-note">
+            <strong>What happens to your files:</strong> they are processed by
+            this service, kept in memory for at most 60 minutes, can be deleted
+            from the result page, are never logged, and are not sent to an
+            external model.
+          </div>
+        </fieldset>
+      </div>
+      <div class="submit-row">
+        <button class="button button-primary" type="submit">Check against evidence</button>
+        <span class="muted">You will get a claim-by-claim result with evidence excerpts.</span>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section class="section" id="checks" aria-labelledby="checks-title"><div class="wrap">
+  <div class="section-intro">
+    <h2 id="checks-title">What Bundlebound checks</h2>
+    <p>Bundlebound verifies the claims that can be checked mechanically against
+    the evidence you supply.</p>
+  </div>
+  <ul class="checks-list">
+    <li><strong>Numbers and money</strong><span>Values, currency, units, signs, percentages and magnitude words.</span></li>
+    <li><strong>Dates and periods</strong><span>Dates, financial years and reporting periods.</span></li>
+    <li><strong>Quotations</strong><span>Verbatim quotes, and quotes that were changed or attributed loosely.</span></li>
+    <li><strong>Who or what a fact is about</strong><span>Attribution swaps between entities or roles.</span></li>
+    <li><strong>Tables and totals</strong><span>Table cells, column and row totals, and reproducible calculations.</span></li>
+    <li><strong>Links and JSON</strong><span>Relative links that resolve, and structured values in JSON documents.</span></li>
+  </ul>
+  <p class="scope-note"><strong>What it does not do:</strong> Bundlebound checks
+  the evidence you supply. It does not decide whether a conclusion is right,
+  complete or wise, and it does not verify general prose or scientific claims.
+  A claim it cannot check is shown as unresolved, never as clean.</p>
+</div></section>
 """
-    return _page("Bundlebound free assessment", body)
+    return _page("Bundlebound — check a document against its evidence", body)
+
+
+def _plain_explanation(assessment: dict[str, Any]) -> str:
+    explanation = str(assessment.get("explanation") or "")
+    if explanation.startswith("Assertion requires semantic interpretation"):
+        return ("No passage in the evidence supports or contradicts this claim, "
+                "and it has no number, date or quotation to check directly.")
+    if not explanation and assessment.get("outcome") == "supported":
+        return "The evidence contains the matching figures, dates, wording or table values."
+    return explanation
+
+
+def _basis_label(assessment: dict[str, Any]) -> str:
+    basis = str(assessment.get("basis") or "")
+    if basis == "deterministic":
+        return "Direct check against the evidence"
+    if basis.startswith("semantic:"):
+        return "Local evidence wording match (deterministic, not a model)"
+    return basis or "Checked against the evidence"
 
 
 def _render_finding(finding: dict[str, Any]) -> str:
-    bits = [f"<li><strong>{_esc(finding.get('severity'))}</strong> "
-            f"<code>{_esc(finding.get('code'))}</code>: "
-            f"{_esc(finding.get('message'))}"]
+    severity = str(finding.get("severity") or "info").lower()
+    code = str(finding.get("code") or "")
+    label = _SEVERITY_LABEL.get(severity, severity.title())
+    bits = [f'<li class="finding" data-severity="{_esc(severity)}" '
+            f'data-code="{_esc(code)}">'
+            f'<p><span class="finding-label finding-{_esc(severity)}">'
+            f'{_esc(label)}:</span> {_esc(finding.get("message"))}</p>']
     if finding.get("remediation"):
-        bits.append(f"<br><span class=\"muted\">Fix: "
-                    f"{_esc(finding['remediation'])}</span>")
-    for e in finding.get("evidence") or []:
-        bits.append(f"<blockquote>{_esc(e.get('quote'))}"
-                    f"<br><span class=\"muted\">source "
-                    f"<code>{_esc(e.get('source_id'))}</code> · "
-                    f"passage <code>{_esc(e.get('passage_id'))}</code> · "
-                    f"{_esc(e.get('relationship'))}</span></blockquote>")
+        bits.append(f'<p class="finding-fix"><strong>Suggested fix:</strong> '
+                    f'{_esc(finding["remediation"])}</p>')
     bits.append("</li>")
     return "".join(bits)
+
+
+def _render_evidence_refs(refs: list[dict[str, Any]]) -> str:
+    out = []
+    for e in refs:
+        rel = str(e.get("relationship") or "supports")
+        out.append(
+            '<figure class="evidence">'
+            f'<blockquote>{_esc(e.get("quote"))}</blockquote>'
+            f'<figcaption><span class="relationship">'
+            f'{_esc(_RELATIONSHIP_LABEL.get(rel, rel))}</span> · source '
+            f'<strong>{_esc(e.get("source_id"))}</strong>'
+            f'</figcaption></figure>')
+    return "".join(out)
 
 
 def render_result(job: dict[str, Any]) -> bytes:
     report = job["report"]
     cov = report.get("coverage") or {}
     outcomes = cov.get("outcomes") or {}
-    counts = report.get("summary", {}).get("counts", {})
-    summary = "".join(
-        f'<span class="pill">{_esc(k)}: {_esc(v)}</span>'
-        for k, v in sorted(outcomes.items()))
+    supported = sum(outcomes.get(k, 0) for k in (
+        "supported", "verified_derived_calculation", "partially_supported"))
+    attention = int(outcomes.get("contradicted", 0))
+    conflict = int(outcomes.get("ambiguous_conflicting_evidence", 0))
+    unresolved = int(outcomes.get("insufficient_evidence", 0)) + int(
+        outcomes.get("unchecked", 0))
+    summary = (
+        '<div class="summary-row">'
+        f'<span class="summary-chip chip-supported"><b>{supported}</b> Supported</span>'
+        f'<span class="summary-chip chip-attention"><b>{attention}</b> Needs attention</span>'
+        f'<span class="summary-chip chip-conflict"><b>{conflict}</b> Conflicting evidence</span>'
+        f'<span class="summary-chip chip-unresolved"><b>{unresolved}</b> Unresolved</span>'
+        '</div>')
     claims_html = []
     for a in report.get("assessments") or []:
         claim = a.get("claim") or {}
-        if a.get("outcome") == "not_applicable":
-            continue
         outcome = str(a.get("outcome"))
-        cls = _VERDICT_CLASS.get(outcome, "v-other")
+        if outcome == "not_applicable":
+            continue
+        display, cls = _VERDICT_DISPLAY.get(
+            outcome, (outcome.replace("_", " ").title(), "v-other"))
         loc = claim.get("location") or {}
-        ev_html = []
-        for e in a.get("evidence") or []:
-            ev_html.append(
-                f"<blockquote>{_esc(e.get('quote'))}"
-                f"<br><span class=\"muted\">source "
-                f"<code>{_esc(e.get('source_id'))}</code> · "
-                f"passage <code>{_esc(e.get('passage_id'))}</code> · "
-                f"{_esc(e.get('relationship'))}</span></blockquote>")
-        findings_html = "".join(
-            _render_finding(f) for f in a.get("findings") or [])
-        basis = a.get("basis")
-        conf = ""
+        findings = [
+            f for f in (a.get("findings") or [])
+            if f.get("code") != "assertion_unverified"
+        ]
+        findings_html = (
+            '<ul class="findings">'
+            + "".join(_render_finding(f) for f in findings)
+            + "</ul>" if findings else "")
+        explanation = _plain_explanation(a)
+        method = _basis_label(a)
+        technical = f"<p>Method: {_esc(a.get('basis'))} · {_esc(method)}</p>"
         if a.get("semantic"):
             sem = a["semantic"]
-            conf = (f" · evidence-grounded confidence "
-                    f"{_esc(sem.get('confidence'))} "
-                    f"({_esc(sem.get('confidence_basis'))})")
+            technical += (
+                f"<p>Evidence-grounded confidence: {_esc(sem.get('confidence'))} "
+                f"({_esc(sem.get('confidence_basis') or 'derived from recorded signals')}); "
+                "this is not a probability or a model self-rating.</p>")
         claims_html.append(f"""
-<article class="claim">
-  <p><span class="verdict {cls}">{_esc(outcome)}</span>
-  <span class="muted">line {_esc(loc.get('line'))} · basis {_esc(basis)}{conf}</span></p>
-  <p><strong>{_esc(claim.get('text'))}</strong></p>
-  {f'<p class="muted">{_esc(a.get("explanation"))}</p>' if a.get("explanation") else ''}
-  {''.join(ev_html)}
-  {f'<h3>Findings</h3><ul>{findings_html}</ul>' if findings_html else ''}
+<article class="claim" data-verdict="{_esc(outcome)}">
+  <div class="claim-head">
+    <span class="verdict {cls}" data-verdict="{_esc(outcome)}">{_esc(display)}</span>
+    <span class="claim-meta">Line {_esc(loc.get('line'))} · {_esc(method)}</span>
+  </div>
+  <p class="claim-text"><strong>{_esc(claim.get('text'))}</strong></p>
+  <p class="explanation">{_esc(explanation)}</p>
+  {_render_evidence_refs(a.get('evidence') or [])}
+  {findings_html}
+  <details class="technical"><summary>How this was checked</summary>{technical}</details>
 </article>""")
     body = f"""
-<h1>Assessment result</h1>
-<p class="muted">Document: <code>{_esc(job.get('document_name'))}</code> ·
-job <code>{_esc(job.get('id'))}</code></p>
-<div class="summary">{summary}</div>
-<p class="muted">Claims: {_esc(cov.get('total_claims'))} ·
-supported {_esc(outcomes.get('supported', 0))} ·
-contradicted {_esc(outcomes.get('contradicted', 0))} ·
-conflicted {_esc(outcomes.get('ambiguous_conflicting_evidence', 0))} ·
-unresolved {_esc(outcomes.get('insufficient_evidence', 0))} ·
-findings: {_esc(counts)}</p>
-<form method="post" action="/delete/{_esc(job.get('id'))}">
-  <button type="submit">Delete this assessment</button>
-</form>
-{''.join(claims_html) or '<p>No checkable claims were found.</p>'}
-<p class="muted">This assessment checks the uploaded document against the
-uploaded evidence only. It is not a truth oracle. Adopted prose verdicts are
-evidence-grounded deterministic lexical judgements, not a model's factual
-certainty. Stored results expire after {RETAIN_SECONDS // 60} minutes or when
-deleted.</p>
+<section class="result-head"><div class="wrap">
+  <h1>Assessment result</h1>
+  <p class="result-meta">Document: <code>{_esc(job.get('document_name'))}</code>
+  · Checked against the uploaded evidence only · Result ID <code>{_esc(job.get('id'))}</code></p>
+</div></section>
+<section class="section"><div class="wrap">
+  {summary}
+  <p class="muted">Supported means a matching figure, date, quotation, table
+  value or directly checkable statement was found in the evidence. Needs
+  attention means the evidence disagrees. Unresolved means the evidence did
+  not contain enough to check the claim.</p>
+  {''.join(claims_html) or '<p>No checkable claims were found in this document.</p>'}
+  <div class="result-actions">
+    <a class="button button-secondary" href="/">Check another document</a>
+    <form method="post" action="/delete/{_esc(job.get('id'))}">
+      <button class="button button-danger" type="submit">Delete this assessment</button>
+    </form>
+  </div>
+  <p class="fine-print">This assessment checks the uploaded document against the
+  uploaded evidence only. It is not a truth oracle. Where the engine matched
+  wording through the local deterministic evidence check, the “How this was
+  checked” detail identifies it; those verdicts are evidence-grounded rules,
+  not a model's factual certainty. Stored results expire after
+  {RETAIN_SECONDS // 60} minutes or when deleted.</p>
+</div></section>
 """
-    return _page("Assessment result", body)
+    return _page("Assessment result — Bundlebound", body)
 
 
 def render_error(message: str, status: int = 400) -> bytes:
-    return _page(f"Error {status}",
-                 f'<h1>Could not process the request</h1>'
-                 f'<p class="error">{_esc(message)}</p>')
+    return _page(
+        f"Could not process the request — Bundlebound",
+        f'<section class="section"><div class="wrap">'
+        f'<h1>Could not process that document</h1>'
+        f'<div class="error-panel" role="alert">{_esc(message)}</div>'
+        f'<p class="error-actions"><a class="button button-secondary" href="/">'
+        f'Back to Bundlebound</a></p></div></section>')
 
 
 def _run_example() -> str:

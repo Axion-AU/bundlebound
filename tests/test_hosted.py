@@ -85,9 +85,16 @@ class FreeHostedTests(HostedTestCase):
     def test_home_health_example_and_delete(self):
         status, body = _request("GET", self.base + "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Bundlebound free assessment", body)
-        self.assertIn(b"no paid hosted", body)
-        self.assertIn(b"option is on sale", body)
+        self.assertIn(b"Check every number, date and quote", body)
+        self.assertIn(b"What Bundlebound catches", body)
+        self.assertIn(b"Needs attention", body)
+        self.assertIn(b"Supported", body)
+        # Public copy must not expose internal governance jargon or the
+        # monitoring health endpoint in navigation.
+        for forbidden in (b"value-gate", b"value gate", b"SciFact",
+                           b"paid hosted", b"on sale"):
+            self.assertNotIn(forbidden, body)
+        self.assertNotIn(b'href="/health"', body)
         status, body = _request("GET", self.base + "/health")
         self.assertEqual(status, 200)
         self.assertEqual(body, {"ok": True, "service": "bundlebound-hosted",
@@ -110,8 +117,11 @@ class FreeHostedTests(HostedTestCase):
             headers={"Content-Type": ctype})
         self.assertEqual(status, 200)
         self.assertIn(b"Assessment result", page)
-        self.assertIn(b"semantic:lexical-local", page)
+        self.assertIn(b"Local evidence wording match", page)
         self.assertIn(b"minutes.md", page)
+        self.assertIn(b"Supported", page)
+        for forbidden in (b"value-gate", b"SciFact", b"no paid hosted"):
+            self.assertNotIn(forbidden, page)
 
     def test_validation_and_deletion(self):
         body, ctype = _multipart(
