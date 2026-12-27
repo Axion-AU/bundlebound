@@ -13,12 +13,15 @@ class LiveDogfoodParserTests(unittest.TestCase):
 
     def test_parses_article_verdict_claim_and_error_codes(self):
         page = (
-            '<article class="claim"><p><span class="verdict v-contradicted">'
-            'contradicted</span></p><p><strong>Revenue was US$4,200.</strong></p>'
-            '<h3>Findings</h3><ul><li><strong>error</strong> '
-            '<code>value_type_mismatch</code>: currency differs</li>'
-            '<li><strong>warning</strong> <code>citation_missing</code>: x</li>'
-            "</ul></article>"
+            '<article class="claim" data-verdict="contradicted">'
+            '<span class="verdict v-contradicted" data-verdict="contradicted">'
+            'Needs attention</span>'
+            '<p class="claim-text"><strong>Revenue was US$4,200.</strong></p>'
+            '<ul class="findings">'
+            '<li class="finding" data-severity="error" '
+            'data-code="value_type_mismatch">currency differs</li>'
+            '<li class="finding" data-severity="warning" '
+            'data-code="citation_missing">x</li></ul></article>'
         )
         rows = parse_result_html(page)
         self.assertEqual(len(rows), 1)

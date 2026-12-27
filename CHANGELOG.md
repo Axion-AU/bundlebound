@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Rebuilt the hosted assessment UI to public-product standard: removed
+  `/health` from navigation (endpoint kept for monitoring), removed internal
+  governance jargon and the amber disclaimer banner, led above the fold with a
+  concrete before/after example, and restyled the upload form and result page
+  with Axion/Bundlebound visual tokens and responsive layouts. Added
+  `PRODUCT.md`, `DESIGN.md` and `docs/DESIGN_ACCEPTANCE.md`. SlopCheck
+  design-scan and Impeccable detect both report zero findings; rendered desktop
+  (1440x1000) and mobile (390x844) pages have no horizontal overflow.
 - Documented the live free hosted assessment at
   https://bundlebound.axionventures.com.au (v0.2.1), linked from README,
   API docs, evaluation docs and the hosted service module.

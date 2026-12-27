@@ -71,16 +71,25 @@ def parse_result_html(page: str) -> list[dict[str, Any]]:
     """Extract claim verdicts and error findings from the hosted result page."""
     out = []
     for match in re.finditer(
-            r'<article class="claim">(.*?)</article>', page, re.S):
+            r'<article class="claim"(.*?)</article>', page, re.S):
         article = match.group(1)
+        data_verdict = re.search(r'data-verdict="([^"]+)"', article)
         verdict_m = re.search(
             r'<span class="verdict [^"]+">([^<]+)</span>', article)
-        claim_m = re.search(r"<p><strong>(.*?)</strong></p>", article, re.S)
+        claim_m = re.search(r"<p[^>]*class=\"claim-text\"[^>]*>\s*<strong>(.*?)</strong>",
+                            article, re.S)
+        if claim_m is None:
+            claim_m = re.search(r"<p><strong>(.*?)</strong></p>", article, re.S)
         errors = re.findall(
-            r"<strong>error</strong>\s*<code>([^<]+)</code>", article)
+            r'data-severity="error"[^>]*data-code="([^"]+)"', article)
+        if not errors:
+            errors = re.findall(
+                r"<strong>error</strong>\s*<code>([^<]+)</code>", article)
         out.append({
-            "verdict": html.unescape(verdict_m.group(1))
-            if verdict_m else "unknown",
+            "verdict": (html.unescape(data_verdict.group(1))
+                         if data_verdict else
+                         (html.unescape(verdict_m.group(1))
+                          if verdict_m else "unknown")),
             "claim": html.unescape(claim_m.group(1)) if claim_m else "",
             "error_codes": [html.unescape(x) for x in errors],
         })
