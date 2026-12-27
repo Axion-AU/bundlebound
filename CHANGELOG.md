@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Corrected the hosted result-page caption for quote mismatches (`Closest source
+  passage` instead of `Supports this claim`) and removed the `--derive` CLI
+  flag from the browser-facing unsupported-number suggested fix.
 - Rebuilt the hosted assessment UI to public-product standard: removed
   `/health` from navigation (endpoint kept for monitoring), removed internal
   governance jargon and the amber disclaimer banner, led above the fold with a
