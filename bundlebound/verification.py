@@ -43,6 +43,16 @@ _DATE_WORDS = {"january", "february", "march", "april", "may", "june", "july",
                "sunday", "source"}
 
 
+_ATTRIBUTION_SKIP = {
+    "the", "a", "an", "this", "that", "these", "those", "it", "its", "we",
+    "our", "they", "their", "in", "on", "at", "for", "of", "and", "or",
+    "but", "if", "when", "where", "which", "who", "what", "how", "as", "by",
+    "from", "to", "with", "is", "are", "was", "were", "be", "been", "being",
+    "has", "have", "had", "do", "does", "did", "will", "would", "could",
+    "should", "may", "might", "must", "not", "no", "never", "all", "any",
+    "each", "every", "some", "many", "most", "several", "however", "although",
+    "though", "while", "yet", "except", "unless", "only",
+}
 _SUBJECT_ENTITY_WORDS = {
     "revenue", "expenses", "expense", "cost", "costs", "profit", "income",
     "expenditure", "budget", "funding", "sales", "margin", "earnings",
@@ -77,7 +87,8 @@ def attribution_tokens(text: str) -> set[str]:
             if lower in _ROLE_WORDS:
                 out.add(lower)
                 continue
-            if _looks_like_code(w) or lower in _DATE_WORDS:
+            if (_looks_like_code(w) or lower in _DATE_WORDS
+                    or lower in _ATTRIBUTION_SKIP):
                 continue
             if i == 0:
                 if lower in _SUBJECT_ENTITY_WORDS:
@@ -276,7 +287,7 @@ class Verifier:
         contradictions: list[EvidenceRef] = []
         conflicted = False
         for q in claim.quantities:
-            hits = self.store.find_quantity(q, limit=8)
+            hits = self.store.find_quantity(q, limit=10000)
             exact_all = [(p, f, c) for p, f, c in hits if c == "exact"]
             exact = exact_all
             near = [(p, f, c) for p, f, c in hits if c == "near"]
@@ -284,6 +295,13 @@ class Verifier:
             if exact_all:
                 all_exact_refs = self._refs(exact_all)
                 cited_all_refs = self._restrict_to_cited(all_exact_refs, cited)
+                contextual_exact = [
+                    h for h in exact_all
+                    if self._context_coverage(claim.text, h[0].text) >= 0.5]
+                attribution_refs = (
+                    self._restrict_to_cited(
+                        self._refs(contextual_exact), cited)
+                    if contextual_exact else None) or cited_all_refs or all_exact_refs
                 if cited and not cited_all_refs:
                     findings.append(Finding(
                         code="citation_does_not_support", severity=Severity.ERROR,
@@ -299,8 +317,10 @@ class Verifier:
                 ctokens = attribution_tokens(claim.text) if claim.kind != ClaimKind.TABLE_CELL else set()
                 if ctokens:
                     evidence_tokens: set[str] = set()
-                    for r in (cited_all_refs or all_exact_refs):
-                        evidence_tokens |= attribution_tokens(r.quote)
+                    for r in attribution_refs:
+                        passage = self.store.passages.get(r.passage_id)
+                        evidence_tokens |= attribution_tokens(
+                            passage.text if passage is not None else r.quote)
                     missing = ctokens - evidence_tokens
                     different = evidence_tokens - ctokens
                     if missing and different:
@@ -311,7 +331,7 @@ class Verifier:
                             message=f"{q.describe()!r} appears in a source, but with different "
                                     f"attribution ({', '.join(sorted(different))} instead of "
                                     f"{', '.join(sorted(missing))}).",
-                            evidence=(cited_all_refs or all_exact_refs)[:3],
+                            evidence=attribution_refs[:3],
                             remediation="Correct the entity/role attributed to this value."))
                         problems.append("attribution mismatch: value attributed to a different entity")
                         continue

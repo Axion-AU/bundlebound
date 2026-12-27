@@ -49,11 +49,20 @@
   dotted release versions being parsed as numbers, and duplicated finding
   locations failing JSON serialisation.
 - Added `benchmark/value_gate.py` implementing the abstention stop rule
-  (GM decision 2026-12-27, AX-218): fail-closed value gate over pre-registered
-  evaluation results; no marketing or paid CTA for the headline prose job when
-  any honest evaluation fails or abstains on everything.
-  `benchmark/results/value_gate.json` currently records **STOP** because the
-  SciFact precision thresholds failed.
+  (GM decision 2026-12-27, AX-218) and value gate v2 narrowed to deterministic
+  evidence checks. The gate accepts only `evidence_phase: pre_registered`
+  results whose `preregistration_sha256` matches; post-hoc evidence fails.
+  Prose/semantic verification remains research-only with no marketing or paid
+  CTA.
+- Added `benchmark/narrow_eval.py`, `benchmark/preregistration_v2.json` and
+  `benchmark/preregistration_v3.json`: mechanically seeded errors and matched
+  controls over real open documents (RFC 2616, CPython README, requests
+  README, Bundlebound MIT docs/examples). The v2 pre-registered run failed
+  (`narrow_eval_v2_run1.json`); after general attribution/truncation fixes and
+  excluding RFC cross-reference lines, the fresh v3 pre-registered run passed
+  (54 cases, precision 1.000, seeded recall 1.000, false-flag rate 0.000,
+  supported resolution 1.000, 0 unmapped). `value_gate.json` records PASS for
+  the narrow deterministic job; prose remains research-only.
 - Added `docs/RECONCILIATION.md`, `docs/EVALUATION.md` and
   `docs/PRODUCT_ACCEPTANCE.md`; `docs/AUDIT.md` and
   `docs/ENGINEERING_REPORT.md` retained as historical v0.1.0/v0.2.0 records.

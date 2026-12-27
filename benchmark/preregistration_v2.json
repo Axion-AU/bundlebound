@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "registered_at": "2026-12-27",
+  "registered_by": "Builder (AX-218) under GM decision of 2026-12-27 (value gate v2)",
+  "authority": "GM decision 2026-12-27 (AX-218), following Strategist challenge 01a2b4d5-3ba6-7bd8-a82b-4bb205c5211b",
+  "decision": "Value gate v2 is narrowed to deterministic evidence checks only. Prose/semantic verification, omissions beyond explicit clauses and science claims are explicit non-goals and research-only, with no marketing or paid CTA. SciFact is not used to tune this gate and its thresholds/labels are unchanged.",
+  "headline_job": "Check deterministic factual claims in a supplied document against supplied evidence: numbers, currency/units, dates, verbatim quotations, attribution, table arithmetic, links/JSON.",
+  "non_goals": [
+    "general prose or semantic entailment",
+    "omissions beyond explicit evidence clauses",
+    "scientific/biomedical claim verification (SciFact remains a research-only failure record)",
+    "source credibility scoring"
+  ],
+  "evidence_phase_policy": "This gate accepts only results marked evidence_phase=pre_registered whose preregistration_sha256 matches this file. Results marked post_hoc or missing the phase fail the gate.",
+  "evaluation": {
+    "script": "python3 -m benchmark.narrow_eval --prereg benchmark/preregistration_v2.json --out benchmark/results/narrow_eval.json",
+    "design": "Mechanically seeded errors and correct controls generated from real open documents plus real Bundlebound example documents. Labels are produced by the deterministic mutation program, not by a model or by the provider author reading expected verdicts.",
+    "real_open_documents": [
+      {"id": "rfc2616.txt", "url": "https://www.rfc-editor.org/rfc/rfc2616.txt", "sha256": "10211d2885196b97b1c78e1672f3f68ae97c294596ef2b7fd890cbd30a3427bf", "licence": "IETF public standard document"},
+      {"id": "cpython-README.rst", "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/README.rst", "sha256": "e3f3e53c7690325f86128cdaefca540d1991db6eb77266e05063ac1688fc92a7", "licence": "PSF licence"},
+      {"id": "requests-README.md", "url": "https://raw.githubusercontent.com/psf/requests/v2.32.3/README.md", "sha256": "4f7bfa1b3f7c87268767235307d0bcae78997a96ca00a3b31062e5b9a295ed7c", "licence": "Apache-2.0"},
+      {"id": "bundlebound-repo-docs", "url": "https://github.com/Axion-AU/bundlebound (this checkout)", "licence": "MIT"}
+    ],
+    "checks": ["number_currency", "date", "quote", "attribution", "table", "link"],
+    "sampling": "Deterministic sorted order: real documents in the order above, then repo files in sorted path order; first eligible matching sentences per check; fixed maximum per check (10 number/currency, 5 date, 6 quote, 2 attribution, 2 table, 4 link), each with an exact control and one seeded error (mutated value/date/word/entity/cell/target).",
+    "label_policy": "No label is dropped. A control is a false flag only when predicted contradicted or conflicted. A seeded error is detected when predicted contradicted/conflicted, or when predicted insufficient with a non-citation ERROR finding. Unresolved correct controls are reported separately as lower supported resolution, not as false flags.",
+    "runs": "First run with this file committed is the pre-registered result. Any later change to provider or fixtures is reported as post-hoc and cannot unblock this gate."
+  },
+  "thresholds": {
+    "narrow_eval": {
+      "candidate": {
+        "min": {
+          "precision": 0.9,
+          "seeded_detection_recall": 0.9,
+          "supported_resolution_rate": 0.85
+        },
+        "max": {
+          "false_flag_rate": 0.05,
+          "unmapped": 0
+        }
+      }
+    }
+  },
+  "release_rule": "Release/tag only after this narrow pre-registered gate passes on an installable tag, and pin the public page to that tag. Prose verification stays research-only with no marketing or paid CTA."
+}

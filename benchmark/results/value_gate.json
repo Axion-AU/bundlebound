@@ -1,15 +1,26 @@
 {
-  "rule": "abstention_stop_rule_v1",
-  "authority": "GM decision 2026-12-27 (AX-218), pre-mortem recommendation 3",
-  "headline_job": "Verify ordinary prose claims in a document against supplied evidence",
-  "gate_passed": false,
-  "abstention_stop_triggered": true,
-  "marketing_allowed_for_headline_job": false,
-  "paid_cta_allowed_for_headline_job": false,
-  "public_position": "narrow_deterministic_evidence_check_only",
+  "rule": "narrow_deterministic_value_gate_v2",
+  "authority": "GM decision 2026-12-27 (AX-218): value gate v2 narrowed to deterministic evidence checks only, following the Strategist challenge 01a2b4d5-3ba6-7bd8-a82b-4bb205c5211b",
+  "headline_job": "Check deterministic factual claims in a supplied document against supplied evidence: numbers, currency/units, dates, verbatim quotations, attribution, table arithmetic, links/JSON",
+  "non_goals": [
+    "general prose or semantic verification (research-only, no marketing or paid CTA)",
+    "omissions beyond explicit evidence clauses",
+    "science/biomedical claim verification (SciFact stays a failed research record)",
+    "source credibility scoring"
+  ],
+  "prose_research_only": true,
+  "prose_marketing_or_paid_cta_allowed": false,
+  "evidence_phase_policy": "pre_registered only; post-hoc or missing phase fails the gate",
+  "expected_preregistration_sha256": "66c73a4ba3e46ac9419524d2cd752b8b669dc80e3d3f927cc2c3cb515e62f938",
+  "gate_passed": true,
+  "abstention_stop_triggered": false,
+  "marketing_allowed_for_headline_job": true,
+  "paid_cta_allowed_for_headline_job": true,
+  "public_position": "deterministic_evidence_checks",
   "permitted_outcomes": [
-    "research_note",
-    "narrower_product_page_for_demonstrated_job"
+    "narrower_product_page_for_demonstrated_deterministic_job",
+    "research_note_for_prose",
+    "paid_offer_for_deterministic_job"
   ],
   "demonstrated_narrow_job": [
     "numeric, currency, unit, sign and magnitude claims against supplied evidence",
@@ -19,68 +30,49 @@
     "table totals and reproducible derived calculations",
     "relative links and JSON structure"
   ],
-  "blocking_reasons": [
-    "SciFact dev (official SciFact release): pre-registered thresholds failed: contradicted_precision, supported_precision, supported_recall"
-  ],
+  "blocking_reasons": [],
   "evaluations": [
     {
-      "evaluation": "benchmark/fixtures/realistic_heldout.json",
+      "evaluation": "benchmark/narrow_eval",
+      "evidence_phase": "pre_registered",
+      "preregistration_sha256": "66c73a4ba3e46ac9419524d2cd752b8b669dc80e3d3f927cc2c3cb515e62f938",
       "threshold_check_evaluated": true,
       "threshold_check_passed": true,
       "failed_checks": [],
       "abstain_all": false,
       "candidate_metrics": {
-        "supported_precision": 1.0,
-        "supported_recall": 1.0,
-        "contradicted_precision": 1.0,
-        "contradicted_recall": 1.0,
-        "conflicted_precision": 1.0,
-        "conflicted_recall": 1.0,
-        "insufficient_recall": 1.0,
-        "false_acceptance_rate": 0.0,
-        "false_acceptance_count": 0,
-        "false_acceptance_denominator": 35,
-        "useful_resolution_rate": 0.8594,
-        "decisive_resolution_rate": 0.9219,
-        "macro_f1": 1.0,
-        "accuracy": 1.0
+        "precision": 1.0,
+        "seeded_detection_recall": 1.0,
+        "supported_resolution_rate": 1.0,
+        "false_flag_rate": 0.0,
+        "unmapped": 0,
+        "controls": 27,
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "supported_precision": null,
+        "supported_recall": null,
+        "contradicted_precision": null,
+        "contradicted_recall": null,
+        "conflicted_precision": null,
+        "conflicted_recall": null,
+        "insufficient_recall": null,
+        "false_acceptance_rate": null,
+        "false_acceptance_count": null,
+        "false_acceptance_denominator": null,
+        "useful_resolution_rate": null,
+        "decisive_resolution_rate": null,
+        "macro_f1": null,
+        "accuracy": null
       },
       "blocking_reasons": []
-    },
-    {
-      "evaluation": "SciFact dev (official SciFact release)",
-      "threshold_check_evaluated": true,
-      "threshold_check_passed": false,
-      "failed_checks": [
-        "contradicted_precision",
-        "supported_precision",
-        "supported_recall"
-      ],
-      "abstain_all": false,
-      "candidate_metrics": {
-        "supported_precision": 0.48,
-        "supported_recall": 0.0968,
-        "contradicted_precision": 0.2727,
-        "contradicted_recall": 0.0938,
-        "conflicted_precision": 0.0,
-        "conflicted_recall": 0.0,
-        "insufficient_recall": 0.8571,
-        "false_acceptance_rate": 0.0739,
-        "false_acceptance_count": 13,
-        "false_acceptance_denominator": 176,
-        "useful_resolution_rate": 0.1567,
-        "decisive_resolution_rate": 0.1733,
-        "macro_f1": 0.21,
-        "accuracy": 0.38
-      },
-      "blocking_reasons": [
-        "pre-registered thresholds failed: contradicted_precision, supported_precision, supported_recall"
-      ]
     }
   ],
   "limitations": [
-    "Passing this gate does not prove general accuracy; it only means the pre-registered evaluations did not fail.",
-    "Any absent or untested evaluation is treated as unproven, not passed.",
-    "The gate governs marketing and paid offers, not the free MIT local tool."
+    "Passing this gate does not prove general accuracy; it only means the pre-registered narrow deterministic evaluation did not fail.",
+    "Any absent, untested or post-hoc evaluation is treated as unproven, not passed.",
+    "The free MIT local tool and local API remain available regardless; the gate governs public marketing and paid offers.",
+    "Prose/semantic verification remains research-only and requires a new independent pre-registered in-domain human-labelled evaluation."
   ]
 }

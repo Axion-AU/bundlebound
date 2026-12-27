@@ -11,13 +11,16 @@ with supplied evidence*, reports explicit outcomes and coverage, and labels
 everything it cannot resolve. A clean report means "these claims were checked
 against this evidence and no mismatch was found", nothing more.
 
-> **Current public position (27 December 2026): value gate STOP for the
-> headline prose-verification job.** The pre-registered SciFact precision
-> thresholds failed, so there is no marketing or paid CTA for prose
-> verification. The permitted surface is the narrower deterministic job
-> (numbers, currency, units, dates, quotations, attribution, tables, links)
-> with a worked before/after example, or a research note. See
-> [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md).
+> **Current public position (27 December 2026): value gate v2 narrowed to
+> deterministic evidence checks only.** Prose/semantic verification is
+> research-only with no marketing or paid CTA: the pre-registered SciFact
+> precision thresholds failed and remain an unchanged failed record. The
+> narrow deterministic job (numbers, currency/units, dates, quotations,
+> attribution, table arithmetic, links/JSON) passed its own pre-registered
+> evaluation (`benchmark/results/narrow_eval.json`: 54 cases from real open
+> documents, precision 1.000, seeded recall 1.000, false-flag rate 0.000). See
+> [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md). A public
+> release/tag and page pin remain required before this is a released product.
 
 ## Run the v0.2 development preview locally
 
@@ -172,11 +175,11 @@ patch a deliverable and rerun the gate.
 ## Accuracy and limitations
 
 **Read these together:**
-- [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md) states the
-  abstention stop rule (value gate): when an honest evaluation fails the
-  headline prose job, there is no marketing or paid CTA for it. Current gate
-  result: **STOP** (`benchmark/results/value_gate.json`) because the SciFact
-  precision thresholds failed.
+- [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md) states value gate
+  v2: deterministic evidence checks are the headline job; prose is
+  research-only. Post-hoc evidence fails the gate. The narrow pre-registered
+  evaluation passed (`benchmark/results/value_gate.json`); prose remains
+  stopped after the SciFact precision failure.
 - [docs/RECONCILIATION.md](docs/RECONCILIATION.md) distinguishes the published
   v0.1.0 checker, the public main v0.2.x development preview and the separate
   unreleased v0.3.0 research evaluation (which abstained on all 296 mapped

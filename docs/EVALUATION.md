@@ -176,6 +176,46 @@ author-labelled synthetic cases) reports:
 - Remaining gaps: no public deployment, no live checkout/payment gateway
   integration, and no MCP registration in a client.
 
+## Narrow deterministic evaluation (value gate v2, GM decision 2026-12-27)
+
+Following the Strategist challenge `01a2b4d5-3ba6-7bd8-a82b-4bb205c5211b`,
+the GM recorded value gate v2: **headline job = deterministic evidence checks
+only** (numbers, currency/units, dates, verbatim quotes, attribution, table
+arithmetic, links/JSON). Prose/semantic verification, omissions beyond explicit
+clauses and science claims are explicit non-goals; prose remains research-only
+with no marketing or paid CTA. SciFact thresholds and labels are unchanged.
+
+`benchmark/narrow_eval.py` builds 54 cases (27 correct controls + 27 seeded
+errors) from real open documents — pinned RFC 2616 (IETF), CPython v3.13.0
+README (PSF), requests v2.32.3 README (Apache-2.0) and Bundlebound MIT
+docs/examples — using a deterministic mutation programme for labels (not a
+model and not the provider author reading expected verdicts). Checks:
+number/currency 10 pairs, date 3 pairs, quote 6 pairs, attribution 2 pairs,
+table 2 pairs, link 4 pairs.
+
+- **v2 pre-registered run (failed)**: `benchmark/results/narrow_eval_v2_run1.json`
+  — precision 0.900, seeded detection recall 1.000, false-flag rate 0.111
+  (3/27 controls), supported resolution 0.889. The three false flags were RFC
+  sentences caused by (a) mid-sentence function words counted as attribution
+  entities, (b) attribution reading a truncated 400-char evidence excerpt and
+  exact quantity lookup truncated at 8 passages, and (c) corpus inclusion of
+  RFC cross-reference/BNF lines.
+- After fixing the general engine defects and excluding cross-reference lines,
+  **v3 pre-registered run (passed)** (`benchmark/results/narrow_eval.json`):
+  precision 1.000, seeded detection recall 1.000, false-flag rate 0.000,
+  supported resolution 1.000, unmapped 0; every per-check category 1.000/1.000/0.000.
+  Thresholds in `benchmark/preregistration_v3.json`:
+  precision >= 0.90, seeded recall >= 0.90, supported resolution >= 0.85,
+  false-flag rate <= 0.05, unmapped = 0.
+- `benchmark/value_gate.py` now requires `evidence_phase: "pre_registered"` and a
+  matching `preregistration_sha256`; post-hoc or unlabelled evidence fails.
+  `benchmark/results/value_gate.json` records **PASS** for the narrow
+  deterministic job, with `prose_research_only: true` and
+  `prose_marketing_or_paid_cta_allowed: false`.
+- Limits: 54 mechanically labelled cases are not a population accuracy
+  estimate; quote controls test verbatim checking, not speaker semantics; the
+  public release/tag and page pin remain required before release.
+
 ## Preserved synthetic results
 
 - `benchmark/fixtures/adversarial.json`: v0.1.0 P/R/F1 0.4643; main

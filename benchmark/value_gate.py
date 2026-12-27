@@ -1,30 +1,43 @@
-"""Abstention stop rule / value gate for Bundlebound public claims.
+"""Abstention stop rule / value gate v2 (narrow deterministic evidence checks).
 
-GM decision 2026-12-27 (AX-218, adopting the Bundlebound pre-mortem
-recommendation 3): if an honest evaluation shows the engine cannot perform the
-headline job, the product is not marketable for that job.  Permitted outcomes
-are a research note or a narrower product page that promises only the
-demonstrated job, with a worked before/after example.  A limitation that
-empties the value proposition blocks launch rather than qualifying it.
+GM decision 2026-12-27 (AX-218), following the Strategist challenge:
+value gate v2 is narrowed to deterministic evidence checks only — numbers,
+currency/units, dates, verbatim quotes, attribution, table arithmetic,
+links/JSON.  Prose/semantic verification, omissions beyond explicit clauses
+and science claims are explicit non-goals: prose is research-only with no
+marketing or paid CTA.
 
-The gate is fail-closed: every supplied evaluation must carry a passing
-pre-registered threshold check, and an abstain-all result always triggers the
-stop rule.  No evaluation supplied means the value is unproven.
+The gate is fail-closed:
+- every supplied evaluation must be marked ``evidence_phase ==
+  "pre_registered"`` (post-hoc evidence fails);
+- its ``preregistration_sha256`` must match the supplied pre-registration;
+- its pre-registered threshold check must have run and passed;
+- an abstain-all result (zero supported resolution) triggers the stop rule.
 
 Usage:
     python3 -m benchmark.value_gate \
-        --evaluation benchmark/results/realistic_heldout.json \
-        --evaluation benchmark/results/scifact_dev.json \
+        --prereg benchmark/preregistration_v3.json \
+        --evaluation benchmark/results/narrow_eval.json \
         --out benchmark/results/value_gate.json
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
-HEADLINE_JOB = "Verify ordinary prose claims in a document against supplied evidence"
+HEADLINE_JOB = (
+    "Check deterministic factual claims in a supplied document against "
+    "supplied evidence: numbers, currency/units, dates, verbatim quotations, "
+    "attribution, table arithmetic, links/JSON")
+NON_GOALS = [
+    "general prose or semantic verification (research-only, no marketing or paid CTA)",
+    "omissions beyond explicit evidence clauses",
+    "science/biomedical claim verification (SciFact stays a failed research record)",
+    "source credibility scoring",
+]
 DEMONSTRATED_NARROW_JOB = [
     "numeric, currency, unit, sign and magnitude claims against supplied evidence",
     "dates and reporting periods",
@@ -35,7 +48,8 @@ DEMONSTRATED_NARROW_JOB = [
 ]
 
 
-def _summary(evaluation: dict[str, Any]) -> dict[str, Any]:
+def _summary(evaluation: dict[str, Any],
+             expected_prereg_sha256: str | None) -> dict[str, Any]:
     fixture = (evaluation.get("fixture_set")
                or evaluation.get("dataset") or "unknown")
     engine = (evaluation.get("engines") or {}).get(
@@ -46,17 +60,35 @@ def _summary(evaluation: dict[str, Any]) -> dict[str, Any]:
     passed = check.get("passed") if evaluated else None
     failed = [c.get("metric") for c in (check.get("checks") or [])
               if not c.get("passed")]
-    abstain_all = (metrics.get("supported_recall") == 0
-                    and metrics.get("useful_resolution_rate") == 0)
+    phase = evaluation.get("evidence_phase")
+    prereg_sha = evaluation.get("preregistration_sha256")
+    if "supported_resolution_rate" in metrics:
+        abstain_all = metrics.get("supported_resolution_rate") == 0
+    else:
+        abstain_all = (metrics.get("supported_recall") == 0
+                        and metrics.get("useful_resolution_rate") == 0)
     reasons: list[str] = []
+    if phase != "pre_registered":
+        reasons.append(
+            f"evidence_phase is {phase!r}, not 'pre_registered': post-hoc or "
+            "unlabelled evidence fails this gate")
+    if expected_prereg_sha256 is not None:
+        if prereg_sha != expected_prereg_sha256:
+            reasons.append(
+                "preregistration_sha256 does not match the supplied "
+                "pre-registration file")
+    elif not prereg_sha:
+        reasons.append("no preregistration_sha256 recorded")
     if not evaluated:
         reasons.append("no pre-registered threshold check: value is unproven")
     elif passed is not True:
         reasons.append("pre-registered thresholds failed: "
                         + (", ".join(str(x) for x in failed) or "see result file"))
     if abstain_all:
-        reasons.append("abstain-all result: 0 supported recall and 0 useful resolution")
-    keys = ("supported_precision", "supported_recall",
+        reasons.append("abstain-all result: zero supported resolution")
+    keys = ("precision", "seeded_detection_recall", "supported_resolution_rate",
+            "false_flag_rate", "unmapped", "controls", "tp", "fp", "fn", "tn",
+            "supported_precision", "supported_recall",
             "contradicted_precision", "contradicted_recall",
             "conflicted_precision", "conflicted_recall",
             "insufficient_recall", "false_acceptance_rate",
@@ -65,6 +97,8 @@ def _summary(evaluation: dict[str, Any]) -> dict[str, Any]:
             "macro_f1", "accuracy")
     return {
         "evaluation": fixture,
+        "evidence_phase": phase,
+        "preregistration_sha256": prereg_sha,
         "threshold_check_evaluated": evaluated,
         "threshold_check_passed": passed,
         "failed_checks": failed,
@@ -74,8 +108,10 @@ def _summary(evaluation: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def evaluate_value_gate(evaluations: list[dict[str, Any]]) -> dict[str, Any]:
-    summaries = [_summary(e) for e in evaluations]
+def evaluate_value_gate(
+        evaluations: list[dict[str, Any]],
+        expected_prereg_sha256: str | None = None) -> dict[str, Any]:
+    summaries = [_summary(e, expected_prereg_sha256) for e in evaluations]
     blocking: list[str] = []
     for s in summaries:
         blocking.extend(f"{s['evaluation']}: {r}" for r in s["blocking_reasons"])
@@ -83,27 +119,43 @@ def evaluate_value_gate(evaluations: list[dict[str, Any]]) -> dict[str, Any]:
         blocking.append("no evaluation supplied: value is unproven")
     gate_passed = not blocking
     return {
-        "rule": "abstention_stop_rule_v1",
-        "authority": "GM decision 2026-12-27 (AX-218), pre-mortem recommendation 3",
+        "rule": "narrow_deterministic_value_gate_v2",
+        "authority": (
+            "GM decision 2026-12-27 (AX-218): value gate v2 narrowed to "
+            "deterministic evidence checks only, following the Strategist "
+            "challenge 01a2b4d5-3ba6-7bd8-a82b-4bb205c5211b"),
         "headline_job": HEADLINE_JOB,
+        "non_goals": NON_GOALS,
+        "prose_research_only": True,
+        "prose_marketing_or_paid_cta_allowed": False,
+        "evidence_phase_policy": (
+            "pre_registered only; post-hoc or missing phase fails the gate"),
+        "expected_preregistration_sha256": expected_prereg_sha256,
         "gate_passed": gate_passed,
         "abstention_stop_triggered": not gate_passed,
         "marketing_allowed_for_headline_job": gate_passed,
         "paid_cta_allowed_for_headline_job": gate_passed,
         "public_position": (
-            "evidence_assurance" if gate_passed
-            else "narrow_deterministic_evidence_check_only"),
+            "deterministic_evidence_checks" if gate_passed
+            else "research_note_or_narrow_page_only"),
         "permitted_outcomes": (
-            ["research_note", "narrower_product_page_for_demonstrated_job"]
-            if not gate_passed else ["full_product_page", "paid_offer"]),
+            ["narrower_product_page_for_demonstrated_deterministic_job",
+             "research_note_for_prose"]
+            if not gate_passed else
+            ["narrower_product_page_for_demonstrated_deterministic_job",
+             "research_note_for_prose", "paid_offer_for_deterministic_job"]),
         "demonstrated_narrow_job": DEMONSTRATED_NARROW_JOB,
         "blocking_reasons": blocking,
         "evaluations": summaries,
         "limitations": [
-            "Passing this gate does not prove general accuracy; it only means the "
-            "pre-registered evaluations did not fail.",
-            "Any absent or untested evaluation is treated as unproven, not passed.",
-            "The gate governs marketing and paid offers, not the free MIT local tool.",
+            "Passing this gate does not prove general accuracy; it only means "
+            "the pre-registered narrow deterministic evaluation did not fail.",
+            "Any absent, untested or post-hoc evaluation is treated as unproven, "
+            "not passed.",
+            "The free MIT local tool and local API remain available regardless; "
+            "the gate governs public marketing and paid offers.",
+            "Prose/semantic verification remains research-only and requires a "
+            "new independent pre-registered in-domain human-labelled evaluation.",
         ],
     }
 
@@ -112,12 +164,17 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--evaluation", action="append", type=Path, default=[],
                     help="evaluation result JSON (repeatable)")
+    ap.add_argument("--prereg", type=Path,
+                    help="pre-registration JSON; its SHA-256 must match each evaluation")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--fail-on-stop", action="store_true",
                     help="exit 2 when the abstention stop rule is triggered")
     args = ap.parse_args(argv)
     evaluations = [json.loads(p.read_text()) for p in args.evaluation]
-    result = evaluate_value_gate(evaluations)
+    expected_hash = None
+    if args.prereg is not None:
+        expected_hash = hashlib.sha256(args.prereg.read_bytes()).hexdigest()
+    result = evaluate_value_gate(evaluations, expected_hash)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=2) + "\n")

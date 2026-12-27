@@ -1,0 +1,1606 @@
+{
+  "protocol": "narrow_deterministic_eval_v1",
+  "fixture_set": "benchmark/narrow_eval",
+  "engine_version": "0.2.1",
+  "git_commit": "20af956fcead18845cbaaaef77d2a73b72004c84",
+  "evidence_phase": "pre_registered",
+  "preregistration_path": "benchmark/preregistration_v3.json",
+  "preregistration_sha256": "66c73a4ba3e46ac9419524d2cd752b8b669dc80e3d3f927cc2c3cb515e62f938",
+  "corpus": [
+    {
+      "id": "rfc2616.txt",
+      "url": "https://www.rfc-editor.org/rfc/rfc2616.txt",
+      "sha256": "10211d2885196b97b1c78e1672f3f68ae97c294596ef2b7fd890cbd30a3427bf"
+    },
+    {
+      "id": "cpython-README.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/README.rst",
+      "sha256": "e3f3e53c7690325f86128cdaefca540d1991db6eb77266e05063ac1688fc92a7"
+    },
+    {
+      "id": "requests-README.md",
+      "url": "https://raw.githubusercontent.com/psf/requests/v2.32.3/README.md",
+      "sha256": "4f7bfa1b3f7c87268767235307d0bcae78997a96ca00a3b31062e5b9a295ed7c"
+    },
+    {
+      "id": "README.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/README.md",
+      "sha256": "2eda055826ff965f6f264ac866bec275e7f2de9d28b5c58a63326ec7159cb4f4"
+    },
+    {
+      "id": "docs/API.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/docs/API.md",
+      "sha256": "ca20bdb44412d3634e8188bd8e4bb8b9935be5bce2ae4025be57880a06b9ab9d"
+    },
+    {
+      "id": "docs/RECONCILIATION.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/docs/RECONCILIATION.md",
+      "sha256": "3dd33bab120e975d97312ee95fb176b14a63f3f14da2cd43dd1a5b2775af138e"
+    },
+    {
+      "id": "docs/PRODUCT_ACCEPTANCE.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/docs/PRODUCT_ACCEPTANCE.md",
+      "sha256": "d9348eb78e0992d2184d781a17f0a8b60dffb89f6a3c1e76926b5e4e397f79e9"
+    },
+    {
+      "id": "examples/dogfood/sources/pilot-notes.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/examples/dogfood/sources/pilot-notes.md",
+      "sha256": "5e6ca924c08cc31055724e031c94c84f750a86507def02b8dd805f42543132ff"
+    },
+    {
+      "id": "examples/grant-budget/sources/award-letter.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/examples/grant-budget/sources/award-letter.md",
+      "sha256": "8383cb1c1df22848f1e131abc8781bb060cb3239d10f782ddc13997aaf6d38d4"
+    },
+    {
+      "id": "examples/incident-postmortem/sources/incident-timeline.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/examples/incident-postmortem/sources/incident-timeline.md",
+      "sha256": "7753076387a4fc9861fdb5e2c6e2e589234c11a40c8a5b4eec07c53065ec51dd"
+    },
+    {
+      "id": "tests/fixtures/source.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/tests/fixtures/source.md",
+      "sha256": "ba3476fae01f24da79fb18939d2d2870cbe688b7e4e6c88990cbc74e06ba09d9"
+    },
+    {
+      "id": "tests/fixtures/verifiable.md",
+      "path": "/mnt/disk3/ethan-home/relocations/multica_workspaces/axion-070c9fcf9d48/ax-218-5411917d9cd6/workdir/bundlebound/tests/fixtures/verifiable.md",
+      "sha256": "e2362e3b562332d13bb4db41a82a7d2c4db3245f835bd3fdfb8824d500f8e062"
+    }
+  ],
+  "cases": 54,
+  "controls": 27,
+  "seeded_errors": 27,
+  "per_check_cases": {
+    "quote": 12,
+    "number_currency": 20,
+    "date": 6,
+    "attribution": 4,
+    "table": 4,
+    "link": 8
+  },
+  "engines": {
+    "deterministic_only": {
+      "metrics": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "unmapped": 0,
+        "unresolved_controls": 0,
+        "controls": 27,
+        "precision": 1.0,
+        "seeded_detection_recall": 1.0,
+        "false_flag_rate": 0.0,
+        "supported_resolution_rate": 1.0
+      },
+      "per_check": {
+        "number_currency": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 10,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "date": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 3,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "quote": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 6,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "attribution": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 2,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "table": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 2,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "link": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 4,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        }
+      },
+      "predictions": {
+        "quote_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "number_currency_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'1991' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "quote_05_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_05_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_06_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_06_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "number_currency_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'256' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "number_currency_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_03_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '81'",
+          "error_codes": []
+        },
+        "number_currency_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_05_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_05_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_06_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_06_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '2047'",
+          "error_codes": []
+        },
+        "number_currency_07_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_07_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '205'",
+          "error_codes": []
+        },
+        "number_currency_08_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_08_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_09_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_09_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'432' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "number_currency_10_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_10_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '101'",
+          "error_codes": []
+        },
+        "date_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '2027-11-03'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "date_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '2027-11-03'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "date_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '3 November 2027'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "attribution_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "attribution_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "attribution_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "attribution_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "table_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Table cell value found in a source with its column value type.",
+          "error_codes": []
+        },
+        "table_01_seeded": {
+          "mapped": true,
+          "verdict": "insufficient",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Table cell not found in sources.",
+          "error_codes": [
+            "table_cell_unsupported"
+          ]
+        },
+        "table_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Table cell value found in a source with its column value type.",
+          "error_codes": []
+        },
+        "table_02_seeded": {
+          "mapped": true,
+          "verdict": "insufficient",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Table cell not found in sources.",
+          "error_codes": [
+            "table_cell_unsupported"
+          ]
+        },
+        "link_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        }
+      }
+    },
+    "candidate_lexical_adopted": {
+      "metrics": {
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "unmapped": 0,
+        "unresolved_controls": 0,
+        "controls": 27,
+        "precision": 1.0,
+        "seeded_detection_recall": 1.0,
+        "false_flag_rate": 0.0,
+        "supported_resolution_rate": 1.0
+      },
+      "per_check": {
+        "number_currency": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 10,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "date": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 3,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "quote": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 6,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "attribution": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 2,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "table": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 2,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        },
+        "link": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "unmapped": 0,
+          "unresolved_controls": 0,
+          "controls": 4,
+          "precision": 1.0,
+          "seeded_detection_recall": 1.0,
+          "false_flag_rate": 0.0,
+          "supported_resolution_rate": 1.0
+        }
+      },
+      "predictions": {
+        "quote_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "number_currency_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'1991' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "quote_05_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_05_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "quote_06_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Quote found verbatim in a source.",
+          "error_codes": []
+        },
+        "quote_06_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Quote text differs from the closest source passage.",
+          "error_codes": [
+            "quote_modified"
+          ]
+        },
+        "number_currency_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'256' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "number_currency_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_03_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '81'",
+          "error_codes": []
+        },
+        "number_currency_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_05_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_05_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_06_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_06_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '2047'",
+          "error_codes": []
+        },
+        "number_currency_07_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_07_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '205'",
+          "error_codes": []
+        },
+        "number_currency_08_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_08_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "number_currency_09_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_09_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "'432' conflicts with evidence",
+          "error_codes": [
+            "contradicted_by_evidence"
+          ]
+        },
+        "number_currency_10_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "number_currency_10_seeded": {
+          "mapped": true,
+          "verdict": "conflicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "ambiguous_conflicting_evidence",
+          "basis": "deterministic",
+          "explanation": "conflicting evidence for '101'",
+          "error_codes": []
+        },
+        "date_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '2027-11-03'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "date_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '2027-11-03'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "date_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. Dates matched evidence.",
+          "error_codes": []
+        },
+        "date_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved. date conflict for '3 November 2027'",
+          "error_codes": [
+            "date_conflict"
+          ]
+        },
+        "attribution_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "attribution_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "attribution_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "All quantities matched evidence with value type preserved.",
+          "error_codes": []
+        },
+        "attribution_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "attribution mismatch: value attributed to a different entity",
+          "error_codes": [
+            "entity_attribution_mismatch"
+          ]
+        },
+        "table_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Table cell value found in a source with its column value type.",
+          "error_codes": []
+        },
+        "table_01_seeded": {
+          "mapped": true,
+          "verdict": "insufficient",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Table cell not found in sources.",
+          "error_codes": [
+            "table_cell_unsupported"
+          ]
+        },
+        "table_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Table cell value found in a source with its column value type.",
+          "error_codes": []
+        },
+        "table_02_seeded": {
+          "mapped": true,
+          "verdict": "insufficient",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "insufficient_evidence",
+          "basis": "deterministic",
+          "explanation": "Table cell not found in sources.",
+          "error_codes": [
+            "table_cell_unsupported"
+          ]
+        },
+        "link_01_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_01_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_02_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_02_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_03_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_03_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        },
+        "link_04_control": {
+          "mapped": true,
+          "verdict": "supported",
+          "detected": false,
+          "false_flag": false,
+          "resolved": true,
+          "outcome": "supported",
+          "basis": "deterministic",
+          "explanation": "Relative link resolves to an existing file.",
+          "error_codes": []
+        },
+        "link_04_seeded": {
+          "mapped": true,
+          "verdict": "contradicted",
+          "detected": true,
+          "false_flag": false,
+          "resolved": false,
+          "outcome": "contradicted",
+          "basis": "deterministic",
+          "explanation": "Missing link target.",
+          "error_codes": [
+            "link_broken"
+          ]
+        }
+      }
+    }
+  },
+  "threshold_check": {
+    "evaluated": true,
+    "passed": true,
+    "checks": [
+      {
+        "metric": "precision",
+        "op": ">=",
+        "threshold": 0.9,
+        "value": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "seeded_detection_recall",
+        "op": ">=",
+        "threshold": 0.9,
+        "value": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "supported_resolution_rate",
+        "op": ">=",
+        "threshold": 0.85,
+        "value": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "false_flag_rate",
+        "op": "<=",
+        "threshold": 0.05,
+        "value": 0.0,
+        "passed": true
+      },
+      {
+        "metric": "unmapped",
+        "op": "<=",
+        "threshold": 0,
+        "value": 0,
+        "passed": true
+      }
+    ]
+  },
+  "runtime_seconds": 16.6744,
+  "external_inference_cost_aud": 0.0,
+  "limitations": [
+    "Seeded mutations are mechanically labelled and target explicit deterministic facts, so this measures the narrow deterministic job only, not general prose understanding.",
+    "Document corpus is small and sentence extraction is deterministic; results are not a population accuracy estimate.",
+    "Quote controls are sentences from the real documents used as quotations; this tests verbatim quote checking, not speaker-attribution semantics."
+  ]
+}
