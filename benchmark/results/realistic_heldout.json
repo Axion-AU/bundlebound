@@ -1,7 +1,7 @@
 {
   "protocol": "verdict_evaluation_v1",
   "engine_version": "0.2.1",
-  "git_commit": "d51260c32f93fdb28188e894fd8b29d9865d737f",
+  "git_commit": "f3de9f18d414ad260ca49045aa716ba99ba4af21",
   "engine_configurations": {
     "deterministic_only": {
       "semantic_provider": "none",
@@ -28,7 +28,7 @@
   "labelled_claims": 64,
   "engines": {
     "deterministic_only": {
-      "runtime_seconds": 0.0249,
+      "runtime_seconds": 0.0314,
       "inference_cost_aud": 0.0,
       "external_inference_calls": 0,
       "metrics": {
@@ -669,7 +669,7 @@
       }
     },
     "candidate_lexical_advisory": {
-      "runtime_seconds": 0.0316,
+      "runtime_seconds": 0.0382,
       "inference_cost_aud": 0.0,
       "external_inference_calls": 0,
       "metrics": {
@@ -1310,7 +1310,7 @@
       }
     },
     "candidate_lexical_adopted": {
-      "runtime_seconds": 0.032,
+      "runtime_seconds": 0.0386,
       "inference_cost_aud": 0.0,
       "external_inference_calls": 0,
       "metrics": {
@@ -1421,8 +1421,8 @@
             "accuracy": 1.0
           },
           "0.9": {
-            "selected": 39,
-            "coverage": 0.6094,
+            "selected": 41,
+            "coverage": 0.6406,
             "accuracy": 1.0
           }
         },
@@ -1434,13 +1434,13 @@
             "calibration_gap": -0.2338
           },
           "0.8-0.9": {
-            "n": 16,
-            "mean_confidence": 0.8317,
+            "n": 14,
+            "mean_confidence": 0.8291,
             "empirical_accuracy": 1.0,
-            "calibration_gap": -0.1683
+            "calibration_gap": -0.1709
           },
           "0.9-1.0": {
-            "n": 39,
+            "n": 41,
             "mean_confidence": 1.0,
             "empirical_accuracy": 1.0,
             "calibration_gap": 0.0
@@ -1706,19 +1706,19 @@
         },
         "held_06#0": {
           "verdict": "conflicted",
-          "confidence": 0.85,
+          "confidence": 1.0,
           "outcome": "ambiguous_conflicting_evidence",
-          "basis": "semantic:lexical-local",
+          "basis": "deterministic",
           "claim_id": "534b146f0520afbd",
-          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_e8258822f8ea8fe3 supports the claim (coverage 1.00) while passage ev_aec4749bd127bcc9 contradicts it via quantity (coverage 1.00)."
+          "explanation": "conflicting evidence for 'AUD 2.4 \u00d71000000'"
         },
         "held_06#1": {
           "verdict": "conflicted",
-          "confidence": 0.85,
+          "confidence": 1.0,
           "outcome": "ambiguous_conflicting_evidence",
-          "basis": "semantic:lexical-local",
+          "basis": "deterministic",
           "claim_id": "33fcc028bd5f92c5",
-          "explanation": "Evidence-grounded lexical-local judgement (confidence 0.85, derived from recorded signals, not factual certainty): Evidence conflicts: passage ev_aec4749bd127bcc9 supports the claim (coverage 1.00) while passage ev_e8258822f8ea8fe3 contradicts it via quantity (coverage 1.00)."
+          "explanation": "conflicting evidence for 'AUD 2.1 \u00d71000000'"
         },
         "held_06#2": {
           "verdict": "conflicted",

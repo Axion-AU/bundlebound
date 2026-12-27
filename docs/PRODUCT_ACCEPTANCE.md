@@ -46,8 +46,11 @@ python3 -m benchmark.value_gate \
 `benchmark/results/value_gate.json`:
 
 - **Gate: STOP** — `narrow_deterministic_evidence_check_only`
-- Blocking reason: SciFact dev pre-registered thresholds failed
-  (`contradicted_precision` 0.250 < 0.50; `supported_precision` 0.647 < 0.70).
+- Blocking reason: SciFact dev thresholds failed. The pre-registered run had
+  `supported_precision` 0.647 < 0.70 and `contradicted_precision` 0.250 <
+  0.50; the current engine's post-hoc SciFact run has `supported_precision`
+  0.480, `contradicted_precision` 0.273 and `supported_recall` 0.097 < 0.10.
+  See `docs/EVALUATION.md`.
 - `marketing_allowed_for_headline_job`: **false**
 - `paid_cta_allowed_for_headline_job`: **false**
 

@@ -80,6 +80,22 @@ Use a v0.1 bundle manifest. See the [released manifest example and action inputs
   outcome gates and finding-severity gates. Exit codes: `0` pass, `2` policy
   fail, `3` verification could not run (no sources when required), `1` config
   or execution error.
+- **Context findings** (`bundlebound/context.py`): omitted qualifications,
+  selective quotation, universal-vs-subset scope mismatch and
+  association-vs-causation overreach, reported as evidence-backed findings
+  independent of the factual verdict.
+- **Reviewable corrections** (`bundlebound/corrections.py`): unified-diff
+  proposals for unambiguous deterministic errors; explicit opt-in to apply,
+  document-hash and evidence-fingerprint guards, original preserved, and
+  re-verification after editing. Uncertain items stay manual review only.
+- **Free hosted assessment + hosted API/MCP** (`bundlebound/hosted.py`,
+  `bundlebound/entitlements.py`, `bundlebound/mcp.py`): stdlib HTTP service
+  accepting a document and evidence folder, with deletion, retention and no
+  content logging; versioned `/api/v1/assessments` API with server-side paid
+  entitlement checks (token, expiry, revocation, quota, rate limit, tenant
+  isolation, reverification); thin stdio MCP adapter. The service is locally
+  runnable (`python3 -m bundlebound.hosted`); no public deployment or billing
+  gateway is claimed yet.
 
 ## Bundles
 

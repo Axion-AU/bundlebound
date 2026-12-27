@@ -245,8 +245,8 @@ class LexicalEntailmentProvider(SemanticProvider):
     name = "lexical-local"
     requires_external = False
 
-    def __init__(self, min_overlap: float = 0.8,
-                 min_conflict_overlap: float = 0.6):
+    def __init__(self, min_overlap: float = 0.85,
+                 min_conflict_overlap: float = 0.75):
         self.min_overlap = min_overlap
         self.min_conflict_overlap = min_conflict_overlap
 
@@ -275,27 +275,30 @@ class LexicalEntailmentProvider(SemanticProvider):
         supports: list[dict[str, Any]] = []
         contradicts: list[dict[str, Any]] = []
         for p in passages:
-            pcontent = content_tokens(p.text)
-            shared = claim_content & pcontent
+            quote, span = _best_sentence(p, claim_content)
+            if not quote:
+                continue
+            sent_content = content_tokens(quote)
+            shared = claim_content & sent_content
             if not shared:
                 continue
             coverage = len(shared) / len(claim_content)
-            ptokens = {_stem(t) for t in _raw_tokens(p.text)}
+            sent_tokens = {_stem(t) for t in _raw_tokens(quote)}
             pq = _quantity_signatures(p.text)
             pd = _date_signatures(p.text)
             missing_q = [q for q in cq if q not in pq]
             q_ok = not missing_q
-            q_conflict = bool(missing_q and any(
-                _comparable(mq, found) for mq in missing_q for found in pq))
             missing_d = [d for d in cd if d not in pd]
             d_ok = not missing_d
-            d_conflict = bool(missing_d and pd)
-            antonym = _antonym_conflict(claim_tokens, ptokens)
-            negation_conflict = claim_neg != _has_negation(p.text)
+            antonym = _antonym_conflict(claim_tokens, sent_tokens)
+            negation_conflict = claim_neg != _has_negation(quote)
             polarity_conflict = antonym or negation_conflict
+            # An antonym replaces a claim token with its opposite, so count
+            # that opposite pair as matched for conflict-coverage purposes.
+            effective_coverage = min(
+                1.0, coverage + ((1 / len(claim_content)) if antonym else 0.0))
             if (coverage >= self.min_overlap and q_ok and d_ok
                     and not polarity_conflict):
-                quote, span = self._evidence(p, claim_content, "supports")
                 supports.append({
                     "passage": p, "quote": quote, "span": span,
                     "score": coverage,
@@ -310,18 +313,18 @@ class LexicalEntailmentProvider(SemanticProvider):
                         "negation_conflict": False,
                     },
                 })
-            if (coverage >= self.min_conflict_overlap
-                    and (polarity_conflict or q_conflict or d_conflict)):
-                quote, span = self._evidence(p, claim_content, "contradicts")
+            # Semantic contradiction is limited to explicit polarity reversal
+            # (antonym/negation) in the same sentence.  Typed value/date
+            # mismatches are owned by the deterministic checks, so a different
+            # number in a related abstract cannot silently become a
+            # contradiction of general prose.
+            if (effective_coverage >= self.min_conflict_overlap
+                    and polarity_conflict):
                 reasons = []
                 if antonym:
                     reasons.append("antonym")
                 if negation_conflict:
                     reasons.append("negation")
-                if q_conflict:
-                    reasons.append("quantity")
-                if d_conflict:
-                    reasons.append("date")
                 contradicts.append({
                     "passage": p, "quote": quote, "span": span,
                     "score": coverage,
@@ -330,10 +333,8 @@ class LexicalEntailmentProvider(SemanticProvider):
                         "coverage": round(coverage, 3),
                         "shared_tokens": sorted(shared),
                         "claim_tokens": sorted(claim_content),
-                        "quantity_agreement": "conflict" if q_conflict else (
-                            "matched" if cq else "none_in_claim"),
-                        "date_agreement": "conflict" if d_conflict else (
-                            "matched" if cd else "none_in_claim"),
+                        "quantity_agreement": "matched" if cq else "none_in_claim",
+                        "date_agreement": "matched" if cd else "none_in_claim",
                         "polarity_conflict": polarity_conflict,
                         "antonym_conflict": antonym,
                         "negation_conflict": negation_conflict,

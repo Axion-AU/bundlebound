@@ -20,7 +20,7 @@
     "relative links and JSON structure"
   ],
   "blocking_reasons": [
-    "SciFact dev (official SciFact release): pre-registered thresholds failed: contradicted_precision, supported_precision"
+    "SciFact dev (official SciFact release): pre-registered thresholds failed: contradicted_precision, supported_precision, supported_recall"
   ],
   "evaluations": [
     {
@@ -53,27 +53,28 @@
       "threshold_check_passed": false,
       "failed_checks": [
         "contradicted_precision",
-        "supported_precision"
+        "supported_precision",
+        "supported_recall"
       ],
       "abstain_all": false,
       "candidate_metrics": {
-        "supported_precision": 0.6471,
-        "supported_recall": 0.1774,
-        "contradicted_precision": 0.25,
-        "contradicted_recall": 0.625,
+        "supported_precision": 0.48,
+        "supported_recall": 0.0968,
+        "contradicted_precision": 0.2727,
+        "contradicted_recall": 0.0938,
         "conflicted_precision": 0.0,
         "conflicted_recall": 0.0,
-        "insufficient_recall": 0.3839,
-        "false_acceptance_rate": 0.0682,
-        "false_acceptance_count": 12,
+        "insufficient_recall": 0.8571,
+        "false_acceptance_rate": 0.0739,
+        "false_acceptance_count": 13,
         "false_acceptance_denominator": 176,
-        "useful_resolution_rate": 0.6467,
-        "decisive_resolution_rate": 0.69,
-        "macro_f1": 0.2659,
-        "accuracy": 0.35
+        "useful_resolution_rate": 0.1567,
+        "decisive_resolution_rate": 0.1733,
+        "macro_f1": 0.21,
+        "accuracy": 0.38
       },
       "blocking_reasons": [
-        "pre-registered thresholds failed: contradicted_precision, supported_precision"
+        "pre-registered thresholds failed: contradicted_precision, supported_precision, supported_recall"
       ]
     }
   ],

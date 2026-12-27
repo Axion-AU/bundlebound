@@ -130,6 +130,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--schema", help="legacy JSON-schema subset (single-document mode)")
     ap.add_argument("--allowlist", help="legacy allowance file (converted to explicit exemptions)")
     ap.add_argument("--json-file", help="legacy standalone JSON file to validate")
+    ap.add_argument("--propose-corrections", metavar="PATH",
+                    help="write reviewable correction proposals (diff + manual review) to PATH")
+    ap.add_argument("--apply-corrections", metavar="PATH",
+                    help="apply selected safe corrections from a proposal JSON after explicit opt-in; "
+                         "requires --doc and --corrected-out, re-verifies the corrected document")
+    ap.add_argument("--corrected-out", metavar="PATH",
+                    help="output path for the corrected document (original is never overwritten)")
+    ap.add_argument("--select-corrections",
+                    help="comma-separated correction ids to apply (default: all safe proposals)")
     ap.add_argument("--retrieve", action="append", default=[],
                     help="pre-generation: retrieve evidence passages for this query")
     ap.add_argument("--context-limit", type=int, default=6)
@@ -213,11 +222,46 @@ def main(argv: list[str] | None = None) -> int:
                     if not Path(args.doc).is_file():
                         raise BundleboundError(f"document not found: {args.doc}")
                     document = ingest_document(args.doc, fmt=args.fmt)
+                config = {"exemptions": exemptions,
+                          "semantic": {"adopt": bool(args.adopt_semantic)}}
                 report = verify_document(
                     document, sources,
-                    config={"exemptions": exemptions,
-                            "semantic": {"adopt": bool(args.adopt_semantic)}},
+                    config=config,
                     policy=policy, semantic=semantic, link_fixture=link_fixture)
+                if args.propose_corrections:
+                    from .corrections import propose_corrections
+                    proposal = propose_corrections(report, document)
+                    pp = Path(args.propose_corrections)
+                    pp.parent.mkdir(parents=True, exist_ok=True)
+                    pp.write_text(json.dumps(proposal, indent=2) + "\n")
+                    print(f"wrote correction proposals to {pp} "
+                          f"(auto-correctable {proposal['summary']['auto_correctable']}, "
+                          f"manual review {proposal['summary']['manual_review']})",
+                          file=sys.stderr)
+                if args.apply_corrections:
+                    if args.text is not None or not args.doc:
+                        raise BundleboundError(
+                            "--apply-corrections requires --doc (not --text)")
+                    if not args.corrected_out:
+                        raise BundleboundError(
+                            "--apply-corrections requires --corrected-out")
+                    from .corrections import apply_corrections
+                    proposal = load_json_file(args.apply_corrections)
+                    selected = None
+                    if args.select_corrections:
+                        selected = [x.strip() for x in
+                                    args.select_corrections.split(",") if x.strip()]
+                    applied = apply_corrections(
+                        args.doc, report, proposal, selected_ids=selected,
+                        out_path=args.corrected_out, allow_apply=True)
+                    print(f"applied {len(applied['applied'])} correction(s) to "
+                          f"{applied['out_path']} (original preserved: "
+                          f"{applied['original_preserved']})", file=sys.stderr)
+                    document = ingest_document(applied["out_path"])
+                    report = verify_document(
+                        document, sources, config=config,
+                        policy=policy, semantic=semantic,
+                        link_fixture=link_fixture)
                 if args.json_file:
                     if not schema:
                         raise BundleboundError("--json-file needs --schema")

@@ -25,6 +25,8 @@ all = ["pypdf>=4,<7", "python-docx>=1,<2"]
 
 [project.scripts]
 bundlebound = "bundlebound.cli:main"
+bundlebound-hosted = "bundlebound.hosted:main"
+bundlebound-mcp = "bundlebound.mcp:main"
 
 [project.urls]
 Homepage = "https://github.com/Axion-AU/bundlebound"

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "description": "Author-labelled contextual-finding evaluation set for #21: omissions, selective quotation, scope mismatch, unsupported causal inference, plus counterexamples where context is included or immaterial. Each expected_codes list is the expected set of contextual finding codes for the matched claim.",
+  "provenance": "Authored by Builder (AX-218) on 2026-12-27. Synthetic examples; not independent human annotation.",
+  "cases": [
+    {
+      "id": "ctx_01",
+      "category": "omitted_qualification",
+      "document": "# Summary\n\nThe trial reduced processing time by 18%.\n",
+      "sources": [{"id": "report.md", "text": "The trial reduced processing time by 18%, but error rates rose from 2% to 5%."}],
+      "labels": [{"match": "reduced processing time by 18%", "expected_codes": ["qualification_omitted"]}]
+    },
+    {
+      "id": "ctx_02",
+      "category": "qualification_included",
+      "document": "# Summary\n\nThe trial reduced processing time by 18%, but error rates rose from 2% to 5%.\n",
+      "sources": [{"id": "report.md", "text": "The trial reduced processing time by 18%, but error rates rose from 2% to 5%."}],
+      "labels": [{"match": "reduced processing time by 18%", "expected_codes": []}]
+    },
+    {
+      "id": "ctx_03",
+      "category": "selective_quote",
+      "document": "# Summary\n\n> manual review caught every exception before export\n",
+      "sources": [{"id": "notes.md", "text": "The team said \"manual review caught every exception before export, but only for small exports\"."}],
+      "labels": [{"match": "manual review caught every exception", "expected_codes": ["selective_quotation"]}]
+    },
+    {
+      "id": "ctx_04",
+      "category": "full_quote",
+      "document": "# Summary\n\n> manual review caught every exception before export, but only for small exports\n",
+      "sources": [{"id": "notes.md", "text": "The team said \"manual review caught every exception before export, but only for small exports\"."}],
+      "labels": [{"match": "manual review caught every exception", "expected_codes": []}]
+    },
+    {
+      "id": "ctx_05",
+      "category": "scope_mismatch",
+      "document": "# Summary\n\nAll teams reduced handling time.\n",
+      "sources": [{"id": "report.md", "text": "Two of the five teams reduced handling time."}],
+      "labels": [{"match": "All teams reduced handling time", "expected_codes": ["scope_mismatch"]}]
+    },
+    {
+      "id": "ctx_06",
+      "category": "scope_preserved",
+      "document": "# Summary\n\nTwo of the five teams reduced handling time.\n",
+      "sources": [{"id": "report.md", "text": "Two of the five teams reduced handling time."}],
+      "labels": [{"match": "Two of the five teams reduced handling time", "expected_codes": []}]
+    },
+    {
+      "id": "ctx_07",
+      "category": "causal_overreach",
+      "document": "# Summary\n\nThe treatment causes lower costs.\n",
+      "sources": [{"id": "study.md", "text": "The treatment was associated with lower costs."}],
+      "labels": [{"match": "treatment causes lower costs", "expected_codes": ["unsupported_causal_inference"]}]
+    },
+    {
+      "id": "ctx_08",
+      "category": "causal_evidence",
+      "document": "# Summary\n\nThe treatment causes lower costs.\n",
+      "sources": [{"id": "study.md", "text": "The treatment causes lower costs."}],
+      "labels": [{"match": "treatment causes lower costs", "expected_codes": []}]
+    },
+    {
+      "id": "ctx_09",
+      "category": "immaterial_qualifier_counterexample",
+      "document": "# Summary\n\nThe workshop ran on Tuesday.\n",
+      "sources": [{"id": "notice.md", "text": "The workshop ran on Tuesday, but lunch was provided."}],
+      "labels": [{"match": "workshop ran on Tuesday", "expected_codes": []}]
+    },
+    {
+      "id": "ctx_10",
+      "category": "omitted_exception",
+      "document": "# Summary\n\nThe policy applies to residential customers.\n",
+      "sources": [{"id": "policy.md", "text": "The policy applies to residential customers, although it excludes new builds."}],
+      "labels": [{"match": "policy applies to residential customers", "expected_codes": ["qualification_omitted"]}]
+    },
+    {
+      "id": "ctx_11",
+      "category": "universal_matches_source",
+      "document": "# Summary\n\nAll teams reduced handling time.\n",
+      "sources": [{"id": "report.md", "text": "All teams reduced handling time."}],
+      "labels": [{"match": "All teams reduced handling time", "expected_codes": []}]
+    }
+  ]
+}

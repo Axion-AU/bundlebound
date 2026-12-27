@@ -145,9 +145,17 @@ def parse_quantity_text(text: str, start: int = 0) -> list[Quantity]:
             continue
         # Avoid matching a digit that is part of a date/identifier/word,
         # a clock time (09:12) or a dotted release/version number (2026.10.3).
-        before = text[m.start() - 1] if m.start() > 0 else ""
+        # Lead whitespace is part of the regex match, so check against the
+        # first non-space character (the prefix/sign/number).
+        raw_match = m.group(0)
+        core_offset = len(raw_match) - len(raw_match.lstrip())
+        core_start = m.start() + core_offset
+        before = text[core_start - 1] if core_start > 0 else ""
         after = text[m.end()] if m.end() < len(text) else ""
         if (before and before in "./_") or (after and after in "_/"):
+            continue
+        if before and (before.isalpha() or before.isdigit()):
+            # Part of a word/identifier/gene name (Th2, p53, APOE4, CX3CR1).
             continue
         if after == ":" and text[m.end() + 1:m.end() + 3].isdigit():
             continue

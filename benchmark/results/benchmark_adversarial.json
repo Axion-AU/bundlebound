@@ -15,7 +15,7 @@
     "false_negative_rate": 0.5357,
     "accuracy": 0.5,
     "mean_mechanical_coverage": null,
-    "runtime_seconds": 0.0226,
+    "runtime_seconds": 0.024,
     "per_category": {
       "bullet_claim": {
         "tp": 1,
@@ -392,7 +392,7 @@
     "false_negative_rate": 0.0,
     "accuracy": 1.0,
     "mean_mechanical_coverage": 0.8504,
-    "runtime_seconds": 0.099,
+    "runtime_seconds": 0.1307,
     "per_category": {
       "bullet_claim": {
         "tp": 1,
@@ -755,7 +755,7 @@
         "f1": 0.0
       }
     },
-    "peak_memory_mib": 0.19
+    "peak_memory_mib": 0.17
   },
   "mutation_tests": {
     "baseline": {

@@ -17,6 +17,7 @@ from typing import Any, Iterable
 
 from . import __version__
 from .claims import extract_claims
+from .context import context_findings
 from .documents import Document, TableData
 from .evidence import EvidenceStore, Passage
 from .models import (ADVISORY_OUTCOMES, MECHANICALLY_RESOLVED,
@@ -32,31 +33,58 @@ from .util import (normalise_text, parse_dates, parse_quantity_text,
 
 _TOLERANCE = Decimal("0.005")
 _NUMERIC_TOLERANCE_REL = Decimal("0.0001")
-_PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%\s+of\s+([A-Z$0-9,\.]+)", re.I)
+_PCT_CLAIM_RE = re.compile(
+    r"\d+(?:\.\d+)?\s*%[^.\n]{0,40}\b(?:of|on)\b", re.I)
 _ROLE_WORDS = {"board", "committee", "council", "team", "ministry", "department",
                "commission", "authority", "agency", "office", "group", "panel"}
-_SENTENCE_STARTERS = {"the", "a", "an", "in", "this", "it", "we", "our", "there",
-                      "for", "on", "at", "by", "of", "and", "all", "one",
-                      "two", "three", "four", "five", "six", "seven", "eight",
-                      "nine", "ten", "each", "both", "no", "some", "many",
-                      "most", "several", "various", "every", "other"}
 _DATE_WORDS = {"january", "february", "march", "april", "may", "june", "july",
                "august", "september", "sept", "october", "november", "december",
                "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
                "sunday", "source"}
 
 
+_SUBJECT_ENTITY_WORDS = {
+    "revenue", "expenses", "expense", "cost", "costs", "profit", "income",
+    "expenditure", "budget", "funding", "sales", "margin", "earnings",
+    "price", "fee", "fees", "headcount", "orders", "submissions", "patients",
+    "participants", "members", "applicants", "supplier", "vendor",
+    "contractor", "council", "board", "committee", "department", "agency",
+    "commission", "authority", "ministry", "hospital", "clinic", "university",
+    "foundation", "company", "group", "bank", "fund", "pilot", "trial",
+    "scheme", "program", "project", "service", "product", "policy", "report",
+    "audit", "study", "regulator", "panel",
+}
+
+
+def _looks_like_code(word: str) -> bool:
+    """Drop gene names/acronyms (APOE4, PPM1D, CX3CR1, HSCT-T, GABA)."""
+    return any(ch.isdigit() for ch in word) or (
+        word.isupper() and len(word) >= 2)
+
+
 def attribution_tokens(text: str) -> set[str]:
-    """Capitalised names and role nouns that indicate who/what a value belongs to."""
+    """Capitalised names and role nouns that indicate who/what a value belongs to.
+
+    Sentence-initial capitals are only treated as entities when they are a
+    known metric/entity/role word; arbitrary sentence-initial capitals and
+    gene/acronym codes are not attribution mismatches.
+    """
     out: set[str] = set()
-    words = re.findall(r"[A-Za-z][A-Za-z'&-]*", text)
-    for i, w in enumerate(words):
-        if i == 0 and w.lower() in _SENTENCE_STARTERS:
-            continue
-        if w[:1].isupper() and len(w) > 2 and w.lower() not in _DATE_WORDS:
-            out.add(w.lower())
-        if w.lower() in _ROLE_WORDS:
-            out.add(w.lower())
+    for sentence in re.finditer(r"[^.!?]+(?:[.!?]+|$)", text or ""):
+        words = re.findall(r"[A-Za-z][A-Za-z'&-]*", sentence.group(0))
+        for i, w in enumerate(words):
+            lower = w.lower()
+            if lower in _ROLE_WORDS:
+                out.add(lower)
+                continue
+            if _looks_like_code(w) or lower in _DATE_WORDS:
+                continue
+            if i == 0:
+                if lower in _SUBJECT_ENTITY_WORDS:
+                    out.add(lower)
+                continue
+            if w[:1].isupper() and len(w) > 2:
+                out.add(lower)
     return out
 
 
@@ -124,8 +152,11 @@ def auto_derived(claim: Claim) -> tuple[str, dict[str, Decimal]] | None:
     m = re.search(r"(?:total|sum)\s+of\s+[\d,\.]+\s+and\s+[\d,\.]+\s+(?:is|=)\s+[\d,\.]+", text)
     if m:
         return "v0 + v1", {"v0": nums[0], "v1": nums[1]}
-    if pcts and len(nums) >= 3:
-        # "18% of 4,200 is 756"
+    if pcts and len(nums) >= 3 and _PCT_CLAIM_RE.search(claim.text):
+        # "18% of 4,200 is 756" — only when the text actually states a
+        # percentage-of relationship; ordinary prose with several percentages
+        # (e.g. "reduced by 18%, but error rates rose from 2% to 5%") is not
+        # a derived calculation.
         base = next((n for n in nums if n != pcts[0]), None)
         result = next((n for n in nums if n != pcts[0] and n != base), None)
         if base is not None and result is not None:
@@ -145,6 +176,13 @@ class Verifier:
         self.exemptions = self.config.get("exemptions") or []
         self.sources_required = self.config.get("sources_required", True)
         self.adopt_semantic = bool((self.config.get("semantic") or {}).get("adopt", False))
+        self.context_config = self.config.get("context") or {}
+        self.context_enabled = bool(self.context_config.get("enabled", True))
+        try:
+            self.context_severity = Severity(
+                str(self.context_config.get("severity", "warning")).lower())
+        except ValueError:
+            self.context_severity = Severity.WARNING
 
     # -- evidence helpers --------------------------------------------------
     def _refs(self, hits: Iterable, relationship: str = "supports") -> list[EvidenceRef]:
@@ -825,8 +863,10 @@ class Verifier:
                     adoptable = ADVISORY_OUTCOMES | {Outcome.AMBIGUOUS}
                     # A semantic-provider support judgement must never mask a
                     # deterministic error (e.g. attribution/value mismatch).
-                    deterministic_objection = any(
-                        f.severity == Severity.ERROR for f in assessment.findings)
+                    deterministic_objection = (
+                        any(f.severity == Severity.ERROR
+                            for f in assessment.findings)
+                        or outcome == Outcome.AMBIGUOUS)
                     support_blocked = (
                         deterministic_objection
                         and judgement.suggested_outcome == Outcome.SEMANTICALLY_SUPPORTED)
@@ -873,6 +913,33 @@ class Verifier:
                         if f is not None:
                             findings.append(f)
                             assessment.findings.append(f)
+            # Evidence-backed contextual findings are independent of the
+            # factual verdict: check linked evidence passages plus bounded
+            # topical retrieval when the claim is otherwise unresolved.
+            if (self.context_enabled and self.store.sources
+                    and claim.kind not in (ClaimKind.TABLE_CELL, ClaimKind.LINK)
+                    and not claim.tags.get("non_factual")
+                    and outcome not in (Outcome.EXEMPTED,
+                                         Outcome.NOT_APPLICABLE)):
+                seen_passages: set[str] = set()
+                context_passages = []
+                for ref in assessment.evidence:
+                    if ref.passage_id in seen_passages:
+                        continue
+                    passage = self.store.passages.get(ref.passage_id)
+                    if passage is not None:
+                        context_passages.append(passage)
+                        seen_passages.add(ref.passage_id)
+                for passage, _score in self.store.passages_for_claim(
+                        claim.text, 4):
+                    if passage.id not in seen_passages:
+                        context_passages.append(passage)
+                        seen_passages.add(passage.id)
+                for cf in context_findings(
+                        claim, context_passages, severity=self.context_severity,
+                        sources=self.store.sources):
+                    findings.append(cf)
+                    assessment.findings.append(cf)
             assessments.append(assessment)
 
         coverage = build_coverage(assessments)

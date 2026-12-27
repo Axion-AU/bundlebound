@@ -23,6 +23,25 @@
   sources; conflicting dates).
 - Added zero-setup evidence folder ingestion: `--sources-dir DIR` on the CLI
   and `ingest_directory()` / `discover_evidence_files()` in the API.
+- Added evidence-backed contextual findings (`bundlebound/context.py`):
+  `qualification_omitted`, `selective_quotation`, `scope_mismatch` and
+  `unsupported_causal_inference`, configurable severity and independent of the
+  factual verdict (#21).
+- Added reviewable corrections (`bundlebound/corrections.py`): unified-diff
+  proposals with explicit opt-in, document-hash and evidence-fingerprint guards,
+  original preservation, CLI `--propose-corrections` / `--apply-corrections` /
+  `--corrected-out`, and re-verification; semantic/uncertain items stay manual
+  review only (#25).
+- Added a stdlib-only free hosted assessment service (`bundlebound/hosted.py`)
+  with upload/paste form, evidence folder upload, result review, deletion,
+  bounded inputs, retention, no content logging and no external inference;
+  versioned hosted API with server-side paid entitlement checks
+  (`bundlebound/entitlements.py`: token validity, expiry, revocation, quota,
+  rate limit, tenant isolation, reverification) (#26, #22) and a thin stdio MCP
+  adapter (`bundlebound/mcp.py`).
+- Fixed sentence-initial capitals and gene/acronym identifiers being treated as
+  attribution entities, and multiple-percentage prose being mistaken for a
+  derived calculation.
 - Added `--adopt-semantic/--no-adopt-semantic`; policy `min_coverage` now
   gates on resolution coverage (mechanical + adopted semantic), with
   `min_mechanical_coverage` available for deterministic-only gates.
