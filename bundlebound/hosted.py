@@ -645,15 +645,20 @@ def _render_finding(finding: dict[str, Any]) -> str:
     return "".join(bits)
 
 
-def _render_evidence_refs(refs: list[dict[str, Any]]) -> str:
+def _render_evidence_refs(refs: list[dict[str, Any]],
+                           verdict_outcome: str = "") -> str:
     out = []
     for e in refs:
         rel = str(e.get("relationship") or "supports")
+        if rel == "supports" and verdict_outcome == "contradicted":
+            label = "Closest source passage"
+        else:
+            label = _RELATIONSHIP_LABEL.get(rel, rel)
         out.append(
             '<figure class="evidence">'
             f'<blockquote>{_esc(e.get("quote"))}</blockquote>'
             f'<figcaption><span class="relationship">'
-            f'{_esc(_RELATIONSHIP_LABEL.get(rel, rel))}</span> · source '
+            f'{_esc(label)}</span> · source '
             f'<strong>{_esc(e.get("source_id"))}</strong>'
             f'</figcaption></figure>')
     return "".join(out)
@@ -710,7 +715,7 @@ def render_result(job: dict[str, Any]) -> bytes:
   </div>
   <p class="claim-text"><strong>{_esc(claim.get('text'))}</strong></p>
   <p class="explanation">{_esc(explanation)}</p>
-  {_render_evidence_refs(a.get('evidence') or [])}
+  {_render_evidence_refs(a.get('evidence') or [], outcome)}
   {findings_html}
   <details class="technical"><summary>How this was checked</summary>{technical}</details>
 </article>""")

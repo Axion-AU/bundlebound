@@ -123,6 +123,31 @@ class FreeHostedTests(HostedTestCase):
         for forbidden in (b"value-gate", b"SciFact", b"no paid hosted"):
             self.assertNotIn(forbidden, page)
 
+    def test_quote_mismatch_uses_closest_source_caption(self):
+        body, ctype = _multipart(
+            {"document_text": "> manual review caught almost every exception before export\n"},
+            [("evidence", "notes.md",
+              b'The team said "manual review caught every exception before export".\n')])
+        status, page = _request(
+            "POST", self.base + "/assess", body=body,
+            headers={"Content-Type": ctype})
+        self.assertEqual(status, 200)
+        self.assertIn(b"Needs attention", page)
+        self.assertIn(b"Closest source passage", page)
+        self.assertNotIn(b">Supports this claim</span>", page)
+
+    def test_number_unsupported_remediation_has_no_cli_flag(self):
+        body, ctype = _multipart(
+            {"document_text": "The number of widgets was 9,999.\n"},
+            [("evidence", "source.md",
+              b"Revenue was A$4,200 in the trial.\n")])
+        status, page = _request(
+            "POST", self.base + "/assess", body=body,
+            headers={"Content-Type": ctype})
+        self.assertEqual(status, 200)
+        self.assertNotIn(b"--derive", page)
+        self.assertIn(b"include the calculation and its inputs", page)
+
     def test_validation_and_deletion(self):
         body, ctype = _multipart(
             {"document_text": "Revenue was A$4,200."},

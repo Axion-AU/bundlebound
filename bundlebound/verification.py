@@ -421,8 +421,9 @@ class Verifier:
                 code="number_unsupported", severity=Severity.ERROR,
                 claim_id=claim.id, claim_text=claim.text, location=claim.location,
                 message=f"{q.describe()!r} does not appear as a supported value in any source.",
-                remediation="Supply the source that establishes this figure, correct it, or "
-                            "mark it as a derived calculation with --derive."))
+                remediation="Supply the source that establishes this figure or correct it. "
+                            "For a derived figure, include the calculation and its inputs "
+                            "so it can be reproduced."))
             problems.append(f"{q.describe()!r} unsupported")
         if conflicted:
             return Outcome.AMBIGUOUS, all_refs, "; ".join(problems), \
