@@ -10,9 +10,13 @@ It has an explicit privacy contract:
 * document and evidence text are never logged;
 * external model inference is never called.
 
-The public website is under the abstention stop rule (see
-docs/PRODUCT_ACCEPTANCE.md): while the value gate is STOP this free service is
-offered for deterministic evidence checks only and there is no paid CTA.
+The public website follows value gate v2 (see docs/PRODUCT_ACCEPTANCE.md):
+this free service is offered for deterministic evidence checks only; prose /
+semantic verification is research-only, and there is no paid CTA. The paid
+API/MCP is not enabled on the public free service.
+
+Public instance:
+    https://bundlebound.axionventures.com.au
 
 Run locally:
     python3 -m bundlebound.hosted --host 127.0.0.1 --port 8000

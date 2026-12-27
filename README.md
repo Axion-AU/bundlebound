@@ -19,8 +19,10 @@ against this evidence and no mismatch was found", nothing more.
 > attribution, table arithmetic, links/JSON) passed its own pre-registered
 > evaluation (`benchmark/results/narrow_eval.json`: 54 cases from real open
 > documents, precision 1.000, seeded recall 1.000, false-flag rate 0.000). See
-> [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md). A public
-> release/tag and page pin remain required before this is a released product.
+> [docs/PRODUCT_ACCEPTANCE.md](docs/PRODUCT_ACCEPTANCE.md). **Live free
+> deterministic hosted assessment: https://bundlebound.axionventures.com.au**
+> (paid API/MCP is not enabled or on sale). A public release/tag and page pin
+> remain required before this is a released product.
 
 ## Run the v0.2 development preview locally
 
@@ -92,13 +94,15 @@ Use a v0.1 bundle manifest. See the [released manifest example and action inputs
   document-hash and evidence-fingerprint guards, original preserved, and
   re-verification after editing. Uncertain items stay manual review only.
 - **Free hosted assessment + hosted API/MCP** (`bundlebound/hosted.py`,
-  `bundlebound/entitlements.py`, `bundlebound/mcp.py`): stdlib HTTP service
-  accepting a document and evidence folder, with deletion, retention and no
-  content logging; versioned `/api/v1/assessments` API with server-side paid
+  `bundlebound/entitlements.py`, `bundlebound/mcp.py`): the free deterministic
+  hosted assessment is live at
+  **https://bundlebound.axionventures.com.au** (stdlib HTTP service accepting a
+  document and evidence folder, with deletion, 60-minute retention and no
+  content logging). Versioned `/api/v1/assessments` API with server-side paid
   entitlement checks (token, expiry, revocation, quota, rate limit, tenant
-  isolation, reverification); thin stdio MCP adapter. The service is locally
-  runnable (`python3 -m bundlebound.hosted`); no public deployment or billing
-  gateway is claimed yet.
+  isolation, reverification) and thin stdio MCP adapter are built and tested
+  locally, but **not on sale and not publicly enabled** (no live billing or API
+  tokens issued). Run locally with `python3 -m bundlebound.hosted`.
 
 ## Bundles
 

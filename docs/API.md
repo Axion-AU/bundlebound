@@ -121,6 +121,12 @@ manual-review items.
 
 ## Hosted service, versioned API and MCP
 
+The free deterministic hosted assessment is live at
+**https://bundlebound.axionventures.com.au** (health:
+`/health`). It runs release `v0.2.1`. The paid API/MCP below is built and
+tested locally but is **not publicly enabled or on sale** (no API tokens issued,
+no live billing); prose/semantic verification remains research-only.
+
 Run the free service locally with `python3 -m bundlebound.hosted --port 8000`.
 It serves the upload form at `/`, a worked example at `/example`, and a
 stdlib-only API:

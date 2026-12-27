@@ -102,5 +102,7 @@ deterministic headline job (`deterministic_evidence_checks`), with
   attribution semantics are not tested.
 - The free MIT local tool and local API remain available regardless of the
   gate; the gate governs public marketing and paid offers.
-- A public release/tag must exist before the public page pins it. Until then
-  the narrowed v0.1.0 page remains the honest public surface.
+- **v0.2.1** is tagged/released (27 December 2026) and the free deterministic
+  hosted assessment is live at https://bundlebound.axionventures.com.au. The
+  public page pin to v0.2.1 is handled in axion-website PR #285. The paid
+  API/MCP is built and locally tested but is not publicly enabled or on sale.
