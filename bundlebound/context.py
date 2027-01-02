@@ -188,4 +188,64 @@ def context_findings(claim: Claim, passages, *, severity: Severity = Severity.WA
                         "with\") or supply causal evidence.",
                         Severity.WARNING if severity == Severity.INFO else severity,
                         source))
+
+            # 5. Material omission: the source sentence carries a temporal,
+            # forecast or scope qualifier that the claim drops (for example a
+            # forecast year or "subject to" condition).  These are reported
+            # independently of the factual verdict and never infer intent.
+            qualifier_tokens: list[str] = []
+            for m in re.finditer(
+                    r"\b(?:forecast|projected|expected|estimated|anticipated|"
+                    r"preliminary|subject to|as of)\b", sentence, re.I):
+                w = m.group(0)
+                if normalise_text(w, aggressive=True) not in claim_normalised:
+                    qualifier_tokens.append(w)
+            for m in re.finditer(r"\b(?:by|in|for|as of) \d{4}\b", sentence, re.I):
+                phrase = m.group(0)
+                if normalise_text(phrase, aggressive=True) not in claim_normalised:
+                    qualifier_tokens.append(phrase)
+            uniq_q: list[str] = []
+            seen_q: set[str] = set()
+            for q in qualifier_tokens:
+                nq = normalise_text(q, aggressive=True)
+                if nq not in seen_q:
+                    seen_q.add(nq)
+                    uniq_q.append(q)
+            if uniq_q:
+                missing_q = ", ".join(uniq_q)
+                key = ("material_omission", sentence)
+                if key not in seen:
+                    seen.add(key)
+                    out.append(_finding(
+                        claim, p, sentence, coverage,
+                        "material_omission",
+                        "The evidence sentence contains contextual qualifiers "
+                        f"the claim omits: {missing_q}.",
+                        missing_q,
+                        "Omitting these qualifiers can change the meaning, "
+                        "timing or applicability of the claim.",
+                        "Include the omitted qualifiers from the source.",
+                        severity, source))
+
+            # 6. Unsupported generalisation: the claim generalises ("generally",
+            # "typically", ...) while the evidence is a specific instance.
+            _GEN_WORDS = re.compile(
+                r"\b(?:generally|typically|usually|tends to|on average|"
+                r"in general|broadly|mostly)\b", re.I)
+            gen_in_claim = _GEN_WORDS.findall(claim.text)
+            if gen_in_claim and not _GEN_WORDS.search(sentence):
+                gen_missing = ", ".join(sorted(set(gen_in_claim)))
+                key = ("unsupported_generalisation", sentence)
+                if key not in seen:
+                    seen.add(key)
+                    out.append(_finding(
+                        claim, p, sentence, coverage,
+                        "unsupported_generalisation",
+                        "The claim generalises, but the evidence describes a "
+                        "specific instance.",
+                        sentence,
+                        "A general conclusion is broader than the evidence.",
+                        "Restate the claim with the scope and population in "
+                        "the source sentence.",
+                        severity, source))
     return out
