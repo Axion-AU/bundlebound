@@ -83,6 +83,25 @@ class ContextFindingTests(unittest.TestCase):
         self.assertEqual(f.severity.value, "error")
         self.assertFalse(report.policy.passed)
 
+    def test_material_omission_reports_dropped_forecast_qualifier(self):
+        source = ("Net debt is forecast to reach $199 billion by 2025, "
+                  "subject to policy changes.")
+        report = verify("Net debt is $199 billion.\n", source)
+        claim = next(a for a in report.assessments
+                      if "Net debt" in a.claim.text)
+        self.assertEqual(claim.outcome.value, "supported")
+        omitted = [f for f in claim.findings
+                    if f.code == "material_omission"]
+        self.assertEqual(len(omitted), 1)
+        self.assertIn("forecast", omitted[0].meta["omitted_context"])
+        self.assertTrue(omitted[0].meta["contextual"])
+
+    def test_unsupported_generalisation_is_reported(self):
+        source = "Three of the five teams reduced handling time in Q1."
+        report = verify("Teams generally reduced handling time.\n", source)
+        codes = {f.code for f in findings_for(report, "Teams generally")}
+        self.assertIn("unsupported_generalisation", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
